@@ -17,13 +17,13 @@
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
     <link rel="shortcut icon" href="{{ url('psg.ico') }}">
 
-    @include('layouts.head-css')
+    @include('admin.layouts.head-css')
 
-    <link rel="stylesheet" href="{{ url('assets/css/posgrado.css') }}">
+    {{-- <link rel="stylesheet" href="{{ url('assets/css/posgrado.css') }}"> --}}
     {{-- <script src="/assets/js/autocomplete.js"></script> --}}
 
     @yield('css')
-    <link rel="stylesheet" href="{{ url('css/app-d80a4ba8.css') }}">
+    {{-- <link rel="stylesheet" href="{{ url('css/app-d80a4ba8.css') }}"> --}}
 
 
     @vite(['resources/sass/app.scss'])
@@ -39,8 +39,8 @@
     <!-- Begin page -->
     <div id="layout-wrapper">
 
-        @include('layouts.topbar')
-        @include('layouts.sidebar')
+        @include('admin.layouts.topbar')
+        @include('admin.layouts.sidebar')
 
         <!-- ============================================================== -->
         <!-- Start right Content here -->
@@ -75,7 +75,7 @@
             </div>
             <!-- End Page-content -->
 
-            @include('layouts.footer')
+            @include('admin.layouts.footer')
         </div>
         <!-- end main content-->
 
@@ -87,22 +87,22 @@
 
 
 
-    @include('layouts.customizer')
+    @include('admin.layouts.customizer')
 
 
-    @include('layouts.vendor-scripts')
+    @include('admin.layouts.vendor-scripts')
 
 
 
 
-    <script src="{{ url('/js/app-15fbb1a5.js') }}"></script>
+    {{-- <script src="{{ url('/js/app-15fbb1a5.js') }}"></script> --}}
 
     @yield('js')
 
 
 
     <script src="{{ url('/assets/js/app.js') }}"></script>
-    <script src="{{ url('js/almacen/alertaAlmacen.js') }}"></script>
+    {{-- <script src="{{ url('js/almacen/alertaAlmacen.js') }}"></script> --}}
 
 
     @vite(['resources/js/app.js'])

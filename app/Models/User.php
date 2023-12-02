@@ -17,6 +17,10 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
+
+     //nombre de tabla
+    protected $table = 'weps_users';
+
     protected $fillable = [
         'name',
         'email',

@@ -6,7 +6,7 @@
 
 <!--preloader-->
 
-@include('layouts.preloader')
+{{-- @include('admin.layouts.preloader') --}}
 
 
 <div class="customizer-setting d-none d-md-block">

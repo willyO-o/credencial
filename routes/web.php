@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,3 +22,35 @@ Route::get('/velzon/{file?}', function (string $file = 'index') {
     return view('velzon.' . $file);
 });
 
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'], function () {
+    // Route::get('/dashboard', 'DashboardController@index');
+    // Route::get('/users', 'UserController@index');
+
+    Route::resource('personas', 'PersonaController');
+    Route::post('/personas-listar', 'PersonaController@getAll')->name('personas.listar');
+
+    Route::post('/personas-actualizar-foto/{id}', 'PersonaController@updatePhoto')->name('personas.actualizar.foto');
+    Route::post('/persona-buscar', 'PersonaController@searchPersona')->name('persona.buscar');
+
+
+
+    Route::resource('categorias', 'CategoriaController');
+
+    Route::resource('inscripciones', 'InscripcionController');
+    Route::post('/inscripciones-listar', 'InscripcionController@getAll')->name('inscripciones.listar');
+    Route::post('/inscripciones-parametrico', 'InscripcionController@getParametrico')->name('inscripciones.param');
+    // persona-buscar
+
+
+    Route::resource('sucursales', 'SucursalController');
+    Route::post('/sucursales-listar', 'SucursalController@getAll')->name('sucursales.listar');
+    Route::get('/sucursales-parametrico', 'SucursalController@getParametrico')->name('sucursales.param');
+
+
+
+});
