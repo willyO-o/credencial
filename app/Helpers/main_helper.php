@@ -197,7 +197,6 @@ if (!function_exists('convCapitalizeFirst')) {
     function convCapitalizeFirst($texto)
     {
         return mb_convert_case($texto, MB_CASE_TITLE, "UTF-8");
-
     }
 }
 
@@ -425,5 +424,27 @@ if (!function_exists("textoPlural")) {
         }
 
         return $textoPlural;
+    }
+}
+
+
+// calcular edad
+if (!function_exists("calcEdad")) {
+
+    function calcEdad($fecha)
+    {
+
+
+        if (empty($fecha)) return "";
+
+
+        $fechaNacimiento = new DateTime($fecha); // Reemplaza con la fecha de nacimiento
+        $fechaActual = new DateTime(); // Fecha actual
+
+        $intervalo = $fechaNacimiento->diff($fechaActual);
+
+        $edad = $intervalo->y; // 'y' obtiene los años de diferencia
+
+        return $edad;
     }
 }

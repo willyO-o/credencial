@@ -37,15 +37,36 @@ class Inscripcion extends Model
         'tipo_inscripcion' => 'required',
         'fecha_inicio' => 'required|date',
         'fecha_fin' => 'nullable|date',
-        // 'fecha_registro' => 'required',
         'descripcion' => 'nullable|string|max:250',
         'observacion' => 'nullable|string|max:250',
         'estado_inscripcion' => 'required',
         'monto_inscripcion' => 'required|numeric|min:0|max:2000',
-        // 'codigo' => 'required',
-        // 'numero' => 'required',
-        // 'correlativo_gestion' => 'required',
         'id_sucursal_fk' => 'required|integer|exists:weps_sucursal,id_sucursal'
+    ];
+
+    static $messages = [
+        'id_persona.required' => 'El campo :attribute es obligatorio.',
+        'id_persona.integer' => 'El campo :attribute debe ser un número entero.',
+        'id_persona.exists' => 'El campo :attribute no existe en la tabla persona.',
+        'id_grupo_entrenamiento.required' => 'El campo :attribute es obligatorio.',
+        'id_grupo_entrenamiento.integer' => 'El campo :attribute debe ser un número entero.',
+        'id_grupo_entrenamiento.exists' => 'El campo :attribute no existe en la tabla grupo entrenamiento.',
+        'tipo_inscripcion.required' => 'El campo :attribute es obligatorio.',
+        'fecha_inicio.required' => 'El campo :attribute es obligatorio.',
+        'fecha_inicio.date' => 'El campo :attribute debe ser una fecha válida.',
+        'fecha_fin.date' => 'El campo :attribute debe ser una fecha válida.',
+        'descripcion.string' => 'El campo :attribute debe ser una cadena de texto.',
+        'descripcion.max' => 'El campo :attribute debe tener máximo 250 caracteres.',
+        'observacion.string' => 'El campo :attribute debe ser una cadena de texto.',
+        'observacion.max' => 'El campo :attribute debe tener máximo 250 caracteres.',
+        'estado_inscripcion.required' => 'El campo :attribute es obligatorio.',
+        'monto_inscripcion.required' => 'El campo :attribute es obligatorio.',
+        'monto_inscripcion.numeric' => 'El campo :attribute debe ser un número.',
+        'monto_inscripcion.min' => 'El campo :attribute debe ser mayor o igual a 0.',
+        'monto_inscripcion.max' => 'El campo :attribute debe ser menor o igual a 2000.',
+        'id_sucursal_fk.required' => 'El campo :attribute es obligatorio.',
+        'id_sucursal_fk.integer' => 'El campo :attribute debe ser un número entero.',
+        'id_sucursal_fk.exists' => 'El campo :attribute no existe en la tabla sucursal.'
     ];
 
     static $customAttributes = [
@@ -66,6 +87,12 @@ class Inscripcion extends Model
     ];
 
 
+
+    public function grupoEntrenamiento()
+    {
+        return $this->belongsTo(GrupoEntrenamiento::class, 'id_grupo_entrenamiento', 'id_grupo_entrenamiento');
+
+    }
 
 
 
@@ -136,5 +163,37 @@ class Inscripcion extends Model
         }
 
         return $query;
+    }
+
+
+    public static function getPagosInscripcion($condicion)
+    {
+        "SELECT
+        gestion,
+        mes,
+        monto,
+        saldo,
+        pmg.observacion,
+        estado_pago
+        FROM
+        weps_inscripcion i
+        INNER JOIN weps_pago_mes_gestion pmg ON pmg.id_inscripcion = i.id_inscripcion
+        INNER JOIN weps_gestion g ON g.id_gestion = pmg.id_gestion
+        WHERE i.codigo = '63fd1a884ea2c'
+        ORDER BY pmg.id_pago_mes_gestion ASC";
+
+
+        $query = DB::table('weps_inscripcion as i')
+            ->selectRaw("id_pago_mes_gestion, gestion, mes, monto, saldo, pmg.observacion,estado_pago,fecha_pago")
+            ->join('weps_pago_mes_gestion as pmg', 'pmg.id_inscripcion', '=', 'i.id_inscripcion')
+            ->join('weps_gestion as g', 'g.id_gestion', '=', 'pmg.id_gestion')
+            ->join('weps_mes as m', 'm.id_mes', '=', 'pmg.id_mes_fk')
+            ->where($condicion)
+            ->orderBy('pmg.id_pago_mes_gestion', 'desc')
+            ->orderBy('pmg.id_mes_fk', 'desc')
+            ->orderBy('pmg.fecha_pago', 'desc');
+
+        return $query;
+
     }
 }

@@ -59,7 +59,7 @@
                                         <th data-sort="celular" scope="col">Fecha Inicio/Fin</th>
                                         <th data-sort="oficina" scope="col" class="break-word">Observación</th>
                                         <th data-sort="tipoPersonal" scope="col"> Matricula <br> (Bs.)</th>
-                                        <th data-sort="tipoPersonal" scope="col">F. Estado </th>
+                                        <th data-sort="tipoPersonal" scope="col"> Estado <br>Inscripción </th>
                                         <th data-sort="estado" scope="col">Grupo Entrenamiento</th>
                                         <th data-sort="estado" scope="col">Sucursal</th>
                                         <th scope="col">Acciones</th>
@@ -110,18 +110,19 @@
 
                         <ul class="nav nav-tabs nav-justified nav-border-top nav-border-top-success mb-3" role="tablist">
                             <li class="nav-item">
-                                <a class="nav-link active" data-bs-toggle="tab" href="#tab-inscripcion" role="tab" id="btn-tab-inscripcion"
-                                    aria-selected="false">
+                                <a class="nav-link active" data-bs-toggle="tab" href="#tab-inscripcion" role="tab"
+                                    id="btn-tab-inscripcion" aria-selected="false">
                                     <i class=" ri-survey-line me-1 align-middle"></i>
 
                                     Inscripción
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" data-bs-toggle="tab" href="#tab-persona" role="tab" id="btn-tab-persona" style="display: none;"
-                                    aria-selected="false">
+                                <a class="nav-link" data-bs-toggle="tab" href="#tab-persona" role="tab"
+                                    id="btn-tab-persona" style="display: none;" aria-selected="false">
                                     <i class="ri-user-line me-1 align-middle"></i>
                                     Nueva Persona
+                                    <span class="badge bg-danger tr-active " id="errorSpan">Datos Inválidos</span>
                                 </a>
                             </li>
 
@@ -130,6 +131,8 @@
                             <div class="tab-pane active" id="tab-inscripcion" role="tabpanel">
                                 <h4 class="text-center">Datos de Inscripción</h4>
                                 <div class="row g-3">
+                                    <input type="hidden" id="action" value="crear" />
+                                    <input type="hidden" id="id_inscripcion" value="" />
 
                                     <div class="col-lg-6">
                                         <div class="choice-mb-none ">
@@ -139,13 +142,15 @@
                                             <select name="id_persona" id="id_persona_inscribir" required></select>
 
 
-                                            <div class="form-check mt-2">
-                                                <input class="form-check-input" type="checkbox" id="checkNuevaPersona" name="nueva_persona" >
+                                            <div class="form-check mt-2" id="containerCheckNuevaPersona">
+                                                <input class="form-check-input" type="checkbox" id="checkNuevaPersona"
+                                                    name="nueva_persona">
                                                 <label class="form-check-label" for="checkNuevaPersona">
                                                     Registrar Nueva Persona
                                                 </label>
-                                                <i class="ri-question-line text-muted align-bottom" data-bs-toggle="tooltip"
-                                                    data-bs-placement="right" title="Si la persona no se encuentra en la lista,
+                                                <i class="ri-question-line text-muted align-bottom"
+                                                    data-bs-toggle="tooltip" data-bs-placement="right"
+                                                    title="Si la persona no se encuentra en la lista,
                                                     Se le habilitara un formulario para registrar una nueva persona."></i>
                                             </div>
 
@@ -190,7 +195,11 @@
                                                 required>
                                                 <option value="PAGO MENSUAL">Pago Mensual</option>
                                                 <option value="PAGO ANUAL">Pago Anual</option>
+                                                <option value="SEMESTRAL">Semestral (6 meses)</option>
+                                                <option value="TRIMESTRAL">Trimestral (3 meses)</option>
                                                 <option value="BECA">Beca</option>
+                                                <option value="MEDIA BECA">Media Beca</option>
+
 
                                             </select>
                                             <div class="invalid-feedback">
@@ -310,7 +319,6 @@
 
                                 <fieldset disabled id="fieldSetPersona">
 
-                                    <input type="hidden" id="action" name="action" value="crear" />
 
                                     <div class="row g-3">
 
@@ -718,179 +726,236 @@
             </div>
 
         </div>
+    </div>
 
 
-        <div id="placeholderDetalles" style="display:none;">
-            <div class="row">
+    <div class="modal fade" id="modalPagos" tabindex="-1" aria-labelledby="t" aria-hidden="true"
+        data-bs-backdrop="static" data-bs-keyboard="false" data-bs-focus="false">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-xl">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-soft-info p-3">
+                    <h5 class="modal-title" id="titleUpdatePhoto">Pagos de la Inscripción</h5>
+                    <button type="button" class="btn-close cancel-btn-photo" data-bs-dismiss="modal" aria-label="Close"
+                        id=""></button>
+                </div>
 
-                <div class="col-md-6 ">
+                <div class="modal-body" id="listadoPagos">
                     <div class="card ">
-                        <div class="card-body text-center">
-
-                            <h5 class=" mb-1 ">Detalles de Inscripción </h5>
-                            <p class="text-muted ">Nro. de Inscripción</p>
-
-
-                        </div>
-                        <div class="card-body">
-                            <h6 class="text-muted text-uppercase fw-semibold mb-3">Grupo de Entrenamiento : </h6>
-                            <p class="text-muted mb-4">Observaciones: </p>
-                            <p class="text-muted mb-4">Detalles: </p>
-
-                            <div class="table-responsive table-card">
-                                <table class="table table-borderless mb-0">
-                                    <tbody>
+                        <div class="card-body ">
+                            <div class="table-responsive table-card  overflow-auto scroll-style" style="height: 65vh;"
+                                id="containerListaInscripcions">
+                                <table class="table align-middle table-wrap table-sm  mb-0" id="tablaPagos">
+                                    <thead class="table-light sticky-top top-0 z-index-10 ">
                                         <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder"> Fecha Inicio / Fin </span> </td>
-                                            <td class="placeholder-glow"><span
-                                                    class="placeholder">-------------------------- </span> </td>
+                                            <th data-sort="nombre" scope="col">#</th>
+                                            <th data-sort="nombre" scope="col">Mes</th>
+                                            <th data-sort="nombre" scope="col">Gestión</th>
+                                            <th data-sort="ci" scope="col"> Monto (Bs.)</th>
+                                            <th data-sort="celular" scope="col">Saldo</th>
+                                            <th data-sort="oficina" scope="col">Fecha de Pago</th>
+                                            <th data-sort="tipoPersonal" scope="col"> Observación  </th>
+                                            <th data-sort="tipoPersonal" scope="col"> Estado  </th>
+                                            <th scope="col">Acciones</th>
                                         </tr>
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder"> Tipo Inscripción </span> </td>
-                                            <td class="placeholder-glow"> <span class="placeholder">
-                                                    ------------------------- </span> </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder"> Matricula </span> </td>
-                                            <td class="placeholder-glow"> <span class="placeholder">
-                                                    ------------------------- </span> </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder"> Estado Inscripcion </span> </td>
-                                            <td class="placeholder-glow"> <span class="placeholder">
-                                                    ------------------------- </span> </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder"> Sucursal </span> </td>
-                                            <td class="placeholder-glow"> <span class="placeholder">
-                                                    ------------------------- </span> </td>
-                                        </tr>
-
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder"> Fecha de Registro </span> </td>
-                                            <td class="placeholder-glow"><span class="placeholder">
-                                                    ------------------------- </span> </td>
-                                        </tr>
-
+                                    </thead>
+                                    <tbody class="small" id="tbodyListaPagos">
 
                                     </tbody>
+
                                 </table>
+
+
                             </div>
+
+                        </div>
+
+
+                        <!--end add modal-->
+
+                    </div>
+
+                </div>
+                <div class="modal-footer mt-1 d-flex justify-content-center">
+                    <div class="hstack gap-2  text-center">
+                        <button type="button" class="btn btn-light text-danger " data-bs-dismiss="modal">Cerrar</button>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <div id="placeholderDetalles" style="display:none;">
+        <div class="row">
+
+            <div class="col-md-6 ">
+                <div class="card ">
+                    <div class="card-body text-center">
+
+                        <h5 class=" mb-1 ">Detalles de Inscripción </h5>
+                        <p class="text-muted ">Nro. de Inscripción</p>
+
+
+                    </div>
+                    <div class="card-body">
+                        <h6 class="text-muted text-uppercase fw-semibold mb-3">Grupo de Entrenamiento : </h6>
+                        <p class="text-muted mb-4">Observaciones: </p>
+                        <p class="text-muted mb-4">Detalles: </p>
+
+                        <div class="table-responsive table-card">
+                            <table class="table table-borderless mb-0">
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span class="placeholder">
+                                                Fecha Inicio / Fin </span> </td>
+                                        <td class="placeholder-glow"><span class="placeholder">--------------------------
+                                            </span> </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span class="placeholder">
+                                                Tipo Inscripción </span> </td>
+                                        <td class="placeholder-glow"> <span class="placeholder">
+                                                ------------------------- </span> </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span class="placeholder">
+                                                Matricula </span> </td>
+                                        <td class="placeholder-glow"> <span class="placeholder">
+                                                ------------------------- </span> </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span class="placeholder">
+                                                Estado Inscripcion </span> </td>
+                                        <td class="placeholder-glow"> <span class="placeholder">
+                                                ------------------------- </span> </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span class="placeholder">
+                                                Sucursal </span> </td>
+                                        <td class="placeholder-glow"> <span class="placeholder">
+                                                ------------------------- </span> </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span class="placeholder">
+                                                Fecha de Registro </span> </td>
+                                        <td class="placeholder-glow"><span class="placeholder">
+                                                ------------------------- </span> </td>
+                                    </tr>
+
+
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 ">
+            </div>
+            <div class="col-md-6 ">
 
 
 
-                    <div class="card" id="detallePersona">
-                        <div class="card-body text-center">
-                            <div class="position-relative d-inline-block">
-                                <img src="{{ url('assets/images/users/user-dummy-img.jpg') }}" alt=""
-                                    class="avatar-lg rounded-circle img-thumbnail shadow">
-                                <span class="contact-active position-absolute rounded-circle bg-success"><span
-                                        class="visually-hidden"></span>
-                                </span>
-                            </div>
-                            <h5 class="mt-4 mb-1 placeholder-glow"><span class="placeholder col-6"></span> </h5>
-                            <p class="text-muted placeholder-glow"><span class="placeholder col-4"></span></p>
-
-                            <ul class="list-inline mb-0">
-                                <li class="list-inline-item avatar-xs placeholder-glow">
-                                    <a href="javascript:void(0);"
-                                        class="avatar-title bg-soft-success text-success fs-15 rounded" target="_blank"
-                                        disabled="">
-                                        <i class="ri-whatsapp-line placeholder"></i>
-
-                                    </a>
-                                </li>
-                                <li class="list-inline-item avatar-xs placeholder-glow">
-                                    <a href="javascript:void(0);"
-                                        class="avatar-title bg-soft-danger text-danger fs-15 rounded">
-                                        <i class="ri-mail-line placeholder"></i>
-                                    </a>
-                                </li>
-                                <li class="list-inline-item avatar-xs placeholder-glow">
-                                    <a href="javascript:void(0);"
-                                        class="avatar-title bg-soft-info text-info fs-15 rounded">
-                                        <i class="ri-phone-line placeholder"></i>
-
-                                    </a>
-                                </li>
-
-                            </ul>
+                <div class="card" id="detallePersona">
+                    <div class="card-body text-center">
+                        <div class="position-relative d-inline-block">
+                            <img src="{{ url('assets/images/users/user-dummy-img.jpg') }}" alt=""
+                                class="avatar-lg rounded-circle img-thumbnail shadow">
+                            <span class="contact-active position-absolute rounded-circle bg-success"><span
+                                    class="visually-hidden"></span>
+                            </span>
                         </div>
-                        <div class="card-body">
-                            <h6 class="text-muted text-uppercase fw-semibold mb-3 placeholder-glow"><span
-                                    class="placeholder col-8"></span> </h6>
-                            <p class="text-muted mb-4 placeholder-glow"><span class="placeholder col-10"></span>
-                            </p>
-                            <div class="table-responsive table-card">
-                                <table class="table table-borderless mb-0">
-                                    <tbody>
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row">
-                                                <span class="placeholder col-8"></span>
-                                            </td>
-                                            <td class="placeholder-glow"> <span class="placeholder col-8"></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder col-8"></span></td>
-                                            <td class="placeholder-glow"> <span class="placeholder col-8"></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder col-8"></span></td>
-                                            <td class="placeholder-glow"> <span class="placeholder col-8"></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder col-8"></span></td>
-                                            <td class="placeholder-glow"> <span class="placeholder col-8"></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder col-8"></span></td>
-                                            <td class="placeholder-glow"> <span class="placeholder col-8"></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder col-8"></span></td>
-                                            <td class="placeholder-glow"> <span class="placeholder col-8"></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder col-8"></span></td>
-                                            <td class="placeholder-glow"> <span class="placeholder col-8"></span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="fw-medium placeholder-glow" scope="row"><span
-                                                    class="placeholder col-8"></span></td>
-                                            <td class="placeholder-glow"> <span class="placeholder col-8"></span>
-                                            </td>
-                                        </tr>
+                        <h5 class="mt-4 mb-1 placeholder-glow"><span class="placeholder col-6"></span> </h5>
+                        <p class="text-muted placeholder-glow"><span class="placeholder col-4"></span></p>
+
+                        <ul class="list-inline mb-0">
+                            <li class="list-inline-item avatar-xs placeholder-glow">
+                                <a href="javascript:void(0);"
+                                    class="avatar-title bg-soft-success text-success fs-15 rounded" target="_blank"
+                                    disabled="">
+                                    <i class="ri-whatsapp-line placeholder"></i>
+
+                                </a>
+                            </li>
+                            <li class="list-inline-item avatar-xs placeholder-glow">
+                                <a href="javascript:void(0);"
+                                    class="avatar-title bg-soft-danger text-danger fs-15 rounded">
+                                    <i class="ri-mail-line placeholder"></i>
+                                </a>
+                            </li>
+                            <li class="list-inline-item avatar-xs placeholder-glow">
+                                <a href="javascript:void(0);" class="avatar-title bg-soft-info text-info fs-15 rounded">
+                                    <i class="ri-phone-line placeholder"></i>
+
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="text-muted text-uppercase fw-semibold mb-3 placeholder-glow"><span
+                                class="placeholder col-8"></span> </h6>
+                        <p class="text-muted mb-4 placeholder-glow"><span class="placeholder col-10"></span>
+                        </p>
+                        <div class="table-responsive table-card">
+                            <table class="table table-borderless mb-0">
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row">
+                                            <span class="placeholder col-8"></span>
+                                        </td>
+                                        <td class="placeholder-glow"> <span class="placeholder col-8"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span
+                                                class="placeholder col-8"></span></td>
+                                        <td class="placeholder-glow"> <span class="placeholder col-8"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span
+                                                class="placeholder col-8"></span></td>
+                                        <td class="placeholder-glow"> <span class="placeholder col-8"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span
+                                                class="placeholder col-8"></span></td>
+                                        <td class="placeholder-glow"> <span class="placeholder col-8"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span
+                                                class="placeholder col-8"></span></td>
+                                        <td class="placeholder-glow"> <span class="placeholder col-8"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span
+                                                class="placeholder col-8"></span></td>
+                                        <td class="placeholder-glow"> <span class="placeholder col-8"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span
+                                                class="placeholder col-8"></span></td>
+                                        <td class="placeholder-glow"> <span class="placeholder col-8"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-medium placeholder-glow" scope="row"><span
+                                                class="placeholder col-8"></span></td>
+                                        <td class="placeholder-glow"> <span class="placeholder col-8"></span>
+                                        </td>
+                                    </tr>
 
 
-                                    </tbody>
-                                </table>
-                            </div>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
-
                 </div>
 
             </div>
@@ -898,7 +963,6 @@
         </div>
 
     </div>
-
 
     <!--end row-->
 @endsection

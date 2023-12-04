@@ -1,0 +1,1092 @@
+<?php
+
+namespace App\Lib\reportesrt;
+
+use App\Lib\FpdfSicaf;
+
+use App\Lib\reportes\easytable\easyTable;
+
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
+
+
+class Reportes extends  FpdfSicaf
+{
+    //
+
+    protected $fpdf;
+
+    // public function __construct()
+    // {
+    //     parent::__construct();
+    // }
+
+
+
+
+
+
+    public function tarjetaControl($data)
+    {
+
+
+        $inscripcion = $data['inscripcion'];
+        $entrenador = $data['entrenador'];
+        $pagos = $data['pagos'];
+        // dd(public_path())
+        $this->SetMargins(7, 5, 5);
+        $this->imprimirEncabezado = false;
+        $this->imprimirFooter = false;
+        $this->SetAutoPageBreak(false);
+
+        $this->SetLineWidth(0.7);
+        $this->AddPage("P", [220, 140]);
+
+
+        $this->SetFont('Arial', 'B', 10);
+
+        // $fpdf->Image(FCPATH . 'assets/publico/images/fondo.jpg', 0, 0, 250, 230, 'jpg');
+
+        $this->Image(public_path('img/logo/fondo.jpg'), 0, 0, 250, 230, 'JPG');
+        $this->Image(public_path('img/logo/logo_2022_tr.png'), 40, 130, 60, 60, 'PNG');
+
+        $this->Line(5, 5, 135, 5);
+        $this->Line(5, 105, 135, 105);
+        $this->Line(5, 105, 5, 5);
+        $this->Line(135, 105, 135, 5);
+
+
+
+        $this->Line(5, 36, 135, 36);
+
+        $this->Line(130, 80, 110, 80);
+        $this->Line(130, 100, 130, 80);
+        $this->Line(110, 100, 110, 80);
+
+        $this->Line(130, 100, 110, 100);
+
+        $this->Line(5, 115, 135, 115);
+        $this->Line(5, 210, 135, 210);
+        $this->Line(5, 210, 5, 115);
+        $this->Line(135, 210, 135, 115);
+
+        $this->SetLineWidth(0.1);
+        // $this->Line(7, 117, 133, 117);
+        // $this->Line(7, 208, 133, 208);
+        // $this->Line(7, 208, 7, 117);
+        // $this->Line(133, 208, 133, 117);
+
+        // $this->Line(7, 122, 133, 122);
+        // $this->Line(7, 129, 133, 129);
+        // $this->Line(7, 136, 133, 136);
+        // $this->Line(7, 143, 133, 143);
+        // $this->Line(7, 150, 133, 150);
+        // $this->Line(7, 157, 133, 157);
+        // $this->Line(7, 164, 133, 164);
+        // $this->Line(7, 171, 133, 171);
+        // $this->Line(7, 178, 133, 178);
+        // $this->Line(7, 185, 133, 185);
+        // $this->Line(7, 192, 133, 192);
+        // $this->Line(7, 199, 133, 199);
+
+        // $this->Line(41, 208, 41, 117);
+        // $this->Line(71, 208, 71, 117);
+        // $this->Line(105, 208, 105, 117);
+
+        $this->SetFont('Arial', 'B', 8);
+
+        $this->setY(8);
+        $this->Cell(0, 5, 'TARJETA DE CONTROL DE MENSUALIDADES ' . date('Y'), 0, 1, 'C');
+        $this->SetFont('Arial', 'B', 14);
+
+        $this->Cell(0, 5, utf8Decode('ACADEMIA DE FÚTBOL'), 0, 1, 'C');
+
+        $this->SetFont('Arial', 'B', 11);
+
+        $this->Cell(0, 5, '" R.T. Nuevas Estrellas "', 0, 1, 'C');
+        $this->SetFont('Arial', 'B', 9);
+        $this->Cell(0, 4, utf8Decode("SUCURSAL " . $inscripcion->nombre_sucursal), 0, 1, 'C');
+
+        $this->Cell(0, 4, 'Fundado el 14 de diciembre de 2020', 0, 1, 'C');
+        $this->SetFont('Arial', 'B', 9);
+        $this->Cell(0, 4, 'Consultas y Referencias: cel: 73726566 - 76577491 - 71980795', 0, 1, 'C');
+
+        $this->Image(public_path('img/logo/logo_2022.png'), 8, 5, 25, 25, 'png');
+        $this->Image(public_path('img/logo/amfeal.png'), 110, 10, 15, 15, 'png');
+
+        $urlQr = url("/detalle-pagos-inscripcion/" . $inscripcion->codigo);
+
+        $base64Qr = "data:image/png;base64," .    $this->getBase64Qr($urlQr);
+
+        // $codigo_qr = $this->weps_inscripcion_reportes_generar_qr($weps_inscripcion->codigo);
+
+        $this->Image($base64Qr, 10, 80, 22, 22, 'png');
+        if (empty($inscripcion->foto) == false) {
+            // $this->Image(FCPATH . 'uploads/foto/' . $persona->foto, 110, 80, 20, 20);
+            $this->image(public_path('storage/' . $inscripcion->foto), 110.5, 80.5, 19, 19);
+        }
+
+
+
+        $this->Ln(3);
+        $this->SetFont('Arial', 'B', 7);
+        $this->Cell(18, 6, 'Estudiante:   ');
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(31, 6, utf8Decode($inscripcion->nombre . " " . $inscripcion->paterno . " " . $inscripcion->materno));
+        $this->Ln();
+
+
+        $this->SetFont('Arial', 'B', 7);
+        $this->Cell(9, 6, 'Edad:', 0, 0);
+
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(17, 6, utf8Decode(calcEdad($inscripcion->fecha_nacimiento) . " Años"));
+
+        $this->SetFont('Arial', 'B', 7);
+        $this->Cell(5, 6, 'C.I.:', 0, 0, 'L');
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(22, 6,   $inscripcion->numero_documento);
+
+        $this->SetFont('Arial', 'B', 7);
+        $this->Cell(22, 6, 'F. de Registro:', 0, 0);
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(25, 6, utf8Decode(fechaMesLiteral($inscripcion->fecha_registro)));
+
+        $this->Ln();
+
+        $this->SetFont('Arial', 'B', 7);
+        $this->Cell(17, 6, 'Categoria:', 0, 0);
+        $this->SetFont('Arial', 'B', 8);
+        $this->MultiCell(100, 3, utf8Decode($inscripcion->nombre_categoria . " - SUC. " . $inscripcion->nombre_sucursal . " TURNO " . $inscripcion->turno), 0);
+        $this->Ln(1);
+
+        $this->SetFont('Arial', 'B', 7);
+        $this->Cell(17, 5, 'Entrenador:', 0, 0);
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(2, 5,  utf8Decode($entrenador->nombre . " " . $entrenador->paterno . " " . $entrenador->paterno));
+        $this->Ln();
+        $this->SetFont('Arial', 'B', 7);
+        $this->Cell(17, 5, 'Apoderado: ', 0, 0);
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(70, 5, utf8Decode(convMayuscula($inscripcion->apoderado)));
+        $this->SetLineWidth(0.1);
+
+        $this->SetFont('Arial', 'B', 7);
+        $this->Cell(6, 5, 'CEL:', 0, 0, 'L');
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(20, 5,  utf8Decode($inscripcion->celular . "12312312312"), 0, 0, "L");
+
+        $this->Ln();
+        $this->SetFont('Arial', 'B', 7);
+        $this->Cell(15, 5, 'Domicilio:', 0, 0, 'L');
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(40, 5,  utf8Decode($inscripcion->direccion));
+        $this->Ln();
+
+        $this->SetFont('Arial', 'B', 7);
+        $this->Cell(27, 5, 'Monto Matricula:', 0, 0, 'L');
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(40, 5,  utf8Decode(formatoMoneda($inscripcion->monto_inscripcion, 0)) . " Bs.");
+
+        $this->Ln(13);
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(55, 30, 'FIRMA DEL PADRE', 0, 0, 'R');
+        $this->Cell(50, 30, 'FIRMA DEL ENCARGADO', 0, 0, 'C');
+        $this->Ln(32);
+
+
+
+
+        $this->SetLineWidth(0.1);
+        // $this->Ln();
+
+
+
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(35, 5, utf8Decode('GESTION - MES'), 1, 0, 'C');
+        $this->Cell(25, 5, utf8Decode('MONTO (Bs.)'), 1, 0, 'C');
+        $this->Cell(25, 5, utf8Decode('SALDO (Bs.)'), 1, 0, 'C');
+        $this->Cell(40, 5, utf8Decode('OBSERVACIÓN'), 1, 1, 'C');
+
+
+        $this->SetFont('Arial', 'B', 8);
+
+        for ($i = 0; $i < 12; $i++) {
+            $this->Cell(35, 7, utf8Decode(""), 1, 0, 'C');
+            $this->Cell(25, 7, utf8Decode(''), 1, 0, 'C');
+            $this->Cell(25, 7, utf8Decode(''), 1, 0, 'C');
+            $this->Cell(40, 7, utf8Decode(''), 1, 1, 'C');
+        }
+
+
+
+
+
+        return $this->Output();
+
+
+
+
+        exit;
+    }
+
+
+
+
+    public function credencialInscripcion($data)
+    {
+
+
+        $inscripcion = $data['inscripcion'];
+        // dd(public_path())
+
+        $this->SetMargins(7, 5, 5);
+        $this->imprimirEncabezado = false;
+        $this->imprimirFooter = false;
+        $this->SetAutoPageBreak(false);
+
+        $this->SetLineWidth(0.7);
+        $this->AddPage("P", [180, 140]);
+        $this->Image(public_path('img/logo/fondo.jpg'), 0, 0, 140, 90, 'jpg');
+        $this->setDrawColor(0, 0, 0);
+
+
+        $this->SetFont('Arial', 'B', 10);
+
+
+        $this->Line(10, 35, 45, 35);
+        $this->Line(10, 35, 10, 70);
+        $this->Line(45, 35, 45, 70);
+        $this->Line(10, 70, 45, 70);
+
+
+        $this->Line(10, 100, 130, 100);
+        $this->Line(10, 170, 130, 170);
+        $this->Line(10, 170, 10, 100);
+        $this->Line(130, 170, 130, 100);
+
+
+
+        // $this->setDrawColor(255,255,255);
+
+        $this->Line(10, 35, 45, 35);
+
+        $this->Line(10, 67, 10, 70);
+
+        $this->Line(10, 70, 45, 70);
+
+        $this->Line(10, 70, 45, 70);
+
+        $this->setDrawColor(0, 0, 0);
+
+
+        $this->setXY(10, 3);
+
+
+        $this->AddFont("BebasNeue", "", 'BebasNeue-Regular.php',public_path('assets/fontfpdf/'));
+        $this->AddFont("LondrinaOutline", "", 'LondrinaOutline-Regular.php',public_path('assets/fontfpdf/'));
+        $this->AddFont("BungeeOutline", "", 'BungeeOutline-Regular.php',public_path('assets/fontfpdf/'));
+        $this->AddFont("VastShadow", "", 'VastShadow-Regular.php',public_path('assets/fontfpdf/'));
+
+
+        // $fpdf->Image(FCPATH . 'assets/publico/images/fondo.jpg', 0, 0, 250, 230, 'jpg');
+
+        $this->Image(public_path('img/logo/logo_2022_tr.png'), 35, 100, 70, 70, 'png');
+
+
+
+        $this->SetFont('BebasNeue', '', 30);
+        // $this->SetFont('BungeeOutline', '', 32);
+        // $this->SetFont('VastShadow', '', 15);
+
+
+
+        $this->Cell(0, 10, utf8Decode('ACADEMÍA DE FUTBOL R.T.'), 0, 1, 'C');
+        $this->Cell(0, 10, '"NUEVAS ESTRELLAS"', 0, 0, 'C');
+
+        $this->SetFont('Arial', 'B', 10);
+
+        $this->SetTextColor(0, 0, 0);
+        $this->ln(6);
+        $this->Cell(0, 10, 'Fundado el 14 de Diciembre de 2020', 0, 1, 'C');
+        $this->SetFont('Arial', 'B', 9);
+
+
+        $this->setXY(10, 73);
+
+        $this->SetFillColor(255, 255, 255);
+        $this->SetTextColor(0, 0, 0);
+        $this->Cell(35, 8, utf8Decode('C.I: ' . $inscripcion->numero_documento), 0, 1, 'C', true);
+
+
+        $this->setXY(50, 33);
+        $this->Cell(60, 6,  utf8Decode($inscripcion->nombre), 0, 1, 'L', true);
+
+        $this->setXY(50, 41);
+        $this->Cell(60, 6,  utf8Decode($inscripcion->paterno . " " . $inscripcion->materno), 0, 1, 'L', true);
+
+        $this->SetFont('Arial', 'B', 8);
+
+        $this->setXY(50, 52);
+        $this->MultiCell(60, 3, utf8Decode( $inscripcion->nombre_categoria." SUC. ".$inscripcion->nombre_sucursal." - TURNO: ". $inscripcion->turno), 0, 1, 'L', true);
+        $this->SetFont('Arial', 'B', 10);
+
+
+        $this->setXY(50, 72);
+        $this->Cell(22, 6, utf8Decode( $inscripcion->numero), 0, 1, 'C', true);
+
+        // $numero_filas = $this->
+
+        // $this->RoundedRect(60, 30, 68, 46, 5, '13', 'DF');
+
+        $this->Image(public_path('img/logo/logo_2022.png'), 3, 0, 20, 25, 'png');
+
+        $this->Image(public_path('img/logo/logo_2022.png'), 115, 0, 20, 25, 'png');
+
+
+        $this->Image(public_path('img/logo/fbf.png'), 118, 22, 12, 12, 'png');
+
+        $this->Image(public_path('img/logo/aflp.png'), 118, 37, 12, 12, 'png');
+
+        $this->Image(public_path('img/logo/amfeal.png'), 118, 52, 12, 12, 'png');
+
+        // $fpdf->Image(FCPATH . 'uploads/img/qr_cel.png', 115, 67, 15, 15, 'png');
+        $this->Image(public_path('img/logo/qr_cel.png'), 115, 67, 15, 15,'png');
+
+
+        $urlQr = url("/detalle-pagos-inscripcion/" . $inscripcion->codigo);
+
+        $base64Qr = "data:image/png;base64," .    $this->getBase64Qr($urlQr);
+
+        // $codigo_qr = $this->weps_inscripcion_reportes_generar_qr($weps_inscripcion->codigo);
+
+        $this->Image($base64Qr, 103, 105, 22, 22, 'png');
+
+        if (empty($inscripcion->foto) == false) {
+            // $this->Image(FCPATH . 'uploads/foto/' . $persona->foto, 110, 80, 20, 20);
+            $this->image(public_path('storage/' . $inscripcion->foto), 10.5, 35.5, 34, 34);
+        }
+
+        $this->SetTextColor(0, 0, 0);
+        $this->setXY(50, 28);
+        $this->Cell(31, 6, 'Nombres y Apellidos:');
+
+        $this->setXY(50, 47);
+        $this->Cell(31, 6, 'Categoria:');
+
+        $this->setXY(50, 67);
+        $this->Cell(31, 6, ' Nro Registro:');
+
+        $this->SetFont('LondrinaOutline', '', 26);
+        // $this->SetFont('BungeeOutline', '', 32);
+        $this->SetTextColor(0, 0, 0);
+
+        $this->setXY(60, 78);
+        $this->Cell(31, 6, utf8Decode('Gestión: ' . date("Y")));
+
+        $this->setXY(25, 83);
+        $this->SetTextColor(0, 0, 0);
+
+        $this->SetFont('Arial', 'B', 10);
+        $this->Cell(31, 6, 'Informaciones al celular 73726566 o escanear el QR');
+        $this->Image(public_path('img/logo/flecha.png'), 120, 83, 5, 5, 'png');
+
+
+        $this->Ln(3);
+
+        $this->SetFont('Arial', '', 10);
+        $this->SetTextColor(0, 0, 0);
+
+        $this->setXY(24, 120);
+        $this->Cell(15, 6, "Ariel Ticona Vargas", 0, 1, 'C', false);
+
+
+        $this->SetFont('Arial', 'B', 8);
+        $this->SetTextColor(0, 0, 0);
+        $this->setXY(15, 125);
+        $this->MultiCell(31, 3, utf8Decode( 'DIRECTOR TÉCNICO Y ADMINISTRATIVO'));
+
+        // 		$this->setXY(20, 120);
+        $this->Image(public_path('img/logo/firma.png'), 15, 105, 40, 20, 'png');
+
+        $this->setXY(90, 120);
+
+
+        $this->SetFont('Arial', 'B', 9);
+
+        $this->setXY(15, 133);
+        $this->MultiCell(110, 6, utf8Decode( "La presente Credencial acredita la Inscripción a la Academia de Fútbol R.T. \"Nuevas Estrellas\", y la presentación es de uso personal e intransferible permitiendo al portador participar en los entrenamientos. \nNOTA: Recordar la puntualidad de los pagos en la Academia, caso contrario el interés será 5% por día atrasado."));
+
+        $this->Ln(60);
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(55, 30, 'PRESIDENTE', 0, 0, 'R');
+        $this->Cell(50, 30, 'PRESIDENTE  A.F.L.P.', 0, 0, 'C');
+        $this->Ln(32);
+
+        $this->SetFont('Arial', 'B', 10);
+
+        $this->Ln(7);
+        $this->SetFont('Arial', 'B', 9);
+
+        $this->Ln(7);
+
+
+        return $this->Output();
+
+
+
+
+        exit;
+    }
+
+    public  function getBase64Qr($text, $size = 200, $format = 'png', $logoPath = '/public/assets/logo/logo-circular.png')
+    {
+
+        if (empty($text)) {
+            throw new \Exception("No se Especificó el Texto para generar el Qr", 1);
+        }
+
+        return base64_encode(QrCode::encoding('UTF-8')->format($format)->size($size)->errorCorrection('M')->margin(5)->generate($text));
+        // >eyeColor(0, 180, 255, 255, 0, 0, 0)
+        //  return base64_encode(QrCode::encoding('UTF-8')->format('png')->merge('/public/assets/logo/logo-circular.png', 0.3)->size(500)->errorCorrection('H')->generate($qrText));
+
+    }
+
+
+
+
+
+    public function qrMasivoActivoFijo($listado, $tamaño = 40)
+    {
+
+
+        $this->imprimirEncabezado = false;
+        $this->imprimirFooter = true;
+        $this->AddPage("P", "letter");
+        $this->SetMargins(20, 20, 20);
+        $this->SetAutoPageBreak(true, 20);
+
+        $this->SetFont('Arial', 'B', 12);
+        $this->Cell(0, 7, utf8Decode("Codigos Qr de Activos Fijos"), 0, 1, 'C');
+        $this->Cell(0, 7, utf8Decode("Generado: " . $listado->count() . " Items"), 0, 1, 'C');
+
+
+
+
+
+        $xInit = 20;
+        $yInit = 35;
+
+        $x = $xInit;  // valor inicial de x
+        $y = $yInit;  // valor inicial de y
+        $width = $tamaño;  // ancho del QR
+        $height = $tamaño;  // altura del QR
+        $margin = 5;  // margen entre QRs
+        $marginY = 15;  // margen entre QRs
+
+        $fuentes = ["40" => 8, "35" => 7, "30" => 6];
+        $fuenteQr = $fuentes[$tamaño] ?? 8;
+
+
+        $this->SetFont('Arial', 'B', $fuenteQr);
+
+        foreach ($listado as $item) {
+
+            $qrText = ""; // ActivoFijo::getLinkQr($item->cuaf);
+
+
+
+            $this->SetXY($x, $y - 10);  // ajusta la posición para el texto
+            $this->Cell($width, 10, utf8Decode($item->cuaf), 0, 0, 'C');
+
+
+            $qrPath = storage_path('app/public/activos/qr/' . $item->cuaf . '.png');
+            if (file_exists($qrPath) == false) {
+                $generado = ""; //ActivoFijo::generateQrImage($qrText, $item->cuaf);
+            }
+
+
+            $this->Image($qrPath, $x, $y, $width, $height, 'PNG');
+
+            $x += $width + $margin;  // mueve x a la derecha para el siguiente QR
+
+            // Si x excede el ancho de la página, resetea x y mueve y hacia abajo
+            if ($x + $width > $this->GetPageWidth() - 20) {
+                $x = $xInit;
+                $y += $height + $marginY;
+            }
+            // si y excede la altura de la página, agrega una nueva página y resetea y
+            if ($y + $height > $this->GetPageHeight() - 20) {
+                $this->AddPage("P", "letter");
+                $y = $yInit;
+            }
+        }
+
+        if (count($listado) == 0) {
+            $this->Cell(0, 10, utf8Decode("No se Seleccion ningun Item"), 0, 1, 'C');
+        }
+
+        $this->SetTitle("Codigos de QR " . date("d-m-Y"));
+
+        return $this->Output();
+    }
+
+
+    public function reporteAsignacioness($asignaciones)
+    {
+
+        $this->AddPage("P", "Letter");
+
+        $this->SetMargins(20, 20, 20);
+
+        $this->setterDasher = true;
+
+
+        // $this->AddPage("P", "Letter");
+        $this->SetAutoPageBreak(true, 25);
+
+        $this->SetFont('Arial', 'B', 12);
+
+        // $this->Image(public_path('img/membretes/menbrete_horizontal.jpg'), 0, 0, 219, 280, 'JPG');
+
+        //color de borde gris claro
+
+
+        //cambiar color de texto
+        $this->SetTextColor(30, 90, 173);
+        //color de lineas de borde
+        $this->SetDrawColor(146, 175, 213);
+
+        $this->ln();
+
+        $this->SetY(20);
+
+
+        $this->Cell(0, 10, utf8Decode("          Reporte de Asignaciones"), 0, 1, 'C');
+
+
+        $this->SetFont('Arial', '', 6);
+
+        $this->SetY(23);
+
+
+        $this->Cell(180, 10, utf8Decode("f. impresion: " . date("d/m/Y H:i:s")), 0, 1, 'R');
+
+
+
+        $this->ln(5);
+
+
+        $this->SetFont('Arial', '', 7);
+
+
+        $this->SetDash(.4, .6);
+
+
+
+
+
+
+        // border punteado
+        $tabla = new easyTable($this, '{10, 15, 20, 30,40,60,20}', 'width:300; align:R{LC}; border:1;border-color:#8aa5ca;border-width:0.01;split-row:true;border-style:D;valign:M;');
+        // $tabla->SetSplitRows(true);
+
+        $tabla->rowStyle('border:1;bgcolor:#b0c1d7;valign:M;font-style:B;font-size:7;');
+
+        $tabla->easyCell(utf8Decode("N°"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Cod. Asignacion"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Fecha Asignación"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Responsable"), " align:C;font-style:B");
+
+        $tabla->easyCell(utf8Decode("Detalles de Asignación"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Activos Asignados"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Estado"), " align:C;font-style:B");
+
+
+        $tabla->printRow();
+        // $tabla->endTable(0);
+
+        // $tabla = new easyTable($this, '{10, 15, 20, 30,50,50,20}', 'width:300; align:R{LC}; border:1;border-color:#8aa5ca;border-width:0.01;split-row:true;border-style:D;valign:M;');
+
+
+        $contador = 1;
+        try {
+
+
+            foreach ($asignaciones as $asignacion) {
+
+
+
+                $activos = json_decode($asignacion->activos ?? "[]");
+                $rows = count($activos) > 0 ? count($activos) : 1;
+
+                // dd($activos, $rows);
+
+                $tabla->easyCell(utf8Decode($contador++), " align:C;rowspan:$rows");
+                $tabla->easyCell(utf8Decode($asignacion->cod_asignacion), " align:C;font-size:7;rowspan:$rows");
+                $tabla->easyCell(utf8Decode(date("d/m/Y", strtotime($asignacion->fecha_asignacion))), " align:C;rowspan:$rows");
+                $tabla->easyCell(utf8Decode($asignacion->nombre . " " . $asignacion->paterno . " " . $asignacion->materno . " (" . $asignacion->tipo_personal . ")"), " align:L;rowspan:$rows");
+                $tabla->easyCell(utf8Decode($asignacion->detalle_asignacion ?? "-"), " align:L;rowspan:$rows");
+
+                if (count($activos) > 0) {
+                    $cantidad_activos = $rows  - 1;
+                    foreach ($activos as $key => $item) {
+                        $borde = $cantidad_activos == $key ? "border:BR" : ($key == 0 ? "border:TR" : "border:R");
+                        $bgCelda = $key % 2 == 0 ? "" : "bgcolor:#f3f6f9;";
+
+                        $tabla->easyCell(utf8Decode(($key + 1) . ". " . $item->cuaf . ($item->cantidad_grupo ? "(" . $item->nro_correlativo_grupo . "/" . $item->nro_correlativo_grupo . ")" : "")), " align:L;font-size:7;$bgCelda" . $borde);
+                        $tabla->easyCell(utf8Decode($item->estado_actual), " align:L;font-size:7;$bgCelda" . $borde);
+                        $tabla->printRow();
+                    }
+                } else {
+
+                    $tabla->easyCell(utf8Decode("Sin Datos"), "align:L;font-size:7;colspan:2");
+                    $tabla->printRow();
+                }
+
+                // $this->CheckPageBreak($this->getY());
+
+            }
+        } catch (\Exception $e) {
+            // dd($e);
+        }
+
+        $tabla->endTable(0);
+
+
+
+        $this->SetFont('Arial', 'B', 8);
+
+        //crear nombre del archivo
+
+
+        $this->SetTitle("Reporte Aignaciones de Activos " . date("d-m-Y"));
+
+        return $this->Output();
+    }
+
+
+
+    public function actaAsignacionInsumos($salidaAlmacen)
+    {
+
+
+        $this->SetMargins(20, 20, 20);
+
+        $this->AddPage("P", "Letter");
+
+
+        $this->SetFont('Arial', 'B', 10);
+
+        // $this->Image(public_path('img/membretes/menbrete_horizontal.jpg'), 0, 0, 219, 280, 'JPG');
+
+        //color de borde gris claro
+
+
+        //cambiar color de texto
+        $this->SetTextColor(30, 90, 173);
+        //color de lineas de borde
+        $this->SetDrawColor(146, 175, 213);
+
+        $this->ln();
+
+        $this->SetFont('Arial', 'B', 8);
+
+        $this->setY(20);
+
+        $this->Cell(0, 10, utf8Decode("           ACTA DE ENTREGA DE BIENES FUNGIBLES"), 0, 1, 'C');
+
+        $this->ln();
+        $this->SetFont('Arial', '', 8);
+
+        $codAsignacionAlmacen = completarCeros($salidaAlmacen->correlativo_entrega, 3) . "-" .  date("Y", strtotime($salidaAlmacen->fecha_entrega_insumos));
+
+        $this->Cell(50, 5, utf8Decode("N°: " .  $codAsignacionAlmacen), 0, 0, 'L');
+        $this->Cell(120, 5, utf8Decode("C.I.: " . $salidaAlmacen->ci), 0, 1, 'L');
+
+        $this->Cell(50, 5, utf8Decode("Fecha: " . date("d/m/Y", strtotime($salidaAlmacen->fecha_entrega_insumos))), 0, 0, 'L');
+        $this->Cell(120, 5, utf8Decode("Personal: " . $salidaAlmacen->nombre . " " . $salidaAlmacen->paterno . " " . $salidaAlmacen->materno), 0, 1, 'L');
+
+        $this->Cell(50, 5, utf8Decode(""), 0, 0, 'L');
+        $this->Cell(120, 5, utf8Decode("Cargo: " . $salidaAlmacen->tipo_personal), 0, 1, 'L');
+        $this->Cell(50, 5, utf8Decode(""), 0, 0, 'L');
+        $this->Cell(120, 5, utf8Decode("Cel.: " . $salidaAlmacen->celular), 0, 1, 'L');
+
+        $this->SetDash(.4, .6);
+
+        $this->ln();
+
+
+        $this->Cell(175, 5, utf8Decode("Detalles y Observaciones de la Entrega de Bienes Fungibles: "), "TLR", 1, 'L');
+        $this->multiCelda(175, 5, utf8Decode($salidaAlmacen->detalle_entrega ?? "-"), "LRB", 'L');
+
+        $this->ln();
+
+        $this->SetDrawColor(0, 0, 0);
+
+        $this->SetFont('Arial', '', 8);
+        $this->multiCelda(0, 4, utf8Decode("En señal de conformidad y aceptación se firma el Acta de Entrega correspondiente a la entrega de los bienes fungibles (Insumos) de acuerdo al siguiente detalle: "), 0, 'L');
+
+        $this->Cell(0, 5, utf8Decode("DETALLES DE LA ENTREGA"), 0, 1, 'C');
+
+        $this->SetFont('Arial', '', 7);
+        $this->Cell(0, 5, utf8Decode("(Expresado en Bs.)"), 0, 1, 'C');
+
+
+        $this->SetFont('Arial', '', 8);
+
+
+
+        // border punteado
+        $tabla = new easyTable($this, '{10, 25, 80, 40,20,20}', 'width:300; align:R{LC}; border:1;border-color:#8aa5ca;border-width:0.01;split-row:true;border-style:D;');
+        // $tabla->SetSplitRows(true);
+
+        $tabla->easyCell(utf8Decode("N°"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("N° Lote Item"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Item"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Cantidad"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Costo/U"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Sub-Total"), " align:C;font-style:B");
+
+        $tabla->printRow();
+
+
+        $insumos = json_decode($salidaAlmacen->insumos);
+        $contador = 1;
+        $total = 0;
+        foreach ($insumos as $item) {
+            $tabla->easyCell(utf8Decode($contador++), " align:C");
+            $tabla->easyCell(utf8Decode($item->nro_lote), " align:C");
+            $tabla->easyCell(utf8Decode($item->nombre_articulo), " align:L;font-size:7");
+            $tabla->easyCell(utf8Decode($item->cantidad_asignada . " (" . textoPlural($item->unidad_medida) . ")"), " align:C");
+            $tabla->easyCell(utf8Decode($item->costo_unitario ?? ""), " align:C");
+            $tabla->easyCell(utf8Decode($item->cantidad_asignada * $item->costo_unitario), " align:R");
+            $tabla->printRow();
+
+            $total += $item->cantidad_asignada * $item->costo_unitario;
+        }
+
+        $tabla->easyCell(utf8Decode("TOTAL (Bs.):"), " align:R;colspan:5;font-style:B");
+        $tabla->easyCell(utf8Decode(number_format($total, 2, ',', '.')), " align:R");
+        $tabla->printRow();
+
+        $tabla->endTable(0);
+
+
+
+        $this->ln(10);
+
+
+        $this->SetTextColor(30, 90, 173);
+        $this->SetDrawColor(146, 175, 213);
+
+
+        $this->Cell(40, 5, utf8Decode(""), 0, 0, 'L');
+        $this->Cell(40, 5, utf8Decode(""), "B", 0, 'L');
+
+
+
+        $this->Cell(30, 5, utf8Decode(""), 0, 0, 'L');
+        $this->Cell(40, 5, utf8Decode(""), "B", 1, 'L');
+
+
+        $this->Cell(40, 5, utf8Decode(""), 0, 0, 'L');
+        $this->Cell(40, 5, utf8Decode("Entregué Conforme"), 0, 0, 'C');
+
+        $this->Cell(30, 5, utf8Decode(""), 0, 0, 'L');
+        $this->Cell(40, 5, utf8Decode("Recibí Conforme"), 0, 1, 'C');
+
+
+
+
+        $this->SetFont('Arial', '', 7);
+
+        $this->Cell(40, 5, utf8Decode(""), 0, 0, 'L');
+        $this->Cell(40, 5, utf8Decode(""), 0, 0, 'C');
+
+        $this->Cell(30, 5, utf8Decode(""), 0, 0, 'L');
+        $this->Cell(40, 5, utf8Decode($salidaAlmacen->nombre . " " . $salidaAlmacen->paterno . " " . $salidaAlmacen->materno), 0, 1, 'C');
+
+
+
+        $this->SetFont('Arial', '', 8);
+
+        $this->Cell(40, 5, utf8Decode(""), 0, 0, 'L');
+        $this->Cell(40, 5, utf8Decode(""), 0, 0, 'C');
+
+        $this->Cell(30, 5, utf8Decode(""), 0, 0, 'L');
+
+        $this->Cell(40, 5, utf8Decode("C.I.:" . $salidaAlmacen->ci), 0, 1, 'C');
+
+
+        $this->SetFont('Arial', 'B', 8);
+
+
+        $this->SetTitle("Acta de Asignacion  " . $codAsignacionAlmacen);
+
+        return $this->Output();
+    }
+
+    //funcion para sumar insumos iguales y retornar nueva lista de insumos unicos y sumados
+
+    private function sumarInsumosIguales($lista)
+    {
+        $listaNueva = [];
+        foreach ($lista as $item) {
+            $encontrado = false;
+            foreach ($listaNueva as $key => $item2) {
+                if ($item->id_articulo == $item2->id_articulo) {
+                    $listaNueva[$key]->cantidad_asignada += $item->cantidad_asignada;
+                    $encontrado = true;
+                    break;
+                }
+            }
+            if ($encontrado == false) {
+                $listaNueva[] = $item;
+            }
+        }
+        return $listaNueva;
+    }
+
+
+
+    public function reporteAsignacionesInsumos($salidaAlmacen)
+    {
+
+
+        $this->SetMargins(20, 20, 20);
+
+        $this->AddPage("P", "Letter");
+
+        $this->setterDasher = true;
+
+
+        $this->SetFont('Arial', 'B', 12);
+
+        $this->Image(public_path('img/membretes/menbrete_horizontal.jpg'), 0, 0, 219, 280, 'JPG');
+
+        //color de borde gris claro
+
+
+        //cambiar color de texto
+        $this->SetTextColor(30, 90, 173);
+        //color de lineas de borde
+        $this->SetDrawColor(146, 175, 213);
+
+        $this->ln();
+
+        $this->setY(20);
+
+
+        $this->Cell(0, 10, utf8Decode("          Reporte de Entregas de Bienes Fungibles"), 0, 1, 'C');
+
+
+        $this->SetFont('Arial', '', 6);
+
+        $this->setY(23);
+
+        $this->Cell(180, 10, utf8Decode("f. impresion: " . date("d/m/Y H:i:s")), 0, 1, 'R');
+
+
+
+        $this->ln();
+
+
+        $this->SetFont('Arial', '', 7);
+
+        $this->SetDash(.4, .6);
+
+
+
+
+
+        // border punteado
+        $tabla = new easyTable($this, '{10, 15, 20, 30,50,50,30}', 'width:300; align:R{LC}; border:1;border-color:#8aa5ca;border-width:0.01;split-row:true;border-style:D;valign:M;');
+        // $tabla->SetSplitRows(true);
+
+        $tabla->rowStyle('border:1;bgcolor:#b0c1d7;valign:M;font-style:B;font-size:7;');
+
+        $tabla->easyCell(utf8Decode("N°"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("N° Entrega"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Fecha Entrega"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Personal"), " align:C;font-style:B");
+
+        $tabla->easyCell(utf8Decode("Detalles"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Item"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Cantidad"), " align:C;font-style:B");
+
+
+        $tabla->printRow();
+
+
+        $contador = 1;
+
+        try {
+
+            foreach ($salidaAlmacen as $salida) {
+
+
+                $insumos = $this->sumarInsumosIguales(json_decode($salida->insumos));
+
+                $rows = count($insumos);
+
+                $tabla->easyCell(utf8Decode($contador++), " align:C;rowspan:$rows");
+                $tabla->easyCell(utf8Decode(completarCeros($salida->correlativo_entrega, 3) . "-" .  date("Y", strtotime($salida->fecha_entrega_insumos))), " align:C;font-size:7;rowspan:$rows");
+                $tabla->easyCell(utf8Decode(date("d/m/Y", strtotime($salida->fecha_entrega_insumos))), " align:C;rowspan:$rows");
+                $tabla->easyCell(utf8Decode($salida->nombre . " " . $salida->paterno . " " . $salida->materno . " (" . $salida->tipo_personal . ")"), " align:L;font-size:6;rowspan:$rows");
+                $tabla->easyCell(utf8Decode($salida->detalle_entrega ?? "-"), " align:L;rowspan:$rows");
+
+                foreach ($insumos  as $key => $item) {
+
+                    // eliminar los bordes de abajo y derecha en la primera celda
+                    $borde = (count($insumos) - 1) == $key ? "border:BR" : ($key == 0 ? "border:TR" : "border:R");
+                    $bgCelda = $key % 2 == 0 ? "" : "bgcolor:#f3f6f9;";
+
+                    $tabla->easyCell(utf8Decode($item->nombre_articulo), " align:C;font-size:6;$bgCelda" . $borde);
+                    $tabla->easyCell(utf8Decode($item->cantidad_asignada . " (" . textoPlural($item->unidad_medida) . ")"), " align:C;font-size:6;$bgCelda" . $borde);
+                    $tabla->printRow();
+                }
+
+
+
+                $tabla->printRow();
+            }
+        } catch (\Exception $e) {
+            // dd($e);
+        }
+
+        $tabla->endTable(0);
+
+
+
+
+
+
+
+        $this->SetFont('Arial', 'B', 8);
+        $this->SetTitle("Reporte Aignaciones de Bienes fungibles  " . date("d-m-Y"));
+
+
+        return $this->Output();
+    }
+
+
+
+
+
+    public function reporteActivosFijos($listadoActivos)
+    {
+
+
+
+
+
+        $this->SetMargins(20, 20, 20);
+
+        $this->AddPage("P", "Letter");
+
+
+        $this->SetFont('Arial', 'B', 12);
+
+
+        $this->setterDasher = true;
+
+
+        $this->SetTextColor(30, 90, 173);
+        //color de lineas de borde
+        $this->SetDrawColor(146, 175, 213);
+
+        $this->ln();
+
+
+        $this->SetY(20);
+
+        $this->Cell(0, 10, utf8Decode("        Reporte de Activos Fijos "), 0, 1, 'C');
+
+
+        $this->SetFont('Arial', '', 6);
+        $this->SetY(23);
+
+
+        $this->Cell(180, 10, utf8Decode("f. impresion: " . date("d/m/Y H:i:s")), 0, 1, 'R');
+
+
+        $this->ln(5);
+
+
+
+        $this->SetFont('Arial', '', 6);
+
+        $this->SetDash(.4, .6);
+
+
+
+
+        $this->SetFillColor(30, 90, 173);
+        $this->SetFillColor(83, 119, 181);
+
+        $this->SetTextColor(255, 255, 255);
+
+        $this->SetWidths([7, 20, 40, 20, 20, 30, 20, 19]);
+        $this->SetTypeCell(['m', 'm', 'm', 'm', 'm', 'm', 'm', 'm']);
+        $this->SetAligns(['C', 'C', 'C', 'C', 'C']);
+        $this->Row([
+            utf8Decode('#'),
+            utf8Decode('Codigo'),
+            utf8Decode('Activo Fijo'),
+            utf8Decode('Fecha Adquisicion'),
+            utf8Decode('Financiamiento'),
+            utf8Decode('Responsable'),
+            utf8Decode('Estado'),
+            utf8Decode('Condición Actual'),
+
+        ], "DF");
+
+
+
+        // $this->SetTypeCell(['m', 'm', 'm', 'm', 'm', 'm', 'm', 'm']);
+
+
+        $this->SetAligns(['C', 'C', 'L', 'C', 'C']);
+
+
+        $contador = 1;
+        // $this->SetTextColor(0, 0, 0);
+        $this->SetTextColor(83, 119, 181);
+
+
+        foreach ($listadoActivos as $key => $item) {
+
+            // dd($item);
+
+            $this->Row([
+                utf8Decode($contador++),
+                utf8Decode($item->cuaf),
+                utf8Decode($item->nombre_activo_fijo),
+                utf8Decode(fechaMesLiteral($item->fecha_adquisicion)),
+                utf8Decode($item->fuente_financiamiento),
+                utf8Decode($item->nombre ? $item->nombre . " " . $item->paterno . " " . $item->materno : "Sin Responsable"),
+                utf8Decode($item->estado_activo_fijo == "ACTIVO" ? $item->estado_activo_fijo : "DADO DE BAJA \n" . fechaMesLiteral($item->deleted_at)),
+                utf8Decode($item->ultima_condicion),
+
+            ]);
+        }
+
+
+        if (count($listadoActivos) == 0) {
+            $this->Cell(0, 10, utf8Decode("No se encontraron registros"), 1, 1, 'C');
+        }
+
+
+
+
+
+
+
+        $this->SetFont('Arial', 'B', 8);
+
+        $this->SetTitle("Reporte general de Actvos fijos " . date("d-m-Y"));
+
+
+        return $this->Output();
+    }
+}

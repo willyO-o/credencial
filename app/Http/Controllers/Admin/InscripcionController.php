@@ -41,10 +41,56 @@ class InscripcionController extends Controller
     public function store(Request $request)
     {
         // return $request->all();
-        $request->validate(Inscripcion::$rules, [], Inscripcion::$customAttributes);
+
+        $rules = Inscripcion::$rules;
+        $messages = Inscripcion::$messages;
+        $customAttributes = Inscripcion::$customAttributes;
+
+
+        $nuevaPersona = $request->input('nueva_persona');
+
+        if ($nuevaPersona == 'on') {
+
+            unset($rules['id_persona']);
+            $rulesPersona = Persona::$rules;
+            $messagesPersona = Persona::$messages;
+            $customAttributesPersona = Persona::$customAttributes;
+
+            $rules = array_merge($rules, $rulesPersona);
+            $messages = array_merge($messages, $messagesPersona);
+            $customAttributes = array_merge($customAttributes, $customAttributesPersona);
+        }
+
+        $request->validate($rules, $messages, $customAttributes);
 
         DB::beginTransaction();
+
         try {
+
+
+            if ($nuevaPersona == 'on') {
+
+                $imageB64 = $request->input('imagen_b64');
+
+                if (!empty($imageB64)) {
+                    $foto = Persona::storeImage($imageB64);
+
+                    if (empty($foto)) {
+                        throw new \Exception("Error al guardar la imagen", 1);
+                    }
+
+                    $request->merge(['foto' => $foto]);
+                }
+
+                $persona = Persona::create($request->all());
+
+                if (empty($persona->id_persona)) {
+                    throw new \Exception("Error al guardar la persona", 1);
+                }
+
+                $request->merge(['id_persona' => $persona->id_persona]);
+            }
+
 
             $correlativo = Inscripcion::getCorrelativo();
             $datosAd = [
@@ -52,7 +98,6 @@ class InscripcionController extends Controller
                 "correlativo_gestion" => $correlativo,
                 "codigo" => uniqid(),
                 "numero" => Inscripcion::generarNumero($correlativo),
-
             ];
 
             $request->merge($datosAd);
@@ -70,8 +115,6 @@ class InscripcionController extends Controller
                 'message' => 'Inscripcion registrada correctamente',
                 'data' => Inscripcion::listAll([], $inscripcion->id_inscripcion)->first(),
             ]);
-
-
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json([
@@ -112,9 +155,29 @@ class InscripcionController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Inscripcion $inscripcion)
+    public function update(Request $request,  $idInscripcion)
     {
-        //
+
+        $inscripcion = Inscripcion::findOrfail($idInscripcion);
+        $rules = Inscripcion::$rules;
+        unset($rules['id_persona']);
+        $request->validate($rules, Inscripcion::$messages, Inscripcion::$customAttributes);
+
+
+        $resultado = $inscripcion->update($request->all());
+
+        if (!$resultado) {
+            return response()->json([
+                'success' => false,
+                'errors' => 'Inscripcion no actualizada',
+            ], 422);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Inscripcion actualizada correctamente',
+            'data' => Inscripcion::listAll([], $inscripcion->id_inscripcion)->first(),
+        ]);
     }
 
     /**
@@ -160,6 +223,19 @@ class InscripcionController extends Controller
         return response()->json([
             'success' => true,
             'data' => $data,
+        ]);
+    }
+
+
+    public function getPagosInscripcion($idInscripcion)
+    {
+
+        $pagos = Inscripcion::getPagosInscripcion(["i.id_inscripcion" => $idInscripcion])->get();
+
+        return response()->json([
+
+            'success' => true,
+            'data' => $pagos,
         ]);
     }
 }

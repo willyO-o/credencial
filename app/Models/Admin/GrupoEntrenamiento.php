@@ -16,6 +16,13 @@ class GrupoEntrenamiento extends Model
 
 
 
+
+    public function entrenador()
+    {
+        return $this->belongsTo(Persona::class, 'id_entrenador', 'id_persona');
+    }
+
+
     public static function getParam()
     {
         return DB::table('weps_grupo_entrenamiento as ge')

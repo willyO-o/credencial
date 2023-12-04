@@ -27,6 +27,8 @@ Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
+
+
 Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'], function () {
     // Route::get('/dashboard', 'DashboardController@index');
     // Route::get('/users', 'UserController@index');
@@ -44,12 +46,21 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'],
     Route::resource('inscripciones', 'InscripcionController');
     Route::post('/inscripciones-listar', 'InscripcionController@getAll')->name('inscripciones.listar');
     Route::post('/inscripciones-parametrico', 'InscripcionController@getParametrico')->name('inscripciones.param');
+
+    Route::get('/pagos-inscripcion/{id}', 'InscripcionController@getPagosInscripcion')->name('pagos.inscripcion');
+
     // persona-buscar
 
 
     Route::resource('sucursales', 'SucursalController');
     Route::post('/sucursales-listar', 'SucursalController@getAll')->name('sucursales.listar');
     Route::get('/sucursales-parametrico', 'SucursalController@getParametrico')->name('sucursales.param');
+
+
+
+
+    Route::get('/tarjeta-control/{id}', 'PdfController@tarjetaControl')->name('tarjeta.control');
+    Route::get('/credencial/{id}', 'PdfController@credencialInscripcion')->name('credencial');
 
 
 

@@ -39,8 +39,8 @@ class Persona extends Model
     static $rules = [
         'numero_documento' => 'required|unique:weps_persona,numero_documento',
         'nombre' => 'required|min:3|max:150',
-        'paterno' => 'required|min:3|max:150|one_not_empty:materno',
-        'materno' => 'required|min:3|max:150',
+        'paterno' => 'nullable|min:3|max:150|one_not_empty:materno',
+        'materno' => 'nullable|min:3|max:150',
         'genero' => 'required|in:MASCULINO,FEMENINO',
         'fecha_nacimiento' => 'required|date',
         'celular' => 'nullable|max:12',
@@ -79,6 +79,7 @@ class Persona extends Model
         'id_tipo_persona_fk' => 'Tipo de persona',
 
     ];
+
 
 
 
@@ -147,7 +148,7 @@ class Persona extends Model
             throw new \Exception('No se pudo encontrar el tipo de imagen');
         }
 
-        $imageName = '/foto/' . Str::random(10) . uniqid() . '.' . $type;
+        $imageName = 'foto/' . Str::random(10) . uniqid() . '.' . $type;
 
         // verifyPath(storage_path('app/public/foto'));
 

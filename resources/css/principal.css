@@ -461,19 +461,23 @@
 
 
 .table-hide-td .hide-td {
-    display: none!important;
+    display: none !important;
 }
 
 
 @media (min-width: 768px) {
     .sticky-side-div {
-      position: sticky;
-      top: calc(70px + 1.5rem);
+        position: sticky;
+        top: calc(70px + 1.5rem);
     }
-  }
+}
 
 
-  .choices__list.choices__list--dropdown{
+.choices__list.choices__list--dropdown {
 
     z-index: 50 !important;
-  }
+}
+
+.mdi-20px.mdi-set, .mdi-20px.mdi:before {
+    font-size: 20px;
+}

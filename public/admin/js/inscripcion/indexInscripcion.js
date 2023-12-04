@@ -167,8 +167,8 @@ $(function () {
 
     let imagenBase64 = null;
 
-    var instanciaCroppie = null;
-    var configCoppie = {
+    let instanciaCroppie = null;
+    let configCoppie = {
         viewport: {
             width: 300, // Ancho mínimo del área de recorte
             height: 300, // Altura mínima del área de recorte
@@ -182,14 +182,14 @@ $(function () {
         }
     };
 
-    var instanciaCroppieUpdate = null;
+    let instanciaCroppieUpdate = null;
 
     $("#imagen")
         .on("change", function (e) {
             e.preventDefault();
 
 
-            var files = e.target.files;
+            let files = e.target.files;
 
             if (files.length > 0) {
 
@@ -211,10 +211,10 @@ $(function () {
                     },
                     didOpen: function () {
 
-                        var reader = new FileReader();
+                        let reader = new FileReader();
 
                         reader.onload = function (event) {
-                            var imageUrl = event.target.result;
+                            let imageUrl = event.target.result;
                             $('#croppieContainer').html('<img src="' + imageUrl + '">');
                             instanciaCroppie = new Croppie($('#croppieContainer img')[0], configCoppie);
                         };
@@ -328,7 +328,7 @@ $(function () {
 
 
     function dataURLtoBlob(dataurl) {
-        var parts = dataurl.split(','), // Separar en dos partes
+        let parts = dataurl.split(','), // Separar en dos partes
             mime = parts[0].match(/:(.*?);/)[1], // Obtener el tipo MIME
             bstr = atob(parts[1]), // Decodificar base64
             n = bstr.length,
@@ -350,7 +350,7 @@ $(function () {
             let updateReader = new FileReader();
 
             updateReader.onload = function (event) {
-                var imageUrl = event.target.result;
+                let imageUrl = event.target.result;
                 $('#cropieContainerUpdate').html('<img src="' + imageUrl + '">');
                 instanciaCroppieUpdate = new Croppie($('#cropieContainerUpdate img')[0], configCoppie);
 
@@ -432,7 +432,7 @@ $(function () {
     }
 
 
-    function rowHtml(item,opacity=0) {
+    function rowHtml(item, opacity = 0) {
 
 
         let html =/*html*/ `<tr data-id="${item.id_inscripcion}" style='opacity:${opacity};-moz-opacity: ${opacity};filter: alpha(opacity=${opacity});'>
@@ -511,21 +511,45 @@ $(function () {
             <td>
                 <ul class="list-inline hstack gap-2 mb-0">
                     <li class="list-inline-item edit" >
-                        <a href="javascript:void(0);" class="text-muted hover-info d-inline-block view-item-btn" tooltip="tooltip" data-bs-placement="top" title="Ver Detalles">
-                            <i class="ri-eye-line fs-16"></i>
+                        <a href="javascript:void(0);" class="text-info hover-secondary d-inline-block view-item-btn" tooltip="tooltip" data-bs-placement="top" title="Ver Detalles de Inscripción">
+                            <i class="mdi mdi-eye-outline mdi-20px"></i>
                         </a>
                     </li>
                     <li class="list-inline-item edit" >
-                        <a href="javascript:void(0);" class="text-muted hover-warning d-inline-block edit-item-btn" tooltip="tooltip" data-bs-placement="top" title="Editar Persona">
-                            <i class="ri-pencil-line fs-16"></i>
+                        <a href="javascript:void(0);" class="text-warning hover-secondary  d-inline-block edit-item-btn" tooltip="tooltip" data-bs-placement="top" title="Editar Inscripción">
+                            <i class="mdi mdi-pencil-outline mdi-20px"></i>
                         </a>
                     </li>
-                    <li class="list-inline-item edit" >
-                        <a href="javascript:void(0);" class="text-muted hover-danger d-inline-block remove-item-btn" tooltip="tooltip" data-bs-placement="top" title="Eliminar Persona">
+                    <li class="list-inline-item edit d-none" >
+                        <a href="javascript:void(0);" class="text-muted hover-danger d-inline-block item-btn" tooltip="tooltip" data-bs-placement="top" title="Eliminar Persona">
                             <i class="ri-delete-bin-2-line fs-16"></i>
                         </a>
                     </li>
 
+                </ul>
+                <ul class="list-inline hstack gap-2 mb-0">
+                    <li class="list-inline-item edit" >
+                        <a href="javascript:void(0);" class="text-primary hover-secondary d-inline-block card-control-btn" tooltip="tooltip" data-bs-placement="top" title="TARJETA DE CONTROL">
+                            <i class="mdi mdi-card-text-outline mdi-20px"></i>
+                        </a>
+                    </li>
+                    <li class="list-inline-item edit" >
+                        <a href="javascript:void(0);" class="text-success hover-secondary d-inline-block card-btn" tooltip="tooltip" data-bs-placement="top" title="Credencial">
+                            <i class=" mdi mdi-card-account-details-star-outline mdi-20px"></i>
+                        </a>
+                    </li>
+                </ul>
+                <ul class="list-inline hstack gap-2 mb-0">
+                    <li class="list-inline-item edit" >
+                        <a href="javascript:void(0);" class="text-muted hover-secondary d-inline-block pay-btn" tooltip="tooltip" data-bs-placement="top" title="Registrar Pago">
+                            <i class="mdi mdi-cash-plus mdi-20px"></i>
+                        </a>
+                    </li>
+                    <li class="list-inline-item edit" >
+                        <a href="javascript:void(0);" class="text-secondary hover-secondary d-inline-block pay-list-btn" tooltip="tooltip" data-bs-placement="top" title="Listar Pagos">
+                            <i class=" mdi mdi-cash-register mdi-20px"></i>
+                        </a>
+                    </li>
                 </ul>
             </td>
         </tr>`;
@@ -567,16 +591,20 @@ $(function () {
         .on("click", ".edit-item-btn", function (e) {
             e.preventDefault();
 
+            limpiarForm();
+
             $("#formInscripcion").removeClass('was-validated');
+            $("#checkNuevaPersona").prop("disabled", true).prop("checked", false)
+            $("#containerCheckNuevaPersona").hide();
 
             let itemId = $(this).parents("tr").data("id");
 
 
-            $("#add-btn").text("Actualizar Persona");
+            $("#add-btn").text("Actualizar Inscripción");
 
-            $("#tituloModal").text("Actualizar Persona");
+            $("#tituloModal").text("Modificar Inscripcion");
 
-            $.get(baseUrl + '/admin/personas/' + itemId)
+            $.get(baseUrl + '/admin/inscripciones/' + itemId)
                 .done(function (res) {
 
 
@@ -586,20 +614,28 @@ $(function () {
                         if (Object.hasOwnProperty.call(res.data, key)) {
                             const element = res.data[key];
 
-                            $("#" + key).val(element);
+                            $("#tab-inscripcion").find("#" + key).val(element);
 
-                            if (key == "genero" || key == "estado_persona") {
+                            if (key == "estado_inscripcion") {
                                 // donde coincida name y value
                                 $("input[name='" + key + "']").filter("[value='" + element + "']").prop("checked", true);
                             }
 
-                            if (key == "foto" && element) {
-                                // donde coincida name y value
-                                $("#previev").attr("src", baseUrl + "/storage/" + element);
-                            }
 
                         }
                     }
+
+                    const nombrePersona = res.data.nombre + " " + (res.data.paterno || "") + " " + (res.data.materno || "");
+
+                    selectPersona.setChoices([{ value: res.data.id_persona, label: nombrePersona, id: res.data.id_persona }], 'value', 'label', true);
+                    selectPersona.setChoiceByValue(res.data.id_persona);
+                    selectPersona.disable();
+
+                    selectSucursales.setChoiceByValue(res.data.id_sucursal_fk);
+
+                    generateSelectGrupo(res.data.id_sucursal_fk);
+
+                    selectGrupos.setChoiceByValue(res.data.id_grupo_entrenamiento);
 
                     $("#showModal").modal("show");
                 })
@@ -641,6 +677,7 @@ $(function () {
             e.preventDefault();
 
 
+            return false;
             let itemId = $(this).closest("tr").data("id");
 
             let nombre = $(this).closest("tr").find(".nombre").text();
@@ -715,6 +752,59 @@ $(function () {
 
             $(this).removeData();
         })
+        .on("click", ".card-control-btn", function (e) {
+            e.preventDefault();
+
+            const idInscripcion = $(this).closest("tr").data("id");
+            const url = baseUrl + "/admin/tarjeta-control/" + idInscripcion;
+
+            window.open(url, "Tarjeta de Control", "width=800,height=800");
+
+            $(this).removeData();
+
+        })
+        .on("click", ".card-btn", function (e) {
+            e.preventDefault();
+
+            const idInscripcion = $(this).closest("tr").data("id");
+            const url = baseUrl + "/admin/credencial/" + idInscripcion;
+
+            window.open(url, "Tarjeta de Control", "width=800,height=800");
+
+            $(this).removeData();
+
+        })
+        .on("click", ".pay-btn", function (e) {
+
+            e.preventDefault();
+
+        })
+        .on("click", ".pay-list-btn", function (e) {
+            e.preventDefault();
+
+            const idInscripcion = $(this).closest("tr").data("id");
+
+            $.get(baseUrl + '/admin/pagos-inscripcion/' + idInscripcion)
+                .done(function (data) {
+
+                    htmlPagos(data.data);
+
+                    $("#modalPagos").modal("show");
+
+                })
+                .fail(function (jqXHR) {
+                    processError(jqXHR);
+                })
+
+
+            $(this).removeData();
+
+
+        })
+
+
+    // $("#modalPagos").modal("show");
+
 
 
     // $("#modalPhoto").modal("show");
@@ -730,12 +820,12 @@ $(function () {
     })
 
 
-    $("#showModal").modal("show");
+    // $("#showModal").modal("show");
 
     $("#ci")
         .on("change", function (e) {
             e.preventDefault();
-            $("#id_persona_psg").val("");
+            // $("#id_persona_psg").val("");
 
         })
 
@@ -755,9 +845,14 @@ $(function () {
                 return false;
             }
 
-            let confirn = await confirmarEnvio();
+            let accion = $("#action").val();
 
-            if (!confirn.value) {
+            const mensaje = accion == "crear" ? "¿Estas seguro de registrar la inscripción?" : "¿Estas seguro de actualizar la inscripción?";
+
+
+            let confirn = await confirmarEnvio("Si, " + accion.toUpperCase(), mensaje);
+
+            if (confirn == false) {
                 return;
             }
 
@@ -775,16 +870,16 @@ $(function () {
             }
 
 
-            let accion = $("#action").val();
 
             if (accion == "crear") {
+
                 crearInscripcion(data);
                 return;
             }
 
             if (accion == "actualizar") {
 
-                actualizarPersona(data);
+                actualizarInscripcion(data);
 
                 return;
             }
@@ -847,14 +942,15 @@ $(function () {
 
 
     function limpiarForm() {
-        $("#id_persona").val("");
+
+        $("#id_inscripcion").val("");
         $("#formInscripcion").removeClass('was-validated');
         $("#formInscripcion")[0].reset();
         $("#previev").attr("src", defaultImage);
         $("#imagen").val("");
         $("#action").val("crear");
-        $("#add-btn").text("Registrar Persona");
-        $("#tituloModal").text("Registrar Persona");
+        $("#add-btn").text("Registrar Inscripción");
+        $("#tituloModal").text("Registrar Inscripción");
 
         generateSelectSucursal();
         selectPersona.enable();
@@ -863,6 +959,8 @@ $(function () {
 
         $("#btn-tab-inscripcion").tab("show");
         $("#btn-tab-persona").hide();
+        $("#checkNuevaPersona").prop("disabled", false).prop("checked", false)
+        $("#containerCheckNuevaPersona").show();
     }
 
     $("#cancel-btn,#close-modal").click(function (e) {
@@ -882,7 +980,7 @@ $(function () {
                 if (data.success) {
                     $("#cancel-btn").trigger("click");
                     notification(data.message, "Inscripcion Registrada")
-                    let row = rowHtml(data.data,1);
+                    let row = rowHtml(data.data, 1);
                     $("#tbodyListaInscripcion").prepend(row);
                     $("#formInscripcion").removeClass('was-validated');
                 }
@@ -899,21 +997,21 @@ $(function () {
 
     }
 
-    function actualizarPersona(data) {
+    function actualizarInscripcion(data) {
         $("#add-btn").prop("disabled", true).addClass("mdi-spin mdi-loading");
 
         data.push({ name: "_method", value: "PUT" });
 
-        $.post(baseUrl + '/admin/personas/' + $("#id_persona").val(), data)
+        $.post(baseUrl + '/admin/inscripciones/' + $("#id_inscripcion").val(), data)
             .done(function (data) {
                 $("#add-btn").prop("disabled", false).removeClass("mdi-spin mdi-loading");
 
                 if (data.success) {
                     $("#cancel-btn").trigger("click");
 
-                    notification(data.message, "Persona Actualizada")
+                    notification(data.message, "Inscripción Actualizada")
                     let row = rowHtml(data.data);
-                    $("#tbodyListaInscripcion").find(`tr[data-id="${data.data.id_persona}"]`).replaceWith(row);
+                    $("#tbodyListaInscripcion").find(`tr[data-id="${data.data.id_inscripcion}"]`).replaceWith(row, 1);
 
                 }
 
@@ -943,7 +1041,7 @@ $(function () {
                             <h5 class=" mb-1 ">
                                 Detalles de Inscripción
                            </h5>
-                            <p class="text-muted ">${datos.numero || ""}</p>
+                            <p class="text-muted ">Nro. ${datos.numero || ""}</p>
 
 
                         </div>
@@ -1008,7 +1106,7 @@ $(function () {
         <div class="card" >
             <div class="card-body text-center">
                 <h5 class=" mb-1 ">
-                Detalles del Inscrito
+                Datos del Inscrito
         </h5>
                 <div class="position-relative d-inline-block">
                     <img src="${baseUrl}${datos.foto ? "/storage/" + datos.foto : "/assets/images/users/user-dummy-img.jpg"} " alt=""
@@ -1135,7 +1233,7 @@ $(function () {
 
 
     let elemet = document.querySelector('select#id_persona_inscribir');
-    var selectPersona = new Choices(elemet, choicesConfigAjax);
+    let selectPersona = new Choices(elemet, choicesConfigAjax);
 
     elemet.addEventListener('search', function (e) {
 
@@ -1225,31 +1323,127 @@ $(function () {
 
 
 
-        $("#checkNuevaPersona")
-            .on("change", function (e) {
+    $("#checkNuevaPersona")
+        .on("change", function (e) {
 
-                const checked = $(this).prop("checked");
-                selectPersona.clearChoices();
-                selectPersona.setChoices([{ value: '', label: '', disabled: true }], 'value', 'label', false);
-                selectPersona.setChoiceByValue("");
+            const checked = $(this).prop("checked");
+            selectPersona.clearChoices();
+            selectPersona.setChoices([{ value: '', label: '', disabled: true }], 'value', 'label', false);
+            selectPersona.setChoiceByValue("");
 
-                if (checked==false) {
-
-
-                    selectPersona.enable();
-                    $("#fieldSetPersona").prop("disabled", true);
-                    $("#btn-tab-persona").hide();
-
-                    return;
-                }
-
-                selectPersona.disable();
-
-                $("#btn-tab-persona").show();
-                $("#btn-tab-persona").tab("show");
-                $("#fieldSetPersona").prop("disabled", false);
+            if (checked == false) {
 
 
-            })
+                selectPersona.enable();
+                $("#fieldSetPersona").prop("disabled", true);
+                $("#btn-tab-persona").hide();
+
+                return;
+            }
+
+            selectPersona.disable();
+
+            $("#btn-tab-persona").show();
+            $("#btn-tab-persona").tab("show");
+            $("#fieldSetPersona").prop("disabled", false);
+
+
+        })
+
+
+
+
+
+    function htmlPagos(listadoPagos) {
+
+
+        let html = "";
+
+        if (listadoPagos.length == 0) {
+            html = /*html*/ `<tr>
+                    <td colspan="100%" class="text-center py-4" id="loadingPersonals">
+                        <span class="text-danger text-center">Sin Pagos Registrados...</span>
+                    </td>
+                </tr>`;
+
+            $("#tbodyListaPagos").html(html);
+
+        };
+
+
+        listadoPagos.forEach((item, index) => {
+
+
+
+            html +=/*html*/ `<tr data-id="${item.id_pago_mes_gestion}" >
+
+                <td class="numero">
+                    ${index + 1}
+                </td>
+                <td class="numero">
+                    ${item.gestion || ""}
+                </td>
+
+                <td class="numero">
+                    ${item.mes || ""}
+                </td>
+
+
+                <td class="monto">
+                    ${numeroMonto(item.monto || "")}
+
+                </td>
+                <td class="saldo">
+                    ${numeroMonto(item.saldo || "")}
+
+                </td>
+                <td class="oficina break-word"  >
+
+                   <span class="fw-medium"> ${fomatDate(item.fecha_pago)} </span>
+
+                </td>
+
+                <td class="tipoPersonal break-word">
+                    <div class="" style="max-width:150px;">
+
+                    ${item.observacion || ""}
+
+                    </div>
+                </td>
+
+                <td class="tipoPersonal">
+                    ${item.estado_pago || ""}
+                </td>
+
+                <td>
+                    <ul class="list-inline hstack gap-2 mb-0">
+                        <li class="list-inline-item edit" >
+                            <a href="javascript:void(0);" class="text-info hover-secondary d-inline-block view-item-btn" tooltip="tooltip" data-bs-placement="top" title="Ver Detalles de Inscripción">
+                                <i class="mdi mdi-eye-outline mdi-20px"></i>
+                            </a>
+                        </li>
+                        <li class="list-inline-item edit" >
+                            <a href="javascript:void(0);" class="text-warning hover-secondary  d-inline-block edit-item-btn" tooltip="tooltip" data-bs-placement="top" title="Editar Inscripción">
+                                <i class="mdi mdi-pencil-outline mdi-20px"></i>
+                            </a>
+                        </li>
+                        <li class="list-inline-item edit d-none" >
+                            <a href="javascript:void(0);" class="text-muted hover-danger d-inline-block item-btn" tooltip="tooltip" data-bs-placement="top" title="Eliminar Persona">
+                                <i class="ri-delete-bin-2-line fs-16"></i>
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </td>
+            </tr>`;
+
+
+        })
+
+        $("#tbodyListaPagos").html(html);
+
+    }
+
 
 });
