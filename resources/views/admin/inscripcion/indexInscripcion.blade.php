@@ -9,7 +9,7 @@
 
                         <div class="col-md-6">
                             <div class="search-box">
-                                <input type="search" class="form-control" placeholder="Buscar Persona, nombre o C.I."
+                                <input type="search" class="form-control" placeholder="Buscar Nro. Inscripción, nombre o C.I."
                                     id="inputBuscarPersona">
                                 <i class="ri-search-line search-icon"></i>
                             </div>
@@ -733,28 +733,226 @@
         data-bs-backdrop="static" data-bs-keyboard="false" data-bs-focus="false">
         <div class="modal-dialog modal-dialog-centered modal-lg modal-xl">
             <div class="modal-content border-0">
-                <div class="modal-header bg-soft-info p-3">
-                    <h5 class="modal-title" id="titleUpdatePhoto">Pagos de la Inscripción</h5>
+                <div class="modal-header bg-soft-secondary p-3">
+                    <h5 class="modal-title" >Pagos de la Inscripción Nro.: <span id="tituloModalPago" class="text-danger"></span></h5>
                     <button type="button" class="btn-close cancel-btn-photo" data-bs-dismiss="modal" aria-label="Close"
-                        id=""></button>
+                        id="btn-cancel-pay-x"></button>
                 </div>
 
-                <div class="modal-body" id="listadoPagos">
+                <div class="modal-body bg-light mb-0 pb-0" id="listadoPagos">
+
                     <div class="card ">
+                        <form id="formPagos" action="#" novalidate method="POST" onkeydown="return event.key != 'Enter';">
+                            <input type="hidden" id="id_inscripcion_pago" name="id_inscripcion" value="" />
+                            <input type="hidden" id="id_pago_mes_gestion"  value="" />
+                            <input type="hidden" id="actionPago"  value="registrar" />
+
+                            <div class="card-body">
+                                <h4 class="card-title text-center" id="actionTitlePago">Registrar Pago</h4>
+                                <div class="row mb-2">
+                                    <div class="col-md-12">
+                                        <label for="datosInscripcionPago" class="form-label">Datos de Inscripción</label>
+                                        <div type="text" class="form-control form-control-sm bg-light" id="datosInscripcionPago"  disabled ></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 col-lg-3">
+                                        <div class="choice-mb-none ">
+                                            <label for="id_gestion" class="form-label">Gestión <small
+                                                    class="text-danger">*</small> </label>
+
+                                            <select name="id_gestion" id="id_gestion" class="form-select form-select-sm"
+                                                required>
+                                                @foreach ($gestiones as $gestion)
+
+                                                        <option value="{{ $gestion->id_gestion }}" {{ $gestion->estado_gestion != "ACTIVO" ? "disabled" : "" }}>
+                                                            {{ $gestion->gestion }} {{ $gestion->estado_gestion != "ACTIVO" ? " - ".$gestion->estado_gestion : "" }}</option>
+
+                                                @endforeach
+
+                                            </select>
+
+                                            <div class="invalid-feedback">Por favor seleccione una Gestión</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-lg-3">
+                                        <div>
+                                            <label for="fecha_pago" class="form-label">Fecha de Pago <small
+                                                    class="text-danger">*</small> </label>
+
+                                            <input type="date" class="form-control form-control-sm" id="fecha_pago"
+                                                name="fecha_pago" required max="{{ date('Y-m-d') }}"
+                                                value="{{ date('Y-m-d') }}" />
+
+                                            <div class="invalid-feedback">
+                                                Por favor ingrese la fecha que se realizo el pago.
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-lg-3">
+                                        <div>
+                                            <label for="id_mes_fk" class="form-label">Mes del Pago
+                                                <small class="text-danger">*</small></label>
+
+                                            <select class="form-select form-select-sm" id="id_mes_fk" name="id_mes_fk"
+                                                required>
+
+                                                <option value="">Seleccione</option>
+                                                @foreach ($meses as $mes)
+                                                    <option value="{{ $mes->id_mes }}">
+                                                        {{ $mes->mes }}</option>
+                                                @endforeach
+
+                                            </select>
+                                            <div class="invalid-feedback">
+                                                Por favor Seleccione un Mes.
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-4 col-lg-3">
+                                        <div class="mt-1">
+                                            <label for="monto" class="form-label">Monto de Mensualidad
+                                                (Bs.)</label>
+                                            <input type="text" id="monto" name="monto"
+                                                class="form-control form-control-sm max-length txtDecimal" maxlength="8" required
+                                                placeholder=" Bs." />
+                                                <div class="invalid-feedback">
+                                                    Por favor ingrese el monto de la mensualidad, minimo 0 Bs.
+                                                </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-lg-3">
+                                        <div class="mt-1">
+                                            <label for="saldo" class="form-label">Saldo
+                                                (Bs.)</label>
+                                            <input type="text" id="saldo" name="saldo"
+                                                class="form-control form-control-sm max-length txtDecimal" maxlength="8"
+                                                placeholder=" Bs." />
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="col-md-4 col-lg-3">
+                                        <div class="mt-1">
+                                            <label for="" class="form-label">Estado del Pago <small
+                                                    class="text-danger">*</small> </label>
+                                            <div class="form-check form-radio-primary mb-0">
+                                                <input class="form-check-input" type="radio" name="estado_pago"
+                                                    value="COMPLETADO" id="estado_pago_completo" required>
+                                                <label class="form-check-label" for="estado_pago_completo">
+                                                    Completado
+                                                </label>
+                                            </div>
+                                            <div class="form-check form-radio-warning mb-1">
+                                                <input class="form-check-input" type="radio" name="estado_pago"
+                                                    value="PENDIENTE" id="estado_pago_pendiente" required>
+                                                <label class="form-check-label" for="estado_pago_pendiente">
+                                                    Pendiente
+                                                </label>
+                                                <div class="invalid-feedback">Por favor seleccione un Estado</div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div>
+                                            <label for="observacion_pago" class="form-label">Observación <small
+                                                    class="text-muted">(opcional)</small> </label>
+
+                                            <input type="text" class="form-control  form-control-sm txtDesc "
+                                                id="observacion_pago" name="observacion_pago">
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-lg-12">
+                                        <div class="d-flex justify-content-between">
+
+                                            <button type="submit" class="btn btn-danger btn-sm mdi" id="btn-cancel-pago">
+                                                <i class="ri-close-fill me-1 align-bottom"></i>
+                                                <span class=""> Cancelar Registro </span>
+                                            </button>
+
+
+                                            <button type="submit" class="btn btn-secondary btn-sm mdi" id="btn-add-pago">
+                                                <i class="ri-save-fill me-1 align-bottom"></i>
+                                                <span class=""> Registrar Pago </span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card mb-1">
+                        <div class="card-header border border-top">
+                            <form action="#" method="get" id="formGenerarPdfPagos" target="popupWindow"  onkeydown="return event.key != 'Enter';" >
+                            <div class="row">
+                                <div class="col-md-4 col-lg-3">
+                                    <h5 class="card-title">Listado de Pagos</h5>
+                                </div>
+                                <div class="col-md-4 col-lg-3">
+                                    <div class="choice-mb-none ">
+                                        <select name="id_gestion" id="filtro_gestion" class="form-select form-select-sm"
+                                            required>
+                                            <option value="">Seleccione una Gestión</option>
+                                            @foreach ($gestiones as $gestion)
+
+                                                    <option value="{{ $gestion->id_gestion }}" >
+                                                        {{ $gestion->gestion }} </option>
+
+                                            @endforeach
+
+                                        </select>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-lg-3">
+                                    <div class="choice-mb-none ">
+                                        <select name="estado_pago" id="filtro_estado_pago" class="form-select form-select-sm"
+                                            required>
+                                            <option value="">Seleccione estado</option>
+                                            <option value="PENDIENTE">Pendiente</option>
+                                            <option value="COMPLETADO">Completado</option>
+
+
+                                        </select>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3 text-end" >
+                                    <button type="button" class="btn btn-sm btn-danger" id="btnPdfPagos">
+                                        <i class="bx bxs-file-pdf align-middle me-1"></i>
+                                        PDF
+                                    </button>
+                                </div>
+                            </div>
+                            </form>
+                        </div>
+
                         <div class="card-body ">
-                            <div class="table-responsive table-card  overflow-auto scroll-style" style="height: 65vh;"
+                            <div class="table-responsive table-card  overflow-auto scroll-style" style="height: 40vh;"
                                 id="containerListaInscripcions">
                                 <table class="table align-middle table-wrap table-sm  mb-0" id="tablaPagos">
                                     <thead class="table-light sticky-top top-0 z-index-10 ">
                                         <tr>
                                             <th data-sort="nombre" scope="col">#</th>
-                                            <th data-sort="nombre" scope="col">Mes</th>
                                             <th data-sort="nombre" scope="col">Gestión</th>
+                                            <th data-sort="nombre" scope="col">Mes</th>
                                             <th data-sort="ci" scope="col"> Monto (Bs.)</th>
                                             <th data-sort="celular" scope="col">Saldo</th>
                                             <th data-sort="oficina" scope="col">Fecha de Pago</th>
-                                            <th data-sort="tipoPersonal" scope="col"> Observación  </th>
-                                            <th data-sort="tipoPersonal" scope="col"> Estado  </th>
+                                            <th data-sort="tipoPersonal" scope="col"> Observación </th>
+                                            <th data-sort="tipoPersonal" scope="col"> Estado </th>
                                             <th scope="col">Acciones</th>
                                         </tr>
                                     </thead>
@@ -773,14 +971,17 @@
                         <!--end add modal-->
 
                     </div>
+                    <div class="modal-footer mt-1 p-0 d-flex justify-content-center">
+                        <div class="hstack gap-2  text-center">
+                            <button type="button" class="btn btn-light text-danger " data-bs-dismiss="modal" id="btn-cancel-pay">
+                                <i class="ri-close-fill me-1 align-bottom"></i>
+                                Cerrar
+                            </button>
 
-                </div>
-                <div class="modal-footer mt-1 d-flex justify-content-center">
-                    <div class="hstack gap-2  text-center">
-                        <button type="button" class="btn btn-light text-danger " data-bs-dismiss="modal">Cerrar</button>
-
+                        </div>
                     </div>
                 </div>
+
             </div>
 
         </div>
@@ -981,13 +1182,13 @@
     <div class="page-title-right">
         <ol class="breadcrumb m-0">
             <li class="breadcrumb-item"><a href="javascript: void(0);"></a>Inicio</li>
-            <li class="breadcrumb-item active">Administrar Personas </li>
+            <li class="breadcrumb-item active">Administrar Inscripciones </li>
         </ol>
     </div>
 @endsection
 
 @section('title')
-    Administración de Personas
+    Administración de Inscripciones
 @endsection
 
 @section('js')

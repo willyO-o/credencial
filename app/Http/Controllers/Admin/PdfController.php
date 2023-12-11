@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
 use App\Lib\reportesrt\Reportes;
+use App\Models\Admin\Valoracion;
 use App\Models\Admin\Inscripcion;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 
 class PdfController extends Controller
@@ -67,6 +69,55 @@ class PdfController extends Controller
     }
 
 
+
+    public function pagosInscripcion(Request $request,$id)
+    {
+
+
+        $inscripcion= Inscripcion::listAll([],$id)->first();
+
+
+        if(empty($inscripcion->id_inscripcion)){
+            abort(404);
+        }
+
+        $filtros["i.id_inscripcion" ]= $id;
+        empty($request->input('id_gestion')) ?: $filtros["pmg.id_gestion"] = $request->input('id_gestion');
+        empty($request->input('estado_pago')) ?: $filtros["estado_pago"] = $request->input('estado_pago');
+
+
+        $pagos = Inscripcion::getPagosInscripcion($filtros)->get();
+
+        $datos['inscripcion'] = $inscripcion;
+        $inscripcion= Inscripcion::find($id);
+        $datos['entrenador'] = $inscripcion->grupoEntrenamiento->entrenador;
+        $datos["pagos"] = $pagos;
+
+        // dd($datos);
+
+        $this->reportes->pagosInscripcion($datos);
+
+        exit;
+
+    }
+
+
+    public function seguimiento($idValoracion)
+    {
+        $valoracion= Valoracion::getValoracion($idValoracion)->get();
+
+        // if(empty($valoracion->id_valoracion_caracteristica)){
+        //     abort(404);
+        // }
+
+        $datos['valoracion'] = $valoracion;
+        $datos["caracteristicas"] = Valoracion::getCaracteristicasAtributo()->get();
+
+        $this->reportes->tablaValoracion($datos);
+
+        exit;
+
+    }
 
 
 }

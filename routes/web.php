@@ -49,8 +49,9 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'],
 
     Route::get('/pagos-inscripcion/{id}', 'InscripcionController@getPagosInscripcion')->name('pagos.inscripcion');
 
-    // persona-buscar
+    Route::resource('pagos-mes-gestion', 'PagoMesGestionController');
 
+    // persona-buscar
 
     Route::resource('sucursales', 'SucursalController');
     Route::post('/sucursales-listar', 'SucursalController@getAll')->name('sucursales.listar');
@@ -61,6 +62,9 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'],
 
     Route::get('/tarjeta-control/{id}', 'PdfController@tarjetaControl')->name('tarjeta.control');
     Route::get('/credencial/{id}', 'PdfController@credencialInscripcion')->name('credencial');
+    Route::get('/pagos-inscripcion-pdf/{id}', 'PdfController@pagosInscripcion')->name('pagos.inscripcion.pdf');
+
+    Route::get('/reporte-seguimiento/{id}', 'PdfController@seguimiento')->name('reporte.seguimiento');
 
 
 

@@ -149,6 +149,7 @@ class Inscripcion extends Model
                     $query->whereRaw("concat(nombre,' ',COALESCE(paterno,''),' ',COALESCE(materno,''),' ',numero_documento) LIKE ?", ["%$search%"])
                         ->orWhereRaw("concat(COALESCE(paterno,''),' ',COALESCE(materno,''),' ',nombre,' ',numero_documento) LIKE ?", ["%$search%"])
                         ->orWhereRaw("concat(nombre,' ',COALESCE(materno,''),' ',COALESCE(paterno,''),' ',numero_documento) LIKE ?", ["%$search%"])
+                        ->orWhereRaw("concat(nombre,' ',COALESCE(materno,''),' ',COALESCE(paterno,''),' ',numero) LIKE ?", ["%$search%"])
                         ->orWhereRaw("concat(numero_documento,' ',COALESCE(paterno,''),' ',nombre,' ',COALESCE(materno,'')) LIKE ?", ["%$search%"]);
                 });
             }
@@ -184,7 +185,7 @@ class Inscripcion extends Model
 
 
         $query = DB::table('weps_inscripcion as i')
-            ->selectRaw("id_pago_mes_gestion, gestion, mes, monto, saldo, pmg.observacion,estado_pago,fecha_pago")
+            ->selectRaw("id_pago_mes_gestion, gestion, mes, monto, saldo, pmg.observacion_pago,estado_pago,fecha_pago")
             ->join('weps_pago_mes_gestion as pmg', 'pmg.id_inscripcion', '=', 'i.id_inscripcion')
             ->join('weps_gestion as g', 'g.id_gestion', '=', 'pmg.id_gestion')
             ->join('weps_mes as m', 'm.id_mes', '=', 'pmg.id_mes_fk')

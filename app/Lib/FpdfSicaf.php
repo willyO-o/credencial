@@ -67,8 +67,9 @@ class FpdfSicaf extends exFPDF
     public function __construct()
     {
         parent::__construct();
-        setlocale(LC_ALL, "es_ES");
-        date_default_timezone_set('America/La_Paz');
+        // setlocale(LC_ALL, "es_ES");
+        // date_default_timezone_set('America/La_Paz');
+        $this->AliasNbPages();
     }
 
 
@@ -87,7 +88,7 @@ class FpdfSicaf extends exFPDF
 
 
 
-            // $this->Image(public_path('img/membretes/menbrete_horizontal.jpg'), 0, 0, 219, 280, 'JPG');
+            $this->Image(public_path('/img/logo/membrete_rt.jpg'), 0, 0, 219, 280, 'JPG');
         }
         // dar un espacio arriba para el logo
 
@@ -104,7 +105,7 @@ class FpdfSicaf extends exFPDF
             $this->Cell(150, 6, utf8Decode(config('app.constants.name_full')), 0, 0, "R");
 
             $this->SetY(-10);
-            $this->Cell(0, 6, utf8Decode('Página') . " " . $this->PageNo(), 0, 0, 'R');
+            $this->Cell(0, 6, utf8Decode('Página') . " " . $this->PageNo(). ' de  {nb}' , 0, 0, "R");
         }
     }
 

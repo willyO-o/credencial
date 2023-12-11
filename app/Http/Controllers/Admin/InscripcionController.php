@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
-use App\Models\Admin\Persona;
+use App\Models\Admin\Gestion;
 
+use App\Models\Admin\Persona;
 use App\Models\Admin\Inscripcion;
 use App\Models\Admin\TipoPersona;
 use Illuminate\Support\Facades\DB;
@@ -21,9 +22,13 @@ class InscripcionController extends Controller
         $tipoPersona = TipoPersona::where('estado_tipo', 'ACTIVO')->get();
 
         $estadoPersona = Persona::select('estado_persona')->distinct()->get();
+        $meses= DB::table('weps_mes')->orderBy('id_mes')->get();
+        $gestiones=  Gestion::orderBy('id_gestion','DESC')->get();
 
         return view('admin.inscripcion.indexInscripcion')
             ->with('estadoPersona', $estadoPersona)
+            ->with('meses', $meses)
+            ->with('gestiones', $gestiones)
             ->with('tipoPersona', $tipoPersona);
     }
 
@@ -227,10 +232,14 @@ class InscripcionController extends Controller
     }
 
 
-    public function getPagosInscripcion($idInscripcion)
+    public function getPagosInscripcion(Request $request ,$idInscripcion)
     {
 
-        $pagos = Inscripcion::getPagosInscripcion(["i.id_inscripcion" => $idInscripcion])->get();
+        $filtros["i.id_inscripcion" ]= $idInscripcion;
+        empty($request->input('id_gestion')) ?: $filtros["pmg.id_gestion"] = $request->input('id_gestion');
+        empty($request->input('estado_pago')) ?: $filtros["estado_pago"] = $request->input('estado_pago');
+
+        $pagos = Inscripcion::getPagosInscripcion($filtros)->get();
 
         return response()->json([
 

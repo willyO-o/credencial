@@ -437,7 +437,7 @@ $(function () {
 
         let html =/*html*/ `<tr data-id="${item.id_inscripcion}" style='opacity:${opacity};-moz-opacity: ${opacity};filter: alpha(opacity=${opacity});'>
 
-                <td class="numero">
+            <td class="numero">
                 ${item.numero || ""}
             </td>
 
@@ -501,7 +501,7 @@ $(function () {
 
                 </div>
             </td>
-            <td class="grupo break-word">
+            <td class="sucursal break-word">
                 <div class="" style="max-width:150px;">
                     ${item.nombre_sucursal || ""}
 
@@ -540,11 +540,7 @@ $(function () {
                     </li>
                 </ul>
                 <ul class="list-inline hstack gap-2 mb-0">
-                    <li class="list-inline-item edit" >
-                        <a href="javascript:void(0);" class="text-muted hover-secondary d-inline-block pay-btn" tooltip="tooltip" data-bs-placement="top" title="Registrar Pago">
-                            <i class="mdi mdi-cash-plus mdi-20px"></i>
-                        </a>
-                    </li>
+
                     <li class="list-inline-item edit" >
                         <a href="javascript:void(0);" class="text-secondary hover-secondary d-inline-block pay-list-btn" tooltip="tooltip" data-bs-placement="top" title="Listar Pagos">
                             <i class=" mdi mdi-cash-register mdi-20px"></i>
@@ -784,18 +780,24 @@ $(function () {
 
             const idInscripcion = $(this).closest("tr").data("id");
 
-            $.get(baseUrl + '/admin/pagos-inscripcion/' + idInscripcion)
-                .done(function (data) {
+            const numeroInscripcion = $(this).closest("tr").find(".numero").text()
 
-                    htmlPagos(data.data);
+            const nombrePersona = $(this).closest("tr").find(".nombre").text()
+            const nombreGrupoEntrenamiento = $(this).closest("tr").find(".grupo").text()
+            const nombreSucursal = $(this).closest("tr").find(".sucursal").text()
 
-                    $("#modalPagos").modal("show");
+            const textoConcatenado = `<b class="text-danger">${numeroInscripcion.trim()} </b>  - <b class="">${nombrePersona.trim()}</b>  -  ${nombreGrupoEntrenamiento.trim()}  - SUC.  ${nombreSucursal.trim()} `;
 
-                })
-                .fail(function (jqXHR) {
-                    processError(jqXHR);
-                })
+            const datosInscripcion = textoConcatenado.replace(/\s\s+/g, ' ').trim()
 
+            $("#tituloModalPago").text(numeroInscripcion);
+            $("#datosInscripcionPago").html(datosInscripcion);
+
+            $("#id_inscripcion_pago").val(idInscripcion);
+
+            $("#modalPagos").modal("show");
+
+            cargarPagos(idInscripcion);
 
             $(this).removeData();
 
@@ -804,6 +806,8 @@ $(function () {
 
 
     // $("#modalPagos").modal("show");
+
+
 
 
 
@@ -1361,7 +1365,7 @@ $(function () {
 
         if (listadoPagos.length == 0) {
             html = /*html*/ `<tr>
-                    <td colspan="100%" class="text-center py-4" id="loadingPersonals">
+                    <td colspan="100%" class="text-center py-4" id="loadingPagosInscripcion">
                         <span class="text-danger text-center">Sin Pagos Registrados...</span>
                     </td>
                 </tr>`;
@@ -1375,7 +1379,7 @@ $(function () {
 
 
 
-            html +=/*html*/ `<tr data-id="${item.id_pago_mes_gestion}" >
+            html +=/*html*/ `<tr data-id="${item.id_pago_mes_gestion}"  class="trPago">
 
                 <td class="numero">
                     ${index + 1}
@@ -1412,26 +1416,22 @@ $(function () {
                 </td>
 
                 <td class="tipoPersonal">
-                    ${item.estado_pago || ""}
+
+                    <span class="badge badge-soft-${item.estado_pago == "PENDIENTE" ? "warning" : "success"}">${item.estado_pago || ""}</span>
                 </td>
 
                 <td>
                     <ul class="list-inline hstack gap-2 mb-0">
-                        <li class="list-inline-item edit" >
-                            <a href="javascript:void(0);" class="text-info hover-secondary d-inline-block view-item-btn" tooltip="tooltip" data-bs-placement="top" title="Ver Detalles de Inscripción">
-                                <i class="mdi mdi-eye-outline mdi-20px"></i>
-                            </a>
-                        </li>
-                        <li class="list-inline-item edit" >
-                            <a href="javascript:void(0);" class="text-warning hover-secondary  d-inline-block edit-item-btn" tooltip="tooltip" data-bs-placement="top" title="Editar Inscripción">
-                                <i class="mdi mdi-pencil-outline mdi-20px"></i>
-                            </a>
-                        </li>
-                        <li class="list-inline-item edit d-none" >
-                            <a href="javascript:void(0);" class="text-muted hover-danger d-inline-block item-btn" tooltip="tooltip" data-bs-placement="top" title="Eliminar Persona">
-                                <i class="ri-delete-bin-2-line fs-16"></i>
-                            </a>
-                        </li>
+
+                        ${item.estado_pago == "PENDIENTE" ?
+                    `<li class="list-inline-item " >
+                                    <a href="javascript:void(0);" class="text-warning hover-secondary  d-inline-block edit-item-btn-pago" tooltip="tooltip" data-bs-placement="top" title="Editar Pago">
+                                        <i class="mdi mdi-pencil-outline mdi-20px"></i>
+                                    </a>
+                                </li>`
+                    :
+                    ""
+                }
 
                     </ul>
 
@@ -1445,5 +1445,237 @@ $(function () {
 
     }
 
+
+
+
+    ///***********************************            PAGOS              */
+
+
+    $("#formPagos")
+        .submit(async function (e) {
+            e.preventDefault();
+
+            let form = $(this);
+            form.addClass('was-validated');
+
+            if (form[0].checkValidity() === false) {
+                e.stopPropagation();
+                return false;
+            }
+
+            let accion = $("#actionPago").val();
+
+            const mensaje = accion == "crear" ? "¿Estas seguro de registrar el pago?" : "¿Estas seguro de actualizar el pago?";
+
+            const confimar = await confirmarEnvio("Si, " + accion.toUpperCase(), mensaje);
+
+            if (confimar == false) {
+                return;
+            }
+
+            let datos = $(this).serializeArray();
+            datos.push({ name: "_token", value: crfToken });
+
+
+            if (accion == "registrar") {
+
+                crearPago(datos);
+                return;
+            }
+
+            if (accion == "actualizar") {
+
+                datos.push({ name: "_method", value: "PUT" });
+                actualizarPago(datos);
+
+                return;
+            }
+
+
+
+        })
+
+
+    function crearPago(data) {
+
+        $("#btn-add-pago").prop("disabled", true).addClass("mdi-spin mdi-loading");
+
+        $.post(baseUrl + '/admin/pagos-mes-gestion', data)
+            .done(function (res) {
+
+                $("#btn-add-pago").prop("disabled", false).removeClass("mdi-spin mdi-loading");
+
+                if (res.success) {
+
+                    notification(res.message, "Pago Registrado")
+                    limpiarFormPago(false);
+                    cargarPagos($("#id_inscripcion_pago").val());
+                }
+
+            })
+            .fail(function (jqXHR) {
+
+                $("#btn-add-pago").prop("disabled", false).removeClass("mdi-spin mdi-loading");
+
+                processError(jqXHR);
+
+            })
+
+    }
+
+
+    function actualizarPago(data) {
+
+        $("#btn-add-pago").prop("disabled", true).addClass("mdi-spin mdi-loading");
+
+        $.post(baseUrl + '/admin/pagos-mes-gestion/' + $("#id_pago_mes_gestion").val(), data)
+
+            .done(function (res) {
+
+                $("#btn-add-pago").prop("disabled", false).removeClass("mdi-spin mdi-loading");
+
+                if (res.success) {
+
+                    notification(res.message, "Pago Actualizado")
+                    limpiarFormPago(false);
+                    cargarPagos($("#id_inscripcion_pago").val());
+                }
+
+            })
+            .fail(function (jqXHR) {
+
+                $("#btn-add-pago").prop("disabled", false).removeClass("mdi-spin mdi-loading");
+
+                processError(jqXHR);
+
+            })
+
+    }
+
+
+    $("#btn-cancel-pay,#btn-cancel-pay-x").click(function (e) {
+        e.preventDefault();
+        limpiarFormPago();
+    })
+
+    function limpiarFormPago(all = true) {
+        $("#formPagos")[0].reset();
+        $("#formPagos").removeClass('was-validated');
+        $("#actionPago").val("registrar");
+        $("#btn-add-pago span").text("Registrar Pago");
+        $("#actionTitlePago").text("Registrar Pago");
+        $("#id_pago_mes_gestion").val("");
+        $("#formPagos").find("#fecha_pago").prop("disabled", false);
+
+        $("#formPagos").find("select").prop("disabled", false);
+
+
+
+        if (all) {
+            $("#id_inscripcion_pago").val("");
+            $("#datosInscripcionPago").text("");
+        }
+    }
+
+
+    function cargarPagos(idInscripcion) {
+
+
+        loadingTable($("#tbodyListaPagos"));
+
+        let datos = {
+            id_gestion: $("#filtro_gestion").val(),
+            estado_pago: $("#filtro_estado_pago").val(),
+        }
+
+        $.get(baseUrl + '/admin/pagos-inscripcion/' + idInscripcion,datos)
+            .done(function (data) {
+                htmlPagos(data.data);
+            })
+            .fail(function (jqXHR) {
+                processError(jqXHR);
+            })
+
+    }
+
+    $("#tbodyListaPagos")
+        .on("click", ".edit-item-btn-pago", function (e) {
+            e.preventDefault();
+
+            const idPago = $(this).closest("tr.trPago").data("id");
+
+            $("#tbodyListaPagos").find("tr.trPago").removeClass("table-info");
+
+            $(this).closest("tr.trPago").addClass("table-info");
+
+            $("#actionPago").val("actualizar");
+            $("#btn-add-pago span").text("Actualizar Pago");
+            $("#actionTitlePago").text("Actualizar Pago");
+            $("#formPagos").find("select").prop("disabled", true);
+            $("#formPagos").find("#fecha_pago").prop("disabled", true);
+            $.get(baseUrl + '/admin/pagos-mes-gestion/' + idPago)
+
+                .done(function (data) {
+
+                    $("#id_pago_mes_gestion").val(data.data.id_pago_mes_gestion);
+
+                    for (const key in data.data) {
+                        if (Object.hasOwnProperty.call(data.data, key)) {
+                            const element = data.data[key];
+
+                            $("#formPagos").find("#" + key).val(element);
+
+                            if (key == "estado_pago") {
+                                // donde coincida name y value
+                                $("#formPagos").find("input[name='" + key + "']").filter("[value='" + element + "']").prop("checked", true);
+                            }
+
+                        }
+                    }
+
+                })
+                .fail(function (jqXHR) {
+                    processError(jqXHR);
+
+                })
+
+
+            $(this).removeData();
+
+
+        })
+
+
+    $("#btn-cancel-pago").click(function (e) {
+        e.preventDefault();
+
+        $("#tbodyListaPagos").find("tr.trPago").removeClass("table-info");
+        limpiarFormPago(false);
+    })
+
+
+    $("#btnPdfPagos")
+        .click(function (e) {
+            e.preventDefault();
+
+            const idInscripcion = $("#id_inscripcion_pago").val();
+
+            const url = baseUrl + "/admin/pagos-inscripcion-pdf/" + idInscripcion;
+
+            $("#formGenerarPdfPagos").attr("action", url);
+
+            window.open('about:blank', 'popupWindow', 'width=800,height=800,scrollbars=yes');
+            $("#formGenerarPdfPagos").submit();
+
+
+        })
+
+    $("#filtro_gestion,#filtro_estado_pago")
+        .on("change", function (e) {
+            e.preventDefault();
+            const idInscripcion = $("#id_inscripcion_pago").val();
+
+            cargarPagos(idInscripcion);
+        })
 
 });
