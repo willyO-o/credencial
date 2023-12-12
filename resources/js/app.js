@@ -3,7 +3,7 @@ import './bootstrap';
 import './principal';
 
 // import  '../../public/admin/js/persona/indexPersona';
-import  '../../public/admin/js/inscripcion/indexInscripcion';
+// import  '../../public/admin/js/inscripcion/indexInscripcion';
 
 
 import '../css/app.css';

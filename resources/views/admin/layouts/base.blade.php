@@ -19,14 +19,14 @@
 
     @include('admin.layouts.head-css')
 
-    {{-- <link rel="stylesheet" href="{{ url('assets/css/posgrado.css') }}"> --}}
-    {{-- <script src="/assets/js/autocomplete.js"></script> --}}
+
 
     @yield('css')
-    {{-- <link rel="stylesheet" href="{{ url('css/app-d80a4ba8.css') }}"> --}}
+
+    <link rel="stylesheet" href="{{ url('/admin/css/app-81402506.css') }}">
 
 
-    @vite(['resources/sass/app.scss'])
+    {{-- @vite(['resources/sass/app.scss']) --}}
 
 
 
@@ -95,17 +95,16 @@
 
 
 
-    {{-- <script src="{{ url('/js/app-15fbb1a5.js') }}"></script> --}}
+    <script src="{{ url('/admin/js/app-b71f58e2.js') }}"></script>
 
     @yield('js')
 
 
 
     <script src="{{ url('/assets/js/app.js') }}"></script>
-    {{-- <script src="{{ url('js/almacen/alertaAlmacen.js') }}"></script> --}}
 
 
-    @vite(['resources/js/app.js'])
+    {{-- @vite(['resources/js/app.js']) --}}
 
 </body>
 
