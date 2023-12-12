@@ -762,7 +762,7 @@ class Reportes extends  FpdfSicaf
 
         //redondear media a 1 decimal
 
-        $media = round($media/$contador,1);
+        $media = $media == 0 ? " 0" : round($media / $contador, 1);
 
         return $media;
 

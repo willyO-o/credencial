@@ -49,7 +49,7 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link menu-link" href="{{ route('personas.index') }}" aria-expanded="false">
-                        <i class="mdi mdi-account"></i> <span data-key="t-persona">Persona</span>
+                        <i class="mdi mdi-account"></i> <span data-key="t-personas">Personas</span>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -60,6 +60,11 @@
                 <li class="nav-item">
                     <a class="nav-link menu-link" href="{{ route('categorias.index') }}" aria-expanded="false">
                         <i class="mdi mdi-format-list-bulleted"></i> <span data-key="t-categorias">Categorias</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link menu-link" href="{{ route('seguimientos.index') }}" aria-expanded="false">
+                        <i class="mdi mdi-format-list-bulleted"></i> <span data-key="t-seguimientos">Seguimientos</span>
                     </a>
                 </li>
 

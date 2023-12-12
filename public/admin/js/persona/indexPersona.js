@@ -333,10 +333,10 @@ $(function () {
     }
 
 
-    function rowHtml(item) {
+    function rowHtml(item,opacity = 0) {
 
 
-        let html =/*html*/ `<tr data-id="${item.id_persona}" style='opacity:0;-moz-opacity: 0;filter: alpha(opacity=0);'>
+        let html =/*html*/ `<tr data-id="${item.id_persona}" style='opacity:${opacity};-moz-opacity: ${opacity};filter: alpha(opacity=${opacity});'>
 
             <td class="nombre">
                 ${item.nombre} ${item.paterno || ""} ${item.materno || ""}
@@ -689,7 +689,7 @@ $(function () {
                     $(".cancel-btn-photo")[0].click();
 
                     notification(data.message, "Foto de la Persona Actualizada")
-                    let row = rowHtml(data.data);
+                    let row = rowHtml(data.data,1);
                     $("#tbodyListaPersonal").find(`tr[data-id="${data.data.id_persona}"]`).replaceWith(row);
 
                 }
@@ -730,7 +730,7 @@ $(function () {
                 if (data.success) {
                     $("#cancel-btn").trigger("click");
                     notification(data.message, "Persona Registrada")
-                    let row = rowHtml(data.data);
+                    let row = rowHtml(data.data,1);
                     $("#tbodyListaPersonal").prepend(row);
                     $("#formPersona").removeClass('was-validated');
                 }
@@ -760,7 +760,7 @@ $(function () {
                     $("#cancel-btn").trigger("click");
 
                     notification(data.message, "Persona Actualizada")
-                    let row = rowHtml(data.data);
+                    let row = rowHtml(data.data,1);
                     $("#tbodyListaPersonal").find(`tr[data-id="${data.data.id_persona}"]`).replaceWith(row);
 
                 }

@@ -1014,7 +1014,7 @@ $(function () {
                     $("#cancel-btn").trigger("click");
 
                     notification(data.message, "Inscripción Actualizada")
-                    let row = rowHtml(data.data);
+                    let row = rowHtml(data.data,1);
                     $("#tbodyListaInscripcion").find(`tr[data-id="${data.data.id_inscripcion}"]`).replaceWith(row, 1);
 
                 }

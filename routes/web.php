@@ -67,5 +67,9 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'],
     Route::get('/reporte-seguimiento/{id}', 'PdfController@seguimiento')->name('reporte.seguimiento');
 
 
+    Route::resource('seguimientos', 'ValoracionController');
+    Route::post('/seguimientos-listar', 'ValoracionController@getAll')->name('seguimientos.listar');
+    Route::get('/seguimientos-caracteristicas-atributo', 'ValoracionController@getCaracteristicasAtributo')->name('seguimientos.caracteristicas.atributo');
+
 
 });
