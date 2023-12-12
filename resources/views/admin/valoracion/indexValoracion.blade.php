@@ -1026,7 +1026,7 @@
     <script src="{{ url('/assets/libs/glightbox/js/glightbox.min.js') }}"></script>
     <script src="{{ url('/js/plugins/croppie_2.6.5_croppie.min.js') }}"></script>
 
-    {{-- <script src="{{ url('/admin/js/inscripcion/indexInscripcion.js') }}"></script> --}}
+    <script src="{{ url('/admin/js/valoracion/indexValoracion.js') }}"></script>
 
     <!-- Sweet Alerts js -->
 @endsection
