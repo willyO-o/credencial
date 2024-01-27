@@ -104,7 +104,10 @@ class PdfController extends Controller
 
     public function seguimiento($idValoracion)
     {
+
+        $datosValoracion= Valoracion::findOrfail($idValoracion);
         $valoracion= Valoracion::getValoracion($idValoracion)->get();
+
 
         // if(empty($valoracion->id_valoracion_caracteristica)){
         //     abort(404);
@@ -112,6 +115,8 @@ class PdfController extends Controller
 
         $datos['valoracion'] = $valoracion;
         $datos["caracteristicas"] = Valoracion::getCaracteristicasAtributo()->get();
+        $datos["inscripcion"] = Valoracion::listAll([],$datosValoracion->id_inscripcion_fk)->first();
+        $datos["datosValoracion"] = $datosValoracion;
 
         $this->reportes->tablaValoracion($datos);
 

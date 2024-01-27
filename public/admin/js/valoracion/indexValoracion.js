@@ -6,6 +6,13 @@ $(function () {
 
     const defaultImage = baseUrl + "/assets/images/users/user-dummy-img.jpg";
 
+    const estadoInscripcion = {
+        "PENDIENTE": "warning",
+        "INSCRITO": "success",
+        "CONCLUIDO": "danger",
+    }
+
+
 
 
     let listaSucursales = [];
@@ -294,13 +301,13 @@ $(function () {
                 ${item.numero || ""}
             </td>
 
-            <td class="">
+            <td class="datosPersonales">
 
                 <div class="d-flex align-items-center">
                     <div class="flex-shrink-0 me-2">
-                        ${item.foto ? `<a class="image-popup cursor-pointer  "> <img src="${baseUrl}/storage/${item.foto}" alt="" class="avatar-lg  rounded"> </a>` : `<img src="${baseUrl}/assets/images/users/user-dummy-img.jpg" alt="" class="avatar-lg  ">`}
+                        ${item.foto ? `<a class="image-popup cursor-pointer  "> <img src="${baseUrl}/storage/${item.foto}" alt="" class="avatar-lg   rounded photo-student"> </a>` : `<img src="${baseUrl}/assets/images/users/user-dummy-img.jpg" alt="" class="avatar-lg  ">`}
                     </div>
-                            <div class="flex-grow-1">
+                    <div class="flex-grow-1">
                                 <h5 class="fs-14 mb-1">
 
                                     <a href="javascript:void(0)" class="text-dark nombre">${item.nombre} ${item.paterno || ""} ${item.materno || ""} </a>
@@ -311,9 +318,8 @@ $(function () {
                                 <p class="text-muted mb-0">Genero: <span class="fw-medium"> ${item.genero || ""} </span></p>
                                 <p class="text-muted mb-0">Celular: <span class="fw-medium"> ${item.celular || "-"} </span></p>
 
-                            </div>
-                        </div>
-
+                    </div>
+                </div>
 
             </td>
 
@@ -337,7 +343,7 @@ $(function () {
             </td>
 
             <td class="tipoPersonal">
-                ${item.estado_inscripcion || ""}
+                <span class="badge badge-soft-${estadoInscripcion[item.estado_inscripcion] || "primary"}">${item.estado_inscripcion || ""}</span>
             </td>
 
             <td class="seguimientos">
@@ -356,11 +362,22 @@ $(function () {
 
                 <ul class="list-inline hstack gap-2 mb-0">
 
+                    ${item.estado_inscripcion != "CONCLUIDO" ?
+                ` <li class="list-inline-item edit" >
+                            <a type="button" class="text-secondary hover-secondary d-inline-block add-seguimiento-btn" tooltip="tooltip" data-bs-placement="top" title="Agregar Seguimiento">
+                                <i class=" mdi mdi-table-large-plus mdi-20px"></i>
+                            </a>
+                        </li>`:
+                ""
+            }
+
                     <li class="list-inline-item edit" >
-                        <a type="button" class="text-secondary hover-secondary d-inline-block add-seguimiento-btn" tooltip="tooltip" data-bs-placement="top" title="Agregar Seguimiento">
-                            <i class=" mdi mdi-table-large-plus mdi-20px"></i>
-                        </a>
-                    </li>
+                            <a type="button" class="text-secondary hover-info d-inline-block list-seguimiento-btn" tooltip="tooltip" data-bs-placement="top" title="Listar Seguimientos">
+                                <i class=" mdi mdi-clipboard-list-outline mdi-20px"></i>
+                            </a>
+                        </li>
+
+
                 </ul>
             </td>
         </tr>`;
@@ -483,192 +500,44 @@ $(function () {
 
             $("#id_inscripcion_pago").val(idInscripcion);
 
+            let fotoEstudiante = $(this).closest("tr").find(".photo-student").attr("src");
+
+            $("#fotoEstudiante").attr("src", fotoEstudiante);
+            generateHtmlValoracionTabla();
             $("#modalAddSeguimiento").modal("show");
 
-            cargarPagos(idInscripcion);
 
             $(this).removeData();
 
 
         })
-
-
-    $("#modalAddSeguimiento").modal("show");
-
-
-
-
-
-    // $("#modalPhoto").modal("show");
-
-
-    // $(".add-btn").click(function (e) {
-    //     e.preventDefault();
-
-    //     limpiarForm();
-    //     $("#showModal").modal("show");
-
-
-    // })
-
-
-    // $("#showModal").modal("show");
-
-    $("#ci")
-        .on("change", function (e) {
-            e.preventDefault();
-            // $("#id_persona_psg").val("");
-
-        })
-
-
-
-
-    $("#formInscripcion")
-        .submit(async function (e) {
+        .on("click", ".list-seguimiento-btn", function (e) {
             e.preventDefault();
 
+            const idInscripcion = $(this).closest("tr").data("id");
 
-            let form = $(this);
-            form.addClass('was-validated');
+            const numeroInscripcion = $(this).closest("tr").find(".numero").text()
 
-            if (form[0].checkValidity() === false) {
-                e.stopPropagation();
-                return false;
-            }
+            const grupo = $(this).closest("tr").find(".grupo").text()
+            const sucursal = $(this).closest("tr").find(".sucursal").text()
+            const textoConcatenado = `<p class="mb-1" > Nro.: <b class="text-danger"> ${numeroInscripcion.trim()}</b> </p> <p class="mb-1" >${grupo.trim()}</p> <p class="mb-1"> Sucursal: ${sucursal}</p>`;
+            const datosInscripcion = textoConcatenado.replace(/\s\s+/g, ' ').trim()
 
-            let accion = $("#action").val();
+            const datosInscrito = $(this).closest("tr").find(".datosPersonales").html();
 
-            const mensaje = accion == "crear" ? "¿Estas seguro de registrar la inscripción?" : "¿Estas seguro de actualizar la inscripción?";
+            $("#tituloModalListadoSeguimiento").text(numeroInscripcion);
+            $("#datosSeguimientoGrupo").html(datosInscripcion);
+            $("#datosSeguimientosInscrito").html(datosInscrito);
 
+            $("#containerValoracion").html("");
+            $("#id_inscripcion_seguimiento").val(idInscripcion);
 
-            let confirn = await confirmarEnvio("Si, " + accion.toUpperCase(), mensaje);
+            cargarSeguimientos(idInscripcion);
 
-            if (confirn == false) {
-                return;
-            }
-
-
-            let data = $(this).serializeArray();
-
-
-            data.push({ name: "_token", value: crfToken });
-
-            const foto = getCropieData();
-
-            if (foto != null) {
-                data.push({ name: "imagen_b64", value: foto });
-
-            }
-
-
-
-            if (accion == "crear") {
-
-                crearInscripcion(data);
-                return;
-            }
-
-            if (accion == "actualizar") {
-
-                actualizarInscripcion(data);
-
-                return;
-            }
+            $("#modalListadoSeguimientos").modal("show");
 
 
         })
-
-
-
-    function limpiarForm() {
-
-        $("#id_inscripcion").val("");
-        $("#formInscripcion").removeClass('was-validated');
-        $("#formInscripcion")[0].reset();
-        $("#previev").attr("src", defaultImage);
-        $("#imagen").val("");
-        $("#action").val("crear");
-        $("#add-btn").text("Registrar Inscripción");
-        $("#tituloModal").text("Registrar Inscripción");
-
-        generateSelectSucursal();
-        selectPersona.enable();
-
-        $("#fieldSetPersona").prop("disabled", true);
-
-        $("#btn-tab-inscripcion").tab("show");
-        $("#btn-tab-persona").hide();
-        $("#checkNuevaPersona").prop("disabled", false).prop("checked", false)
-        $("#containerCheckNuevaPersona").show();
-    }
-
-    $("#cancel-btn,#close-modal").click(function (e) {
-        // e.preventDefault();
-        limpiarForm();
-    })
-
-
-
-    function crearInscripcion(data) {
-
-        $("#add-btn").prop("disabled", true).addClass("mdi-spin mdi-loading");
-
-        $.post(baseUrl + '/admin/inscripciones', data)
-            .done(function (data) {
-
-                $("#add-btn").prop("disabled", false).removeClass("mdi-spin mdi-loading");
-
-                if (data.success) {
-                    $("#cancel-btn").trigger("click");
-                    notification(data.message, "Inscripcion Registrada")
-                    let row = rowHtml(data.data, 1);
-                    $("#tbodyListaSeguimiento").prepend(row);
-                    $("#formInscripcion").removeClass('was-validated');
-                }
-
-
-            })
-            .fail(function (jqXHR) {
-
-                $("#add-btn").prop("disabled", false).removeClass("mdi-spin mdi-loading");
-
-                processError(jqXHR);
-
-            })
-
-    }
-
-    function actualizarInscripcion(data) {
-        $("#add-btn").prop("disabled", true).addClass("mdi-spin mdi-loading");
-
-        data.push({ name: "_method", value: "PUT" });
-
-        $.post(baseUrl + '/admin/inscripciones/' + $("#id_inscripcion").val(), data)
-            .done(function (data) {
-                $("#add-btn").prop("disabled", false).removeClass("mdi-spin mdi-loading");
-
-                if (data.success) {
-                    $("#cancel-btn").trigger("click");
-
-                    notification(data.message, "Inscripción Actualizada")
-                    let row = rowHtml(data.data, 1);
-                    $("#tbodyListaSeguimiento").find(`tr[data-id="${data.data.id_inscripcion}"]`).replaceWith(row, 1);
-
-                }
-
-                $("#add-btn").prop("disabled", false).removeClass("mdi-spin mdi-loading");
-
-            })
-            .fail(function (jqXHR) {
-                $("#add-btn").prop("disabled", false).removeClass("mdi-spin mdi-loading");
-
-                processError(jqXHR);
-
-            })
-
-    }
-
 
 
 
@@ -996,7 +865,7 @@ $(function () {
 
 
 
-    function htmlPagos(listadoPagos) {
+    function htmlSeguimientos(listadoPagos) {
 
 
         let html = "";
@@ -1004,72 +873,58 @@ $(function () {
         if (listadoPagos.length == 0) {
             html = /*html*/ `<tr>
                     <td colspan="100%" class="text-center py-4" id="loadingPagosInscripcion">
-                        <span class="text-danger text-center">Sin Pagos Registrados...</span>
+                        <span class="text-danger text-center">Sin Seguimientos Registrados...</span>
                     </td>
                 </tr>`;
 
-            $("#tbodyListaPagos").html(html);
+            $("#tbodyListaSeguimientos").html(html);
 
         };
-
 
         listadoPagos.forEach((item, index) => {
 
 
 
-            html +=/*html*/ `<tr data-id="${item.id_pago_mes_gestion}"  class="trPago">
+            html +=/*html*/ `<tr data-id="${item.id_valoracion}"  class="trSeguimiento">
 
                 <td class="numero">
                     ${index + 1}
                 </td>
-                <td class="numero">
-                    ${item.gestion || ""}
+                <td class="codigo">
+                    ${item.numero_valoracion || ""}
+                </td>
+                <td class="fecha">
+                    ${fomatDate(item.fecha_valoracion)}
+                </td>
+                <td class="puesto">
+                    ${item.puesto || ""}
+                </td>
+                <td class="dorsal">
+                    ${item.dorsal || ""}
+                </td>
+                <td class="altura">
+                    ${item.altura ? item.altura + " m." : ""}
+                </td>
+                <td class="peso">
+                    ${item.peso ? item.peso + " Kg." : ""}
+                </td>
+                <td class="pierna">
+                    ${item.pierna || ""}
                 </td>
 
-                <td class="numero">
-                    ${item.mes || ""}
-                </td>
-
-
-                <td class="monto">
-                    ${numeroMonto(item.monto || "")}
-
-                </td>
-                <td class="saldo">
-                    ${numeroMonto(item.saldo || "")}
-
-                </td>
-                <td class="oficina break-word"  >
-
-                   <span class="fw-medium"> ${fomatDate(item.fecha_pago)} </span>
-
-                </td>
-
-                <td class="tipoPersonal break-word">
-                    <div class="" style="max-width:150px;">
-
-                    ${item.observacion || ""}
-
-                    </div>
-                </td>
-
-                <td class="tipoPersonal">
-
-                    <span class="badge badge-soft-${item.estado_pago == "PENDIENTE" ? "warning" : "success"}">${item.estado_pago || ""}</span>
-                </td>
 
                 <td>
                     <ul class="list-inline hstack gap-2 mb-0">
 
-                        ${item.estado_pago == "PENDIENTE" ?
-                    `<li class="list-inline-item " >
-                                    <a href="javascript:void(0);" class="text-warning hover-secondary  d-inline-block edit-item-btn-pago" tooltip="tooltip" data-bs-placement="top" title="Editar Pago">
-                                        <i class="mdi mdi-pencil-outline mdi-20px"></i>
-                                    </a>
-                                </li>`
-                    :
-                    ""
-                }
+                        <li class="list-inline-item " >
+                                        <a href="javascript:void(0)" class="text-info hover-info  d-inline-block view-seguimiento-btn" tooltip="tooltip" data-bs-placement="top" title="Editar Pago">
+                                            <i class="mdi mdi-eye-outline mdi-20px"></i>
+                                        </a>
+                                        <a href="javascript:void(0)" class="text-danger hover-danger  d-inline-block pdf-seguimiento" tooltip="tooltip" data-bs-placement="top" title="Editar Pago">
+                                            <i class="mdi mdi-file-pdf-box mdi-20px"></i>
+                                        </a>
+                        </li>
+
 
                     </ul>
 
@@ -1079,14 +934,14 @@ $(function () {
 
         })
 
-        $("#tbodyListaPagos").html(html);
+        $("#tbodyListaSeguimientos").html(html);
 
     }
 
 
 
 
-    ///***********************************            PAGOS              */
+    ///***********************************            SEGUIMIENTOS              */
 
 
     $("#formSeguimiento")
@@ -1095,38 +950,17 @@ $(function () {
 
             let form = $(this);
 
-            const data = form.serializeArray();
-
-            data.push({ name: "_token", value: crfToken });
-
-            // console.log(data);
-
-            $.post(baseUrl + '/admin/seguimientos', data)
-                .done(function (res) {
-
-                    console.log(res);
-
-
-                })
-                .fail(function (jqXHR) {
-
-
-                    processError(jqXHR);
-
-                })
-
-            return
 
             form.addClass('was-validated');
 
-            if (form[0].checkValidity() === false) {
+            if (form[0].checkValidity() === false && validarValoraciones() === false) {
                 e.stopPropagation();
                 return false;
             }
 
-            let accion = $("#actionPago").val();
+            let accion = $("#actionSeguimiento").val();
 
-            const mensaje = accion == "crear" ? "¿Estas seguro de registrar el pago?" : "¿Estas seguro de actualizar el pago?";
+            const mensaje = accion == "registrar" ? "¿Estas seguro de Registrar El Seguimiento ?" : "¿Estas seguro de actualizar el Seguimiento?";
 
             const confimar = await confirmarEnvio("Si, " + accion.toUpperCase(), mensaje);
 
@@ -1134,13 +968,14 @@ $(function () {
                 return;
             }
 
+
             let datos = $(this).serializeArray();
             datos.push({ name: "_token", value: crfToken });
 
 
             if (accion == "registrar") {
 
-                crearPago(datos);
+                crearSeguimiento(datos);
                 return;
             }
 
@@ -1157,26 +992,25 @@ $(function () {
         })
 
 
-    function crearPago(data) {
+    function crearSeguimiento(data) {
 
-        $("#btn-add-pago").prop("disabled", true).addClass("mdi-spin mdi-loading");
+        $("#btn-add-seguimiento").prop("disabled", true).addClass("mdi-spin mdi-loading");
 
-        $.post(baseUrl + '/admin/pagos-mes-gestion', data)
+        $.post(baseUrl + '/admin/seguimientos', data)
             .done(function (res) {
 
-                $("#btn-add-pago").prop("disabled", false).removeClass("mdi-spin mdi-loading");
+                $("#btn-add-seguimiento").prop("disabled", false).removeClass("mdi-spin mdi-loading");
 
                 if (res.success) {
 
-                    notification(res.message, "Pago Registrado")
-                    limpiarFormPago(false);
-                    cargarPagos($("#id_inscripcion_pago").val());
+                    notification(res.message, "Seguimiento Registrado")
+                    limpiarFormSeguimiento(false);
                 }
 
             })
             .fail(function (jqXHR) {
 
-                $("#btn-add-pago").prop("disabled", false).removeClass("mdi-spin mdi-loading");
+                $("#btn-add-seguimiento").prop("disabled", false).removeClass("mdi-spin mdi-loading");
 
                 processError(jqXHR);
 
@@ -1187,25 +1021,24 @@ $(function () {
 
     function actualizarPago(data) {
 
-        $("#btn-add-pago").prop("disabled", true).addClass("mdi-spin mdi-loading");
+        $("#btn-add-seguimiento").prop("disabled", true).addClass("mdi-spin mdi-loading");
 
         $.post(baseUrl + '/admin/pagos-mes-gestion/' + $("#id_pago_mes_gestion").val(), data)
 
             .done(function (res) {
 
-                $("#btn-add-pago").prop("disabled", false).removeClass("mdi-spin mdi-loading");
+                $("#btn-add-seguimiento").prop("disabled", false).removeClass("mdi-spin mdi-loading");
 
                 if (res.success) {
 
                     notification(res.message, "Pago Actualizado")
-                    limpiarFormPago(false);
-                    cargarPagos($("#id_inscripcion_pago").val());
+                    limpiarFormSeguimiento(false);
                 }
 
             })
             .fail(function (jqXHR) {
 
-                $("#btn-add-pago").prop("disabled", false).removeClass("mdi-spin mdi-loading");
+                $("#btn-add-seguimiento").prop("disabled", false).removeClass("mdi-spin mdi-loading");
 
                 processError(jqXHR);
 
@@ -1214,16 +1047,54 @@ $(function () {
     }
 
 
+    function validarValoraciones() {
+
+        let valid = true;
+
+
+        const caracteristicas = listaCaracteristicas;
+
+        caracteristicas.forEach((item, index) => {
+
+
+            const atributosConDatos = $(`#containerCaracteristicas [name^="valoracion[${item.id_caracteristica}]"][name$="]"]`).toArray().filter(function (item) {
+                return $(item).val() != "";
+            })
+
+
+            if (atributosConDatos.length == 0) {
+
+                Swal.fire({
+                    title: 'Error!',
+                    text: `Debe ingresar almenos una valoracion en la caracteristica: ${item.caracteristica}`,
+                    icon: 'error',
+                    confirmButtonText: 'Aceptar'
+                })
+
+                valid = false;
+
+                return false;
+
+            }
+
+        })
+
+
+        return valid;
+
+    }
+
+
     $("#btn-cancel-pay,#btn-cancel-pay-x").click(function (e) {
         e.preventDefault();
-        limpiarFormPago();
+        limpiarFormSeguimiento();
     })
 
-    function limpiarFormPago(all = true) {
+    function limpiarFormSeguimiento(all = true) {
         $("#formSeguimiento")[0].reset();
         $("#formSeguimiento").removeClass('was-validated');
-        $("#actionPago").val("registrar");
-        $("#btn-add-pago span").text("Registrar Seguimiento");
+        $("#actionSeguimiento").val("registrar");
+        $("#btn-add-seguimiento span").text("Registrar Seguimiento");
         $("#actionTitleSeguimiento").text("Registrar Seguimiento");
         $("#id_pago_mes_gestion").val("");
         $("#formSeguimiento").find("#fecha_pago").prop("disabled", false);
@@ -1239,19 +1110,19 @@ $(function () {
     }
 
 
-    function cargarPagos(idInscripcion) {
+    function cargarSeguimientos(idInscripcion) {
 
 
-        loadingTable($("#tbodyListaPagos"));
+        loadingTable($("#tbodyListaSeguimientos"));
 
         let datos = {
             id_gestion: $("#filtro_gestion").val(),
             estado_pago: $("#filtro_estado_pago").val(),
         }
 
-        $.get(baseUrl + '/admin/pagos-inscripcion/' + idInscripcion, datos)
+        $.get(baseUrl + '/admin/seguimientos-inscripcion/' + idInscripcion, datos)
             .done(function (data) {
-                htmlPagos(data.data);
+                htmlSeguimientos(data.data);
             })
             .fail(function (jqXHR) {
                 processError(jqXHR);
@@ -1259,7 +1130,7 @@ $(function () {
 
     }
 
-    $("#tbodyListaPagos")
+    $("#tbodyListaSeguimientos")
         .on("click", ".edit-item-btn-pago", function (e) {
             e.preventDefault();
 
@@ -1269,8 +1140,8 @@ $(function () {
 
             $(this).closest("tr.trPago").addClass("table-info");
 
-            $("#actionPago").val("actualizar");
-            $("#btn-add-pago span").text("Actualizar Pago");
+            $("#actionSeguimiento").val("actualizar");
+            $("#btn-add-seguimiento span").text("Actualizar Pago");
             $("#actionTitleSeguimiento").text("Actualizar Pago");
             $("#formSeguimiento").find("select").prop("disabled", true);
             $("#formSeguimiento").find("#fecha_pago").prop("disabled", true);
@@ -1305,39 +1176,64 @@ $(function () {
 
 
         })
+        .on("click", ".view-seguimiento-btn", function (e) {
+            e.preventDefault();
+
+            const idSeguimiento = $(this).closest("tr.trSeguimiento").data("id");
+
+            $("#tbodyListaSeguimientos").find("tr.trSeguimiento").removeClass("table-info");
+            $(this).closest("tr.trSeguimiento").addClass("table-info");
+
+            loadingDiv($("#containerValoracion"));
+
+            $.get(baseUrl + '/admin/seguimientos-atributo/' + idSeguimiento)
+                .done(function (data) {
+                    generarTablaVistaValoracion(data.data);
+                })
+                .fail(function (jqXHR) {
+                    processError(jqXHR);
+                })
+
+
+            $(this).removeData();
+        })
+        .on("click", ".pdf-seguimiento", function (e) {
+            e.preventDefault();
+
+            const idSeguimiento = $(this).closest("tr.trSeguimiento").data("id");
+
+            const url = baseUrl + "/admin/reporte-seguimiento/" + idSeguimiento;
+
+            window.open( url, '_blank', 'toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=100,width=800,height=800');
+
+            $(this).removeData();
+        })
+
+
 
 
     $("#btn-cancel-pago").click(function (e) {
         e.preventDefault();
 
         $("#tbodyListaPagos").find("tr.trPago").removeClass("table-info");
-        limpiarFormPago(false);
+        limpiarFormSeguimiento(false);
     })
 
 
-    $("#btnPdfPagos")
+    $("#btnPdfSeguimientos")
         .click(function (e) {
             e.preventDefault();
 
-            const idInscripcion = $("#id_inscripcion_pago").val();
+            const idInscripcion = $("#id_inscripcion_seguimiento").val();
 
-            const url = baseUrl + "/admin/pagos-inscripcion-pdf/" + idInscripcion;
+            const url = baseUrl + "/admin/seguimientos-inscripcion-pdf/" + idInscripcion;
 
-            $("#formGenerarPdfPagos").attr("action", url);
+            window.open( url, '_blank', 'toolbar=yes,scrollbars=yes,resizable=yes,top=100,left=100,width=800,height=800');
 
-            window.open('about:blank', 'popupWindow', 'width=800,height=800,scrollbars=yes');
-            $("#formGenerarPdfPagos").submit();
-
-
+            $(this).removeData();
         })
 
-    $("#filtro_gestion,#filtro_estado_pago")
-        .on("change", function (e) {
-            e.preventDefault();
-            const idInscripcion = $("#id_inscripcion_pago").val();
 
-            cargarPagos(idInscripcion);
-        })
 
 
 
@@ -1345,53 +1241,6 @@ $(function () {
 
     ///************************************************************   caracteristicas atributto */
 
-    setTimeout(() => {
-        generateHtmlValoracionTabla();
-    }, 1000);
-    // generateHtmlValoracion();
-
-    function generateHtmlValoracion() {
-
-
-
-        console.log(listaCaracteristicas);
-
-        $("#containerCaracteristicas").html("");
-
-        let html = "";
-
-        listaCaracteristicas.forEach((item, index) => {
-            html +=/*html*/`<div class="row mb-2 border p-2">`;
-
-            html +=/*html*/`<div class="col-12 mb-2">
-                <div class="input-group input-group-sm">
-                    <span class="input-group-text" id="inputGroup-sizing-sm"><h6 class="mb-0">${item.caracteristica}</h6></span>
-                    <input type="text" class="form-control" aria-label="Sizing example input" placeholder="Observaciones">
-                </div>
-             </div>`;
-
-            const atributos = JSON.parse(item.atributos || "[]");
-            atributos.forEach((itemAtributo, indexAtributo) => {
-
-                html +=/*html*/`<div class="col-auto">
-                                    <div class="form-group text-center">
-                                        <label class="form-check-label " for="atributo${itemAtributo.id_atributo}">${itemAtributo.nombre_atributo}</label>
-                                        <input class="form-control form-control-sm max-length txtNumero inputAtributo" maxlength="3" type="text" value="" id="atributo${itemAtributo.id_atributo}">
-                                    </div>
-                                </div>`;
-
-            })
-
-
-
-            html +=/*html*/`</div>`;
-
-        })
-
-        $("#containerCaracteristicas").html(html);
-
-
-    }
 
     $("#containerCaracteristicas")
         .on("input", ".inputAtributo", function (e) {
@@ -1403,6 +1252,10 @@ $(function () {
                 $(this).val(100);
             }
 
+            if (valor == 0) {
+                $(this).val("");
+            }
+
 
 
         });
@@ -1410,13 +1263,13 @@ $(function () {
 
 
 
-    function generateHtmlValoracionTabla() {
+    function generateHtmlValoracionTabla(el = "#containerCaracteristicas") {
 
 
 
-        console.log("car", listaCaracteristicas);
+        // console.log("car", listaCaracteristicas);
 
-        $("#containerCaracteristicas").html("");
+        $(el).html("");
 
         let html = '';
 
@@ -1431,7 +1284,7 @@ $(function () {
             html += getHeadTitle(item, atributos);
             html += getHeadTable(atributos);
 
-            html += getBodyTable(atributos,item);
+            html += getBodyTable(atributos, item);
 
             html += getInputCaracteristica(item, atributos);
 
@@ -1443,7 +1296,7 @@ $(function () {
         // console.log(html);
 
 
-        $("#containerCaracteristicas").html(html);
+        $(el).html(html);
 
 
     }
@@ -1458,7 +1311,7 @@ $(function () {
                     <span class="fw-medium">Observaciones: </span>
                 </td>
                 <td colspan="${atributos.length}" class="text-start">
-                    <input type="text" class="form-control form-control-sm" name="observaciones[${item.id_caracteristica}]" placeholder="Puede describir observaciones">
+                    <textArea  class="form-control form-control-sm"  cols="1"  name="observaciones[${item.id_caracteristica}]" placeholder="Puede describir observaciones"></textArea>
                     <input type="hidden" class="" name="caracteristicas[]" value="${item.id_caracteristica}">
                 </td>
             </tr>
@@ -1499,18 +1352,18 @@ $(function () {
 
     }
 
-    function getBodyTable(atributos,item) {
+    function getBodyTable(atributos, item) {
         let html = '';
 
         html += '<tbody>';
         html += '<tr class="rowTr">';
         atributos.forEach((itemAtributo, indexAtributo) => {
             html += '<td class="text-center">';
-            html += `<input class="form-control form-control-sm max-length txtNumero inputAtributo" name="valoracion[${item.id_caracteristica}][${itemAtributo.id_atributo}]"  maxlength="3" type="text" value="" id="atributo${itemAtributo.id_atributo}">`;
+            html += `<input class="form-control form-control-sm max-length txtNumero inputAtributo" name="valoracion[${item.id_caracteristica}][${itemAtributo.id_atributo}]"  maxlength="3" type="number" value="" id="atributo${itemAtributo.id_atributo}">`;
             html += '</td>';
         })
 
-        html += '<td class="text-center"> <input class="form-control form-control-sm text-center inputMedia"  type="text" value="0"  disabled></td>';
+        html += '<td class="text-center"> <input class="form-control form-control-sm text-center inputMedia"  type="text" value=""  disabled></td>';
         html += '</tr>';
 
         html += '</tbody>';
@@ -1519,6 +1372,93 @@ $(function () {
 
     }
 
+    $("#containerCaracteristicas")
+        .on("change", ".inputAtributo", function (e) {
+            e.preventDefault();
 
+            let valor = $(this).val();
+
+            // if (typeof valor != "number"  && valor == "") {
+            //     return;
+            // }
+
+            const row = $(this).closest("tr.rowTr");
+
+            let sum = 0;
+            let cantidad = 0;
+
+            row.find(".inputAtributo").each(function (index, item) {
+
+                let valor = Number($(item).val());
+
+                if (valor > 0 || valor != "") {
+                    sum += valor;
+                    cantidad++;
+                }
+
+
+
+            })
+
+            let media = sum / cantidad;
+
+            media = isNaN(media) ? "" : media.toFixed(2);
+
+            row.find(".inputMedia").val(media);
+
+            $(this).removeData();
+        })
+
+
+
+    function generarTablaVistaValoracion(datos) {
+
+
+        let html = generateHtmlValoracionTabla("#containerValoracion");
+
+
+        datos.forEach((caracteristica, index) => {
+
+            const atributos = JSON.parse(caracteristica.atributos || "[]");
+
+            const row = $("#containerValoracion").find(`input[name="caracteristicas[]"][value="${caracteristica.id_caracteristica}"]`).closest("table");
+
+            row.find(`textArea[name="observaciones[${caracteristica.id_caracteristica}]"]`).val(caracteristica.observacion_valoracion || "");
+
+            let sum = 0;
+
+            let cantidad = 0;
+
+            atributos.forEach((atributo, indexAtributo) => {
+
+                row.find(`input[name="valoracion[${caracteristica.id_caracteristica}][${atributo.id_atributo_fk}]"]`).val(atributo.valor || "");
+
+                let valor = Number(atributo.valor);
+
+                if (valor > 0 || valor != "") {
+                    sum += valor;
+                    cantidad++;
+                }
+
+            })
+
+            let media = sum / cantidad;
+
+            media = isNaN(media) ? "" : media.toFixed(2);
+
+            row.find(".inputMedia").val(media);
+
+
+        })
+
+        $("#containerValoracion").prop("disabled", true);
+        $("#containerValoracion").find("input").css("text-align", "center");
+
+        $("#modalValoracion").modal("show");
+
+
+
+
+    }
 
 });

@@ -47,7 +47,7 @@ class Reportes extends  FpdfSicaf
         // $fpdf->Image(FCPATH . 'assets/publico/images/fondo.jpg', 0, 0, 250, 230, 'jpg');
 
         $this->Image(public_path('img/logo/fondo.jpg'), 0, 0, 250, 230, 'JPG');
-        $this->Image(public_path('img/logo/logo_2022_tr.png'), 40, 130, 60, 60, 'PNG');
+        $this->Image(public_path('img/logo/logo_2023_trans.png'), 30, 130, 75, 60, 'PNG');
 
         $this->Line(5, 5, 135, 5);
         $this->Line(5, 105, 135, 105);
@@ -110,7 +110,7 @@ class Reportes extends  FpdfSicaf
         $this->SetFont('Arial', 'B', 9);
         $this->Cell(0, 4, 'Consultas y Referencias: cel: 73726566 - 76577491 - 71980795', 0, 1, 'C');
 
-        $this->Image(public_path('img/logo/logo_2022.png'), 8, 5, 25, 25, 'png');
+        $this->Image(public_path('img/logo/logo_2023.png'), 8, 8, 25, 20, 'png');
         $this->Image(public_path('img/logo/amfeal.png'), 110, 10, 15, 15, 'png');
 
         $urlQr = url("/detalle-pagos-inscripcion/" . $inscripcion->codigo);
@@ -303,7 +303,7 @@ class Reportes extends  FpdfSicaf
 
         // $fpdf->Image(FCPATH . 'assets/publico/images/fondo.jpg', 0, 0, 250, 230, 'jpg');
 
-        $this->Image(public_path('img/logo/logo_2022_tr.png'), 35, 100, 70, 70, 'png');
+        $this->Image(public_path('img/logo/logo_2023_trans.png'), 35, 115, 70, 50, 'png');
 
 
 
@@ -351,9 +351,9 @@ class Reportes extends  FpdfSicaf
 
         // $this->RoundedRect(60, 30, 68, 46, 5, '13', 'DF');
 
-        $this->Image(public_path('img/logo/logo_2022.png'), 3, 0, 20, 25, 'png');
+        $this->Image(public_path('img/logo/logo_2023.png'), 3, 0, 25, 20, 'png');
 
-        $this->Image(public_path('img/logo/logo_2022.png'), 115, 0, 20, 25, 'png');
+        $this->Image(public_path('img/logo/logo_2023.png'), 115, 0, 25, 20, 'png');
 
 
         $this->Image(public_path('img/logo/fbf.png'), 118, 22, 12, 12, 'png');
@@ -630,7 +630,7 @@ class Reportes extends  FpdfSicaf
 
 
 
-    public  function getBase64Qr($text, $size = 400, $format = 'png', $logoPath = '/public/img/logo/logo_circulo.png')
+    public  function getBase64Qr($text, $size = 400, $format = 'png', $logoPath = '/public/img/logo/logo_2023_cirular.png')
     {
 
         if (empty($text)) {
@@ -650,6 +650,8 @@ class Reportes extends  FpdfSicaf
 
         $valoracion = $datos['valoracion'];
         $caracteristicas = $datos['caracteristicas'];
+        $inscripcion = $datos['inscripcion'];
+        $datosValoracion = $datos['datosValoracion'];
 
 
         $this->imprimirEncabezado = true;
@@ -662,15 +664,109 @@ class Reportes extends  FpdfSicaf
 
         $this->SetFont('Arial', 'B', 8);
 
-        $this->Cell(0, 10, utf8Decode('F. Impresión: ' . date("d/m/Y")), 0, 0, 'R');
+        $this->Cell(0, 10, utf8Decode('F. Impresión: ' . date("d/m/Y")), 0, 1, 'R');
+
+
+
+        $this->SetFont('Arial', 'B', 12);
+
+        $this->Ln();
+        $this->setXY(25, 50);
+
+        $this->SetFillColor(0, 0, 0);
+        // $this->SetFillColor(255, 255, 255);
+
+        $this->SetTextColor(255, 255, 255);
+
+        $this->SetWidths([30, 110, 25]);
+        $this->SetTypeCell(['m', 'm', 'm']);
+        $this->SetAligns(['C', 'C', 'C']);
+        $this->Row([
+            utf8Decode(''),
+            utf8Decode($inscripcion->nombre . " " . $inscripcion->paterno . " " . $inscripcion->materno),
+            utf8Decode(''),
+        ], "DF");
+
+        $this->SetTextColor(0, 0, 0);
+
+        $this->Row([
+            utf8Decode(''),
+            utf8Decode("VALORACIÓN"),
+            utf8Decode(''),
+        ]);
+
+        $this->SetWidths([30, 55,55, 25]);
+        $this->SetTypeCell(['m', 'm', 'm','m']);
+        $this->SetAligns(['C', 'C', 'C','C']);
+
+        $this->SetFont('Arial', '', 10);
+
+        $this->Row([
+            utf8Decode(''),
+            utf8Decode($inscripcion->nombre_categoria),
+            utf8Decode($datosValoracion->numero_valoracion),
+            utf8Decode(''),
+        ]);
+
+
+
+        $urlFoto= public_path('/assets/images/users/user-dummy-img.jpg');
+
+        if (empty($inscripcion->foto) == false) {
+            $urlFoto= public_path('storage/' . $inscripcion->foto);
+        }
+
+
+
+        $this->image($urlFoto, 25, 50, 30, 30);
+
+        $this->setXY(161, 50);
+        $this->Cell(30, 30, "", 1,0,"",1);
+
+        $this->image(public_path('img/logo/logo_2023.png'), 162, 55, 30, 20, 'png');
 
         $this->SetFont('Arial', 'B', 8);
 
+
+
         // $tabla= $this->getHeadTable($this, 6);
 
-        $this->Ln(25);
 
         // dd($valoracion);
+
+        $this->SetTextColor(0, 0, 0);
+
+
+        $this->setXY(0, 80);
+
+        $tabla= $this->getHeadTable($this, 6);
+        $tabla->rowStyle('border:1;bgcolor:#000000;valign:M;font-style:B;font-size:7; font-color:#ffffff;');
+        $tabla->easyCell(utf8Decode("DATOS DEL JUGADOR"), "colspan:6;align:C;font-style:B");
+
+        $tabla->printRow();
+
+        $tabla->easyCell(utf8Decode("Edad"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Puesto"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Dorsal"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Altura"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Peso"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Pierna"), " align:C;font-style:B");
+        $tabla->printRow();
+
+        $tabla->rowStyle('border:1;bgcolor:#fff;valign:M;font-style:B;font-size:8; font-color:#000;');
+
+        $tabla->easyCell(utf8Decode(calcEdad($inscripcion->fecha_nacimiento)." años"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode($datosValoracion->puesto), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode($datosValoracion->dorsal), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode($datosValoracion->altura." m."), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode($datosValoracion->peso. " Kg."), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode($datosValoracion->pierna), " align:C;font-style:B");
+        $tabla->printRow();
+
+
+        $tabla->endTable(0);
+
+
 
         foreach ($caracteristicas as $keyCar => $caracteristica) {
 
@@ -694,7 +790,7 @@ class Reportes extends  FpdfSicaf
             $tabla->printRow();
 
 
-
+            $tabla->rowStyle('border:1;bgcolor:#fff;valign:M;font-style:B;font-size:8; font-color:#000;');
             $rowValoracion = $this->getRowValoracion($valoracion, $caracteristica->id_caracteristica);
             $valoracionAtributo= json_decode($rowValoracion->atributos ?? "[]");
             foreach ($atributos as $keyAttr => $atributo) {
@@ -709,6 +805,7 @@ class Reportes extends  FpdfSicaf
             $tabla->easyCell(utf8Decode($mediaFila), " align:C;font-style:B");
             $tabla->printRow();
 
+            $tabla->rowStyle('border:1;bgcolor:#fff;valign:M;font-style:B;font-size:8; font-color:#000;');
 
             $tabla->easyCell(utf8Decode("Observaciones: "), ";align:R;font-style:B");
             $tabla->easyCell(utf8Decode($rowValoracion->observacion_valoracion), "colspan:".($nroColumnas-1).";align:L;font-style:N");

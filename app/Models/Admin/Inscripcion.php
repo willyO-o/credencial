@@ -91,7 +91,6 @@ class Inscripcion extends Model
     public function grupoEntrenamiento()
     {
         return $this->belongsTo(GrupoEntrenamiento::class, 'id_grupo_entrenamiento', 'id_grupo_entrenamiento');
-
     }
 
 
@@ -100,10 +99,9 @@ class Inscripcion extends Model
     {
         $correlativo = Inscripcion::whereYear('fecha_registro', date('Y'))->max('correlativo_gestion');
         return  empty($correlativo) ? 1 : ((int) $correlativo + 1);
-
     }
 
-        public static function generarNumero($correlativo)
+    public static function generarNumero($correlativo)
     {
         $numero = completarCeros($correlativo, 4) . '-' . date('Y');
         return $numero;
@@ -142,7 +140,6 @@ class Inscripcion extends Model
         if (!empty($idInscripcion)) {
 
             $query->where('id_inscripcion', $idInscripcion);
-
         } else {
             if (!empty($search)) {
                 $query->where(function ($query) use ($search) {
@@ -195,6 +192,5 @@ class Inscripcion extends Model
             ->orderBy('pmg.fecha_pago', 'desc');
 
         return $query;
-
     }
 }

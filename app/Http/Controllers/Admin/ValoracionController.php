@@ -9,6 +9,8 @@ use App\Models\Admin\Valoracion;
 use App\Models\Admin\TipoPersona;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Models\Admin\ValoracionAtributo;
+use App\Models\Admin\ValoracionCaracteristica;
 
 class ValoracionController extends Controller
 {
@@ -20,8 +22,8 @@ class ValoracionController extends Controller
         $tipoPersona = TipoPersona::where('estado_tipo', 'ACTIVO')->get();
 
         $estadoPersona = Persona::select('estado_persona')->distinct()->get();
-        $meses= DB::table('weps_mes')->orderBy('id_mes')->get();
-        $gestiones=  Gestion::orderBy('id_gestion','DESC')->get();
+        $meses = DB::table('weps_mes')->orderBy('id_mes')->get();
+        $gestiones =  Gestion::orderBy('id_gestion', 'DESC')->get();
         return view('admin.valoracion.indexValoracion')
             ->with('estadoPersona', $estadoPersona)
             ->with('meses', $meses)
@@ -48,23 +50,88 @@ class ValoracionController extends Controller
         $observaciones = $request->input('observaciones');
         $valoraciones = $request->input('valoracion');
 
-        foreach ($caracteristicas as $item) {
+        DB::beginTransaction();
 
-            $observacion = $observaciones[$item];
+        try {
 
-            $valoracionesAtributos=$valoraciones[$item];
+            $correlativo = Valoracion::getCorrelativoValoracion($request->input('id_inscripcion_fk'));
 
-            foreach ($valoracionesAtributos as $key => $valoracionAtributo) {
+            $datosValoracion = [
+                "correlativo_valoracion" => $correlativo,
+                "numero_valoracion" => Valoracion::generarNumeroValoracion($correlativo, $request->input('fecha_valoracion')),
+            ];
+
+            $request->merge($datosValoracion);
+
+            $valoracion = Valoracion::create($request->all());
+
+            if (empty($valoracion->id_valoracion)) {
+                throw new \Exception("Error al registrar la valoracion");
+            }
+
+            $datosCaracteristicaValoracion = [];
+
+            foreach ($caracteristicas as $caracteristica) {
 
 
+
+                $observacion = $observaciones[$caracteristica];
+
+
+                $datosCaracteristicaValoracion = [
+                    "id_caracteristica_fk" => $caracteristica,
+                    "id_valoracion_fk" => $valoracion->id_valoracion,
+                    "observacion_valoracion" => $observacion,
+                ];
+
+                $caracteristicaValoracion = ValoracionCaracteristica::create($datosCaracteristicaValoracion);
+
+                if (empty($caracteristicaValoracion->id_valoracion_caracteristica)) {
+                    throw new \Exception("Error al registrar la valoracion");
+                }
+
+                $valoracionesAtributos = $valoraciones[$caracteristica];
+
+                foreach ($valoracionesAtributos as $key => $valoracionAtributo) {
+
+                    $datosValoracionAtributo = [
+                        "id_caracteristica_fk" => $caracteristica,
+                        "id_atributo_fk" => $key,
+                        "id_valoracion_fk" => $valoracion->id_valoracion,
+                        "valor" => $valoracionAtributo,
+                    ];
+
+                    if (empty($valoracionAtributo)) {
+
+                        continue;
+                    }
+
+                    $valoracionAtributo = ValoracionAtributo::create($datosValoracionAtributo);
+
+                    if (empty($valoracionAtributo->id_valoracion_atributo)) {
+                        throw new \Exception("Error al registrar la valoracion");
+                    }
+                }
             }
 
 
-            return response()->json($valoracionesAtributos);
+            DB::commit();
 
+            return response()->json([
+                'success' => true,
+                'message' => 'Seguimiento y Valoraciones registrados correctamente',
+                'data' => Valoracion::listAll([], $valoracion->id_valoracion)->first(),
+            ], 200);
+        } catch (\Throwable $th) {
+
+            DB::rollBack();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Error al registrar la valoracion',
+                'errors' => $th->getMessage(),
+            ], 422);
         }
-
-        return response()->json($caracteristicas);
     }
 
     /**
@@ -118,10 +185,33 @@ class ValoracionController extends Controller
 
     public function getCaracteristicasAtributo()
     {
-        $caracteristicas=Valoracion::getCaracteristicasAtributo()->get();
+        $caracteristicas = Valoracion::getCaracteristicasAtributo()->get();
 
         return response()->json($caracteristicas);
     }
 
+
+    public function getSeguimientosInscripcion($idInscripcion)
+    {
+        $seguimientos = Valoracion::where('id_inscripcion_fk', $idInscripcion)->orderBy('fecha_valoracion', 'DESC')->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $seguimientos,
+        ]);
+    }
+
+
+    public static function getValoracionAtributo($idValoracion)
+    {
+
+        $valoracionAtributo = Valoracion::getValoracion($idValoracion)->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $valoracionAtributo,
+        ]);
+
+    }
 
 }

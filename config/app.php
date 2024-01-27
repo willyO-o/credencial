@@ -187,4 +187,13 @@ return [
         // 'Example' => App\Facades\Example::class,
     ])->toArray(),
 
+    'constants'=>[
+        'name'=>'RT',
+        'full_name'=>'ACADEMIA DE FÚTBOL RAMIRO TICONA',
+        'version'=>'1.0.0',
+        'colaborator1'=>'Ariel Ticona Vargas',
+        'colaborator2'=>'Willy Marcos Chana Tito',
+        'colaborator3'=>'Walter Emilio Paco Siles',
+    ],
+
 ];

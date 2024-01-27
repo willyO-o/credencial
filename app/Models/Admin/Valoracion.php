@@ -27,17 +27,36 @@ class Valoracion extends Model
         'correlativo_valoracion',
     ];
 
+    static $rules = [
+        'id_inscripcion_fk' => 'required',
+        // 'numero_valoracion' => 'required',
+        'fecha_valoracion' => 'required|date',
+        'puesto' => 'required',
+        'dorsal' => 'required',
+        'altura' => 'required',
+        'peso' => 'required',
+        'pierna' => 'required',
+        // 'correlativo_valoracion' => 'required',
+        'caracteristicas.*' => 'required',
+        'valoracion.*' => 'nullable|array|min:1|max:100',
+
+    ];
 
 
 
 
+    public static function getCorrelativoValoracion($idInscripcion)
+    {
+        $correlativo = Valoracion::where('id_inscripcion_fk', $idInscripcion)->whereYear('fecha_valoracion', date('Y'))->max('correlativo_valoracion');
+        return  empty($correlativo) ? 1 : ((int) $correlativo + 1);
+    }
 
+    public static function generarNumeroValoracion($correlativo, $fecha)
+    {
+        $anio = date('Y', strtotime($fecha));
 
-
-
-
-
-
+        return $anio . '-' . $correlativo;
+    }
 
 
 
@@ -100,7 +119,7 @@ class Valoracion extends Model
     public static function getCaracteristicasAtributo()
     {
 
-            "SELECT
+        "SELECT
             id_caracteristica,
             caracteristica,
             (
@@ -116,12 +135,12 @@ class Valoracion extends Model
             ) as atributos
             FROM weps_caracteristica c";
 
-            $query = DB::table('weps_caracteristica as c')
-                ->selectRaw(
-                    'c.id_caracteristica,
+        $query = DB::table('weps_caracteristica as c')
+            ->selectRaw(
+                'c.id_caracteristica,
                     c.caracteristica'
-                )
-                ->selectRaw("(SELECT JSON_ARRAYAGG( JSON_OBJECT(
+            )
+            ->selectRaw("(SELECT JSON_ARRAYAGG( JSON_OBJECT(
                         'id_atributo', id_atributo,
                         'nombre_atributo', nombre_atributo
                                 ) order by id_atributo asc
@@ -129,10 +148,9 @@ class Valoracion extends Model
                             FROM weps_atributo a
                             WHERE a.id_caracteristica_fk = c.id_caracteristica
                         ) as atributos")
-                ->orderBy('c.id_caracteristica', 'asc');
+            ->orderBy('c.id_caracteristica', 'asc');
 
-            return $query;
-
+        return $query;
     }
 
 
@@ -182,7 +200,6 @@ class Valoracion extends Model
         if (!empty($idInscripcion)) {
 
             $query->where('id_inscripcion', $idInscripcion);
-
         } else {
             if (!empty($search)) {
                 $query->where(function ($query) use ($search) {

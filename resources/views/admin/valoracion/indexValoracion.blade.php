@@ -645,12 +645,12 @@
                 </div>
                 <form id="formSeguimiento" action="#" novalidate method="POST"
                     onkeydown="return event.key != 'Enter';">
-                    <div class="modal-body bg-light mb-0 pb-0" id="listadoPagos">
+                    <div class="modal-body bg-light mb-0 pb-0" id="listadoSeguimientos">
 
                         <div class="card ">
 
                             <input type="hidden" id="id_inscripcion_pago" name="id_inscripcion_fk" value="" />
-                            {{-- <input type="hidden" id="id_pago_mes_gestion"  value="" /> --}}
+                            <input type="hidden" id="id_seguimiento" value="" />
                             <input type="hidden" id="actionSeguimiento" value="registrar" />
 
                             <div class="card-body">
@@ -661,7 +661,7 @@
                                         <div class="flex-shrink-0 me-2">
                                             <div class="bg-light p-1"> <img
                                                     src="{{ url('/assets/images/users/user-dummy-img.jpg') }}"
-                                                    alt="" class="avatar-lg  rounded"> </div>
+                                                    alt="" class="avatar-lg  rounded" id="fotoEstudiante"> </div>
                                         </div>
                                         <div class="flex-grow-1 ms-2">
                                             <label for="datosInscripcionPago" class="form-label">Datos de
@@ -799,11 +799,12 @@
                             <div class="hstack gap-2 justify-content-end">
                                 <button type="reset" class="btn btn-light" data-bs-dismiss="modal"
                                     id="cancel-btn">Cancelar</button>
-                                <button type="submit" class="btn btn-success mdi" id="add-btns">Registrar
+                                <button type="submit" class="btn btn-success mdi" id="btn-add-seguimiento">Registrar
                                     Seguimiento</button>
 
                             </div>
                         </div>
+                    </div>
                 </form>
 
             </div>
@@ -811,7 +812,133 @@
         </div>
 
     </div>
+
+
+    <div class="modal fade" id="modalListadoSeguimientos" tabindex="-1" aria-labelledby="t" aria-hidden="true"
+        data-bs-backdrop="static" data-bs-keyboard="false" data-bs-focus="false">
+        <div class="modal-dialog modal-dialog-centered   modal-fullscreen">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-soft-secondary p-3">
+                    <h5 class="modal-title">Seguimientos de la Inscripción Nro.: <span id="tituloModalListadoSeguimiento"
+                            class="text-danger"></span></h5>
+                    <button type="button" class="btn-close " data-bs-dismiss="modal" aria-label="Close"
+                        id=""></button>
+                </div>
+
+                <div class="modal-body bg-light mb-0 pb-0" id="listadoSeguimientos">
+
+                    <div class="row">
+                        <div class="col-md-6">
+
+                    <div class="card ">
+
+
+                        <div class="card-body">
+                            <h4 class="card-title text-center" id="actionTitleViewSeguimiento">Datos del Inscrito</h4>
+                            <div  class="row">
+
+                                <div class="col-md-6" id="datosSeguimientosInscrito">
+
+                                </div>
+                                <div class="col-md-6" id="datosSeguimientoGrupo">
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-1">
+                        <div class="card-header border border-top">
+                            <div class="row">
+                                <div class="col-md-6 col-lg-6">
+                                    <h5 class="card-title">Listado de Seguimientos</h5>
+                                </div>
+
+
+                                <div class="col-lg-6 text-end">
+                                    <input type="hidden" id="id_inscripcion_seguimiento" value="" />
+                                    <button type="button" class="btn btn-sm btn-danger" id="btnPdfSeguimientos">
+                                        <i class="bx bxs-file-pdf align-middle me-1"></i>
+                                        PDF
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-body ">
+                            <div class="table-responsive table-card  overflow-auto scroll-style" style="height: 40vh;"
+                                id="containerListaSeguimientosInscripcion">
+                                <table class="table align-middle table-wrap table-sm  mb-0" id="tablaSeguimientosInscripcion">
+                                    <thead class="table-light sticky-top top-0 z-index-10 ">
+                                        <tr>
+                                            <th data-sort="nombre" scope="col">#</th>
+                                            <th data-sort="nombre" scope="col">Nro. Valoración</th>
+                                            <th data-sort="nombre" scope="col">Fecha de Valoración</th>
+                                            <th data-sort="ci" scope="col"> Puesto</th>
+                                            <th data-sort="celular" scope="col">Dorsal</th>
+                                            <th data-sort="oficina" scope="col">Altura</th>
+                                            <th data-sort="tipoPersonal" scope="col"> Peso </th>
+                                            <th data-sort="tipoPersonal" scope="col"> Pierna Dominante </th>
+                                            <th scope="col">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="small" id="tbodyListaSeguimientos">
+
+                                    </tbody>
+
+                                </table>
+
+
+                            </div>
+
+                        </div>
+
+
+
+
+                        <!--end add modal-->
+
+                    </div>
+
+                        </div>
+                        <div class="col-md-6">
+
+
+                    <div class="card ">
+
+                        <div class="card-body">
+                            <h4 class="card-title text-center" id="valoracion">Valoraciones</h4>
+                            <div  class="table-responsive" id="divContainerValoracion">
+                                <fieldset id="containerValoracion">
+
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+
+
+
+
+
+                </div>
+                <div class="modal-footer mt-1 p-0 d-flex justify-content-center">
+                    <div class="hstack gap-2  text-center">
+                        <button type="button" class="btn btn-light text-danger " data-bs-dismiss="modal"
+                            id="btn-cancel-pay">
+                            <i class="ri-close-fill me-1 align-bottom"></i>
+                            Cerrar
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </div>
+
+
 
 
 
@@ -1008,13 +1135,13 @@
     <div class="page-title-right">
         <ol class="breadcrumb m-0">
             <li class="breadcrumb-item"><a href="javascript: void(0);"></a>Inicio</li>
-            <li class="breadcrumb-item active">Administrar Inscripciones </li>
+            <li class="breadcrumb-item active">Administrar Seguimientos </li>
         </ol>
     </div>
 @endsection
 
 @section('title')
-    Administración de Inscripciones
+    Administración de Seguimientos
 @endsection
 
 @section('js')
@@ -1026,7 +1153,7 @@
     <script src="{{ url('/assets/libs/glightbox/js/glightbox.min.js') }}"></script>
     <script src="{{ url('/js/plugins/croppie_2.6.5_croppie.min.js') }}"></script>
 
-    <script src="{{ url('/admin/js/valoracion/indexValoracion.js') }}"></script>
+    {{-- <script src="{{ url('/admin/js/valoracion/indexValoracion.js') }}"></script> --}}
 
     <!-- Sweet Alerts js -->
 @endsection

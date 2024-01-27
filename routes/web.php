@@ -14,9 +14,12 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [\App\Http\Controllers\PaginaWebController::class, 'index'])->name('index');
+Route::get('/horarios', [\App\Http\Controllers\PaginaWebController::class, 'horarios'])->name('horarios');
+Route::get('/quienes-somos', [\App\Http\Controllers\PaginaWebController::class, 'quienesSomos'])->name('quienes-somos');
+Route::get('/contacto', [\App\Http\Controllers\PaginaWebController::class, 'contacto'])->name('contacto');
+Route::get('/reglamento', [\App\Http\Controllers\PaginaWebController::class, 'reglamento'])->name('reglamento');
+Route::get('/inscripciones', [\App\Http\Controllers\PaginaWebController::class, 'inscripciones'])->name('inscripciones');
 
 Route::get('/velzon/{file?}', function (string $file = 'index') {
     return view('velzon.' . $file);
@@ -70,6 +73,10 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'],
     Route::resource('seguimientos', 'ValoracionController');
     Route::post('/seguimientos-listar', 'ValoracionController@getAll')->name('seguimientos.listar');
     Route::get('/seguimientos-caracteristicas-atributo', 'ValoracionController@getCaracteristicasAtributo')->name('seguimientos.caracteristicas.atributo');
+    Route::get('/seguimientos-inscripcion/{id}', 'ValoracionController@getSeguimientosInscripcion')->name('seguimientos.inscripcion');
+    //getValoracionAtributo
+    Route::get('/seguimientos-atributo/{id}', 'ValoracionController@getValoracionAtributo')->name('seguimientos.atributo');
 
+    Route::get('/seguimientos-inscripcion-pdf/{id}', 'PdfController@seguimientoInscripcion')->name('seguimientos.inscripcion.pdf');
 
 });

@@ -162,6 +162,20 @@ $(function () {
 
     }
 
+    window.loadingDiv = function (div = "", message = "Cargando...") {
+        let html = /*html*/`
+        <div class="text-center mt-3 py-5">
+            <a href="javascript:void(0);" class="text-success "><i class="mdi mdi-loading mdi-spin fs-20 align-middle me-2"></i> ${message} </a>
+        </div>
+        `;
+        if (div == undefined || div == null || div == "") {
+            return html;
+        }
+
+        $(div).html(html);
+
+    }
+
 
 
     window.convertErrors = function (errors) {
