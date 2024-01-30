@@ -23,10 +23,13 @@
 
     @yield('css')
 
-    <link rel="stylesheet" href="{{ url('/admin/css/app-81402506.css') }}">
+    <link rel="stylesheet" href="{{ url('/admin/css/app-0143830c.css') }}">
 
 
-    @vite(['resources/sass/app.scss'])
+
+
+
+    {{-- @vite(['resources/sass/app.scss']) --}}
 
 
 
@@ -95,7 +98,7 @@
 
 
 
-    <script src="{{ url('/admin/js/app-b71f58e2.js') }}"></script>
+    <script src="{{url("admin/css/app-122864c6.js")}}"></script>
 
     @yield('js')
 
@@ -104,7 +107,7 @@
     <script src="{{ url('/assets/js/app.js') }}"></script>
 
 
-    @vite(['resources/js/app.js'])
+    {{-- @vite(['resources/js/app.js']) --}}
 
 </body>
 

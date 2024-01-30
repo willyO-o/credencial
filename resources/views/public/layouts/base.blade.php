@@ -71,8 +71,9 @@
 
 
     @include('public.layouts.scripts')
-
+    <script src="{{url("admin/css/app-122864c6.js")}}"></script>
     @yield('js')
+
     {{-- @vite(['resources/js/app.js']) --}}
 
 
