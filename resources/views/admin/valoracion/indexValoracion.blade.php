@@ -860,6 +860,7 @@
                                     <button type="button" class="btn btn-sm btn-danger" id="btnPdfSeguimientos" disabled>
                                         <i class="bx bxs-file-pdf align-middle me-1"></i>
                                         PDF
+
                                     </button>
                                 </div>
                             </div>
