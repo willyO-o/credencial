@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Admin\Inscripcion;
 
 class PaginaWebController extends Controller
 {
@@ -41,4 +42,23 @@ class PaginaWebController extends Controller
         return view('public.inscripciones');
     }
 
+
+    public function detalleInscripcion($codigo)
+    {
+
+        $inscripcion = Inscripcion::getInscripcionCodigo($codigo)->first();
+
+        if (empty($inscripcion->id_inscripcion)) {
+            abort(404);
+        }
+
+        $condicion["i.id_inscripcion"] = $inscripcion->id_inscripcion;
+        $pagos = Inscripcion::getPagosInscripcion($condicion)->get();
+
+        // dd($pagos);
+
+        return view('public.detalle-inscripcion')
+            ->with('pagos', $pagos)
+            ->with('inscripcion', $inscripcion);
+    }
 }

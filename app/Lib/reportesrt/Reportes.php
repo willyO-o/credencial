@@ -113,7 +113,7 @@ class Reportes extends  FpdfSicaf
         $this->Image(public_path('img/logo/logo_2023.png'), 8, 8, 25, 20, 'png');
         $this->Image(public_path('img/logo/amfeal.png'), 110, 10, 15, 15, 'png');
 
-        $urlQr = url("/detalle-pagos-inscripcion/" . $inscripcion->codigo);
+        $urlQr = url("/detalle-inscripcion/" . $inscripcion->codigo);
 
         $base64Qr = "data:image/png;base64," .    $this->getBase64Qr($urlQr);
 
@@ -366,7 +366,7 @@ class Reportes extends  FpdfSicaf
         $this->Image(public_path('img/logo/qr_cel.png'), 115, 67, 15, 15, 'png');
 
 
-        $urlQr = url("/detalle-pagos-inscripcion/" . $inscripcion->codigo);
+        $urlQr = url("/detalle-inscripcion/" . $inscripcion->codigo);
 
         $base64Qr = "data:image/png;base64," .    $this->getBase64Qr($urlQr);
 

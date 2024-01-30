@@ -359,7 +359,7 @@
             <div class="container">
                 <h3 class="breadcrumbs-custom-title">Horarios de Entrenamiento</h3>
                 <ul class="breadcrumbs-custom-path">
-                    <li><a href="{{ route('index') }}">Inicio</a></li>
+                    <li><a href="{{ route('inicio') }}">Inicio</a></li>
                     <li class="active">Horarios</li>
                 </ul>
             </div>

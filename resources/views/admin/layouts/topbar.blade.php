@@ -35,7 +35,7 @@
 
                 <!-- App Search-->
                 {{-- <h5 class="page-title-main title-system mt-4 d-sm-block d-none">Bienvenido al Sistema De Administración y Control de Activos Fijos - SICAF </h5> --}}
-                <h5 class="page-title-main title-systems mt-4  ">Bienvenido al Sistema - SICAF </h5>
+                <h5 class="page-title-main title-systems mt-4  ">Bienvenido al Sistema RT </h5>
 
             </div>
 

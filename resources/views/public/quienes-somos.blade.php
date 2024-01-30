@@ -603,11 +603,10 @@
     <section class="section parallax-container breadcrumbs-wrap" data-parallax-img="images/bg-breadcrumbs-1-1920x726.jpg">
         <div class="parallax-content breadcrumbs-custom context-dark">
             <div class="container">
-                <h3 class="breadcrumbs-custom-title">About Us</h3>
+                <h3 class="breadcrumbs-custom-title">A cerca de nosotros</h3>
                 <ul class="breadcrumbs-custom-path">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="#">Features</a></li>
-                    <li class="active">About Us</li>
+                    <li><a href="{{ route('inicio') }}">Inicio</a></li>
+                    <li class="active">Quienes Somos</li>
                 </ul>
             </div>
         </div>

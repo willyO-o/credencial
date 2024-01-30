@@ -54,18 +54,34 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link menu-link" href="{{ route('inscripciones.index') }}" aria-expanded="false">
-                        <i class="mdi mdi-account-multiple"></i> <span data-key="t-inscripciones">Inscripciones</span>
+                        <i class="mdi mdi-account-multiple"></i> <span data-key="t-inscripciones">Inscripciones y Pagos</span>
                     </a>
                 </li>
-                <li class="nav-item">
+                {{-- <li class="nav-item">
                     <a class="nav-link menu-link" href="{{ route('categorias.index') }}" aria-expanded="false">
-                        <i class="mdi mdi-format-list-bulleted"></i> <span data-key="t-categorias">Categorias</span>
+                        <i class="mdi mdi-format-list-bulleted"></i> <span data-key="t-categorias">Categorías</span>
                     </a>
-                </li>
+                </li> --}}
                 <li class="nav-item">
                     <a class="nav-link menu-link" href="{{ route('seguimientos.index') }}" aria-expanded="false">
                         <i class="mdi mdi-format-list-bulleted"></i> <span data-key="t-seguimientos">Seguimientos</span>
                     </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link menu-link" href="#configuracion" data-bs-toggle="collapse" role="button"
+                        aria-expanded="false" aria-controls="configuracion">
+                        <i class=" mdi mdi-cog"></i>
+                        <span data-key="t-configuracion"> Configuración</span>
+                    </a>
+                    <div class="collapse menu-dropdown" id="configuracion">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item">
+                                <a href="#" class="nav-link"
+                                    data-key="t-asistencia"> asistencia </a>
+                            </li>
+                        </ul>
+                    </div>
                 </li>
 
 

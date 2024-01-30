@@ -14,17 +14,23 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', [\App\Http\Controllers\PaginaWebController::class, 'index'])->name('index');
+Route::get('/', [\App\Http\Controllers\PaginaWebController::class, 'index'])->name('inicio');
 Route::get('/horarios', [\App\Http\Controllers\PaginaWebController::class, 'horarios'])->name('horarios');
 Route::get('/quienes-somos', [\App\Http\Controllers\PaginaWebController::class, 'quienesSomos'])->name('quienes-somos');
 Route::get('/contacto', [\App\Http\Controllers\PaginaWebController::class, 'contacto'])->name('contacto');
 Route::get('/reglamento', [\App\Http\Controllers\PaginaWebController::class, 'reglamento'])->name('reglamento');
 Route::get('/inscripciones', [\App\Http\Controllers\PaginaWebController::class, 'inscripciones'])->name('inscripciones');
+Route::get('/sucursales', [\App\Http\Controllers\PaginaWebController::class, 'sucursales'])->name('sucursales');
+
+Route::get('/detalle-inscripcion/{codigo}', [\App\Http\Controllers\PaginaWebController::class, 'detalleInscripcion'])->name('detalle-inscripcion');
 
 Route::get('/velzon/{file?}', function (string $file = 'index') {
     return view('velzon.' . $file);
 });
 
+
+
+Route::get('/captcha', [\App\Http\Controllers\CaptchaController::class, 'index'])->name('captcha');
 
 Auth::routes();
 
@@ -78,5 +84,9 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'],
     Route::get('/seguimientos-atributo/{id}', 'ValoracionController@getValoracionAtributo')->name('seguimientos.atributo');
 
     Route::get('/seguimientos-inscripcion-pdf/{id}', 'PdfController@seguimientoInscripcion')->name('seguimientos.inscripcion.pdf');
+
+
+    Route::resource('asistencia', 'AsistenciaController');
+
 
 });

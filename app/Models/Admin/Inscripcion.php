@@ -193,4 +193,28 @@ class Inscripcion extends Model
 
         return $query;
     }
+
+
+    public static function getInscripcionCodigo($codigo)
+    {
+
+
+        $query = DB::table('weps_inscripcion as i')
+            ->selectRaw("id_inscripcion,  i.id_grupo_entrenamiento, tipo_inscripcion, fecha_inicio, i.fecha_fin, fecha_registro, i.descripcion,
+                i.observacion, estado_inscripcion, monto_inscripcion, codigo, numero, correlativo_gestion, i.id_sucursal_fk, turno,dia,
+                p.id_persona,numero_documento, nombre, paterno,materno, genero,fecha_nacimiento,foto,celular,
+                nombre_grupo, nombre_categoria, nombre_sucursal,gestion , correo, direccion, lugar_nacimiento, estado_persona, apoderado,  i.created_at, i.updated_at,id_tipo_persona_fk,tipo_persona")
+            ->join('weps_persona as p', 'p.id_persona', '=', 'i.id_persona')
+            ->join('weps_grupo_entrenamiento as ge', 'ge.id_grupo_entrenamiento', '=', 'i.id_grupo_entrenamiento')
+            ->join('weps_sucursal as s', 's.id_sucursal', '=', 'i.id_sucursal_fk')
+            ->join('weps_categoria as c', 'c.id_categoria', '=', 'ge.id_categoria')
+            ->join('weps_gestion as g', 'g.id_gestion', '=', 'ge.id_gestion')
+            ->join('weps_tipo_persona as tp', 'tp.id_tipo_persona', '=', 'p.id_tipo_persona_fk')
+            ->orderBy('i.id_inscripcion', 'desc')
+            ->orderBy('ge.id_grupo_entrenamiento', 'desc');
+
+        $query->where('codigo', $codigo);
+
+        return $query;
+    }
 }

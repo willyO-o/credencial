@@ -857,7 +857,7 @@
 
                                 <div class="col-lg-6 text-end">
                                     <input type="hidden" id="id_inscripcion_seguimiento" value="" />
-                                    <button type="button" class="btn btn-sm btn-danger" id="btnPdfSeguimientos">
+                                    <button type="button" class="btn btn-sm btn-danger" id="btnPdfSeguimientos" disabled>
                                         <i class="bx bxs-file-pdf align-middle me-1"></i>
                                         PDF
                                     </button>
@@ -1153,7 +1153,7 @@
     <script src="{{ url('/assets/libs/glightbox/js/glightbox.min.js') }}"></script>
     <script src="{{ url('/js/plugins/croppie_2.6.5_croppie.min.js') }}"></script>
 
-    {{-- <script src="{{ url('/admin/js/valoracion/indexValoracion.js') }}"></script> --}}
+    <script src="{{ url('/admin/js/valoracion/indexValoracion.js') }}"></script>
 
     <!-- Sweet Alerts js -->
 @endsection

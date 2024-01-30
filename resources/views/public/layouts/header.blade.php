@@ -47,8 +47,9 @@
                         <ul class="list-inline list-inline-bordered">
 
                             <li><a class="link link-icon link-icon-left link-classic"
-                                    href="login-and-register.html"><span
-                                        class="icon fl-bigmug-line-login12"></span><span class="link-icon-text">Login</span></a></li>
+                                    href="{{ route('login') }}"><span
+                                        class="icon fl-bigmug-line-login12"></span><span
+                                        class="link-icon-text">Iniciar Sesión</span></a></li>
                         </ul>
                     </div>
                     <div class="rd-navbar-collapse-toggle rd-navbar-fixed-element-1"
@@ -59,20 +60,21 @@
                 <div class="rd-navbar-main-top">
                     <div class="rd-navbar-main-container container">
                         <!-- RD Navbar Brand-->
-                        <div class="rd-navbar-brand"><a class="brand" href="{{route("index")}}"><img class="brand-logo "
-                                    src="{{ url("img/logo/logo_2023.png")}}" alt="" width="95"
-                                    height="126"></a>
+                        <div class="rd-navbar-brand">
+                            <a class="brand" href="{{ route('inicio') }}">
+                                <img class="brand-logo " src="{{ url('img/logo/logo_2023.png') }}" width="95" height="126">
+                            </a>
                         </div>
                         <!-- RD Navbar List-->
                         <ul class="rd-navbar-list">
                             <li class="rd-navbar-list-item"><a class="rd-navbar-list-link" href="#"><img
-                                        src="{{ url("img/logo/fbf.png")}}" alt="" width="75"
+                                        src="{{ url('img/logo/fbf.png') }}" alt="" width="75"
                                         height="42"></a></li>
                             <li class="rd-navbar-list-item"><a class="rd-navbar-list-link" href="#"><img
-                                        src="{{ url("img/logo/amfeal.png") }}" alt="" width="88"
+                                        src="{{ url('img/logo/amfeal.png') }}" alt="" width="88"
                                         height="45"></a></li>
                             <li class="rd-navbar-list-item"><a class="rd-navbar-list-link" href="#"><img
-                                        src="{{ url("img/logo/aflp.png") }}" alt="" width="79"
+                                        src="{{ url('img/logo/aflp.png') }}" alt="" width="79"
                                         height="52"></a></li>
                         </ul>
                         <!-- RD Navbar Search-->
@@ -100,22 +102,22 @@
                         <!-- RD Navbar Nav-->
                         <ul class="rd-navbar-nav">
                             <li class="rd-nav-item active">
-                                <a class="rd-nav-link" href="{{ url("/") }}">Inicio</a>
+                                <a class="rd-nav-link" href="{{ url('/') }}">Inicio</a>
                             </li>
                             <li class="rd-nav-item">
-                                <a class="rd-nav-link" href="#">Horarios</a>
+                                <a class="rd-nav-link" href="{{ route('horarios') }}">Horarios</a>
 
                             </li>
-                            <li class="rd-nav-item"><a class="rd-nav-link" href="#">Quienes Somos</a>
+                            <li class="rd-nav-item"><a class="rd-nav-link" href="{{ route('quienes-somos') }}">Quienes Somos</a>
 
                             </li>
-                            <li class="rd-nav-item"><a class="rd-nav-link" href="#">Contacto</a>
+                            <li class="rd-nav-item"><a class="rd-nav-link" href="{{ route('contacto') }}">Contacto</a>
 
                             </li>
-                            <li class="rd-nav-item"><a class="rd-nav-link" href="#">Reglamento</a>
+                            <li class="rd-nav-item"><a class="rd-nav-link" href="{{ route('reglamento') }}">Reglamento</a>
 
                             </li>
-                            <li class="rd-nav-item"><a class="rd-nav-link" href="#">Inscripciones</a>
+                            <li class="rd-nav-item"><a class="rd-nav-link" href="{{ route('inscripciones') }}">Inscripciones</a>
 
                             </li>
                         </ul>
