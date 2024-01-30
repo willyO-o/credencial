@@ -16,7 +16,7 @@
     @include('public.layouts.head-css')
 
     @yield('css')
-    @vite(['resources/sass/app.scss'])
+    {{-- @vite(['resources/sass/app.scss']) --}}
 
 
 </head>
@@ -73,7 +73,7 @@
     @include('public.layouts.scripts')
 
     @yield('js')
-    @vite(['resources/js/app.js'])
+    {{-- @vite(['resources/js/app.js']) --}}
 
 
 </body>
