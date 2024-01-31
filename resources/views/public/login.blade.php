@@ -33,7 +33,7 @@
                                 </div>
                                 <div class="form-wrap">
                                     <label class="form-label" for="captcha">Rellene el codigo de verificación Captcha</label>
-                                    <input class="form-input" id="captcha" type="text" name="chaptcha" required>
+                                    <input class="form-input" id="captcha" type="text" name="captcha" required>
                                 </div>
 
                                 {{-- <label class="checkbox-inline checkbox-inline-lg checkbox-light">
@@ -83,6 +83,6 @@
 @section('js')
 
 
-<script src="{{ url("js/public/login.js")}}"></script>
+{{-- <script src="{{ url("js/public/login.js")}}"></script>s --}}
 
 @endsection

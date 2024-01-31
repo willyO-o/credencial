@@ -6,6 +6,11 @@ import './principal';
 // import  '../../public/admin/js/inscripcion/indexInscripcion';
 // import  '../../public/admin/js/valoracion/indexValoracion';
 
+// import  '../../public/admin/js/academia/indexSucursal';
+
+// import  '../../public/admin/js/academia/indexCategoria';
+// import  '../../public/admin/js/academia/indexGrupoEntrenamiento';
+
 
 
 import  '../../public/js/public/login';

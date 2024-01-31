@@ -1,3 +1,4 @@
+<script src="{{ url('assets/libs/sweetalert2/sweetalert2.min.js') }}"></script>
 <script src="{{ url("soccer/js/core.min.js")}} "></script>
 <script src="{{ url("soccer/js/script.js")}} "></script>
 <!-- Google Tag Manager --><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-P9FT69"

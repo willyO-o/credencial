@@ -5,3 +5,4 @@
 <link rel="stylesheet" href="{{ url('soccer/css/bootstrap.css') }}">
 <link rel="stylesheet" href="{{ url('soccer/css/fonts.css') }}">
 <link rel="stylesheet" href="{{ url('soccer/css/style-basketball.css') }}" id="main-styles-link">
+<link href="{{ url('assets/libs/sweetalert2/sweetalert2.min.css') }}" rel="stylesheet" type="text/css" />

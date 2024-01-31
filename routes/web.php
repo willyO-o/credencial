@@ -22,7 +22,9 @@ Route::get('/reglamento', [\App\Http\Controllers\PaginaWebController::class, 're
 Route::get('/inscripciones', [\App\Http\Controllers\PaginaWebController::class, 'inscripciones'])->name('inscripciones');
 Route::get('/sucursales', [\App\Http\Controllers\PaginaWebController::class, 'sucursales'])->name('sucursales');
 
+
 Route::get('/detalle-inscripcion/{codigo}', [\App\Http\Controllers\PaginaWebController::class, 'detalleInscripcion'])->name('detalle-inscripcion');
+
 
 Route::get('/velzon/{file?}', function (string $file = 'index') {
     return view('velzon.' . $file);
@@ -34,13 +36,18 @@ Route::get('/captcha', [\App\Http\Controllers\CaptchaController::class, 'index']
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/admin/inicio', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 
 
 Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'], function () {
     // Route::get('/dashboard', 'DashboardController@index');
     // Route::get('/users', 'UserController@index');
+
+
+
+
+
 
     Route::resource('personas', 'PersonaController');
     Route::post('/personas-listar', 'PersonaController@getAll')->name('personas.listar');
@@ -49,8 +56,13 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'],
     Route::post('/persona-buscar', 'PersonaController@searchPersona')->name('persona.buscar');
 
 
+    Route::post('/persona-buscar-entrenador', 'PersonaController@searchEntrenador')->name('persona.buscar-entrenador');
+
+
+
 
     Route::resource('categorias', 'CategoriaController');
+    Route::post('/categorias-listar', 'CategoriaController@getAll')->name('categorias.listar');
 
     Route::resource('inscripciones', 'InscripcionController');
     Route::post('/inscripciones-listar', 'InscripcionController@getAll')->name('inscripciones.listar');
@@ -67,6 +79,9 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'],
     Route::get('/sucursales-parametrico', 'SucursalController@getParametrico')->name('sucursales.param');
 
 
+    Route::resource('grupos-entrenamientos', 'GrupoEntrenamientoController');
+    Route::post('/grupos-entrenamientos-listar', 'GrupoEntrenamientoController@getAll')->name('grupos-entrenamientos.listar');
+    Route::post('/grupos-entrenamientos-parametrico', 'GrupoEntrenamientoController@getParametrico')->name('grupos-entrenamientos.param');
 
 
     Route::get('/tarjeta-control/{id}', 'PdfController@tarjetaControl')->name('tarjeta.control');

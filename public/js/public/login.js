@@ -7,7 +7,7 @@ $(function () {
     $("#refreshCaptcha")
         .click(function (e) {
             e.preventDefault();
-            $("#captchaImg").attr("src", baseUrl + "/captcha?v=" + Math.random());
+            getCaptcha();
         });
 
 
@@ -27,25 +27,27 @@ $(function () {
         datos.push({ name: "_token", value: crfToken });
 
 
-        window.location.href = baseUrl + "/admin/personas";
+        // window.location.href = baseUrl + "/admin/personas";
 
 
         // console.log(datos);
 
-        $.post(baseUrl + "/login", datos, function (data) {
+        $.post(baseUrl + "/login", datos)
+            .done(function (data) {
+                console.log(data);
 
-            // console.log(data);
-
-            // if (data.status == "success") {
-
-            //     window.location.href = baseUrl + "/dashboard";
-            // } else {
-
-            //     alert(data.message);
-            // }
-        });
+            })
+            .fail(function (jqXHR) {
+                processError(jqXHR);
+                getCaptcha();
+            })
 
 
     });
+
+    function getCaptcha() {
+        $("#captchaImg").attr("src", baseUrl + "/captcha?v=" + Math.random());
+        $("#captcha").val("");
+    }
 
 })
