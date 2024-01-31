@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Auth;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use App\Providers\RouteServiceProvider;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 
 class LoginController extends Controller
@@ -53,33 +56,26 @@ class LoginController extends Controller
 
         //validar login
 
-        return var_dump($request->all());
+        // return var_dump( Hash::make("123123"));
+
+
+        $captcha = $request->get('captcha');
+
+
+
+        if ($captcha !=session('captcha')) {
+            return response()->json([
+                'success' => false,
+                'errors' => 'Captcha incorrecto'
+            ], 422);
+        }
+
 
         $rules = [
             'usuario' => 'required|string|min:3|max:150',
             'password' => 'required|string|min:3|max:150'
         ];
 
-
-
-
-
-
-
-
-
-        $intentos = session('intentosFallidos') ?? 1;
-
-        session()->put('intentosFallidos', $intentos + 1);
-
-        $requiredCaptcha = false;
-
-        if ($intentos > 3) {
-            $rules['tokenCaptcha'] = 'required';
-            $rules['captcha'] = 'required';
-        }
-
-        $requiredCaptcha = $intentos >= 3 ? true : false;
 
 
         $validador = Validator::make($request->all(), $rules, [
@@ -93,28 +89,14 @@ class LoginController extends Controller
             'tokenCaptcha.required' => 'Error en el captcha, recargue el captcha e intente nuevamente'
         ]);
 
+
+
         if ($validador->fails()) {
             return response()->json([
                 'success' => false,
                 'errors' => $validador->errors(),
-                'requiredCaptcha' => $requiredCaptcha,
-                'intentos' => $intentos
             ], 422);
         }
-
-        if ($intentos > 3) {
-            $captcha = new \App\Lib\ReCaptcha();
-
-            if ($captcha->verifyCaptcha(strtoupper($request->captcha), $request->tokenCaptcha) == false) {
-                return response()->json([
-                    'success' => false,
-                    'requiredCaptcha' => $requiredCaptcha,
-                    'errors' => 'Captcha incorrecto',
-                    'intentos' => $intentos
-                ], 422);
-            }
-        }
-
 
 
         $credentials = array_merge($this->credentials($request), ['estado_usuario' => 'ACTIVO']);
@@ -129,15 +111,16 @@ class LoginController extends Controller
 
             $datosUsuario = Auth::user();
             $persona = $datosUsuario->persona;
-            $roles = $datosUsuario->roles;
+            // $roles = $datosUsuario->roles;
 
 
             // $request->session()->put('idUsuario', Auth::id());
-            $request->session()->put('nombreUsuario', Auth::user()->usuario);
 
-            $request->session()->put('rolesUsuario', $roles);
+            $request->session()->put('nombreUsuario', $datosUsuario->usuario);
 
-            $request->session()->put('avatarUsuario',  Auth::user()->us_avatar);
+            // $request->session()->put('rolesUsuario', $roles);
+
+            $request->session()->put('avatarUsuario',  $datosUsuario->us_avatar);
 
 
             $request->session()->put('nombreCompletoUsuario', $persona->nombre . ' ' . $persona->paterno . ' ' . $persona->materno);
@@ -156,9 +139,7 @@ class LoginController extends Controller
         return response()->json([
             'success' => false,
             'errors' => 'Usuario o contraseña incorrectos',
-            'requiredCaptcha' => $requiredCaptcha,
         ], 422);
-        // }
     }
 
 

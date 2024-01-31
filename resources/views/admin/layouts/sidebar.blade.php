@@ -43,10 +43,33 @@
             <ul class="navbar-nav" id="navbar-nav">
                 <li class="menu-title"><span data-key="t-menu">Menu</span></li>
                 <li class="nav-item">
-                    <a class="nav-link menu-link" href="{{ route('home') }}" aria-expanded="false">
+                    <a class="nav-link menu-link" href="#" aria-expanded="false">
                         <i class="mdi mdi-home"></i> <span data-key="t-inicio">Inicio</span>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link menu-link" href="#academia" data-bs-toggle="collapse" role="button"
+                        aria-expanded="false" aria-controls="academia">
+                        <i class=" mdi mdi-cog"></i>
+                        <span data-key="t-academia"> Academía</span>
+                    </a>
+                    <div class="collapse menu-dropdown" id="academia">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item">
+                                <a href="{{ route("sucursales.index") }}" class="nav-link" data-key="t-sucursales"> Sucursales </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route("categorias.index") }}" class="nav-link" data-key="t-sucursales"> Categorías </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route("grupos-entrenamientos.index")}}" class="nav-link" data-key="t-sucursales"> Grupos de Entrenamiento </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </li>
+
+
                 <li class="nav-item">
                     <a class="nav-link menu-link" href="{{ route('personas.index') }}" aria-expanded="false">
                         <i class="mdi mdi-account"></i> <span data-key="t-personas">Personas</span>
@@ -54,7 +77,8 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link menu-link" href="{{ route('inscripciones.index') }}" aria-expanded="false">
-                        <i class="mdi mdi-account-multiple"></i> <span data-key="t-inscripciones">Inscripciones y Pagos</span>
+                        <i class="mdi mdi-account-multiple"></i> <span data-key="t-inscripciones">Inscripciones y
+                            Pagos</span>
                     </a>
                 </li>
                 {{-- <li class="nav-item">
@@ -77,8 +101,7 @@
                     <div class="collapse menu-dropdown" id="configuracion">
                         <ul class="nav nav-sm flex-column">
                             <li class="nav-item">
-                                <a href="#" class="nav-link"
-                                    data-key="t-asistencia"> asistencia </a>
+                                <a href="#" class="nav-link" data-key="t-asistencia"> asistencia </a>
                             </li>
                         </ul>
                     </div>

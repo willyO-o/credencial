@@ -14,6 +14,7 @@
 
 
     @include('public.layouts.head-css')
+    <link rel="stylesheet" href="{{ url('/admin/css/app-0143830c.css') }}">
 
     @yield('css')
     {{-- @vite(['resources/sass/app.scss']) --}}
@@ -71,10 +72,10 @@
 
 
     @include('public.layouts.scripts')
-    <script src="{{url("admin/css/app-122864c6.js")}}"></script>
-    @yield('js')
+    <script src="{{ url('/admin/js/app-5dc3cc8b.js') }}"></script>
 
-    {{-- @vite(['resources/js/app.js']) --}}
+    @yield('js')
+    @vite(['resources/js/app.js'])
 
 
 </body>
