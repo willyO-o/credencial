@@ -75,7 +75,7 @@
     <script src="{{ url('/admin/js/app-5dc3cc8b.js') }}"></script>
 
     @yield('js')
-    @vite(['resources/js/app.js'])
+    {{-- @vite(['resources/js/app.js']) --}}
 
 
 </body>
