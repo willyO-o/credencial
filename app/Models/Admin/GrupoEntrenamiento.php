@@ -5,30 +5,33 @@ namespace App\Models\Admin;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class GrupoEntrenamiento extends Model
+class GrupoEntrenamiento extends Model implements Auditable
 {
     use HasFactory;
+    use \OwenIt\Auditing\Auditable;
+
 
     protected $table = 'weps_grupo_entrenamiento';
     protected $primaryKey = 'id_grupo_entrenamiento';
 
 
-// id_categoria
-// id_gestion
-// id_entrenador
-// nombre_grupo
-// descripcion_grupo
-// fecha_creacion
-// fecha_fin
-// dia
-// hora_inicio
-// hora_fin
-// dia_extra
-// hora_inicio_dia_extra
-// estado_grupo
-// turno
-// id_sucursal_fk
+    // id_categoria
+    // id_gestion
+    // id_entrenador
+    // nombre_grupo
+    // descripcion_grupo
+    // fecha_creacion
+    // fecha_fin
+    // dia
+    // hora_inicio
+    // hora_fin
+    // dia_extra
+    // hora_inicio_dia_extra
+    // estado_grupo
+    // turno
+    // id_sucursal_fk
 
 
     protected $fillable = [
@@ -91,9 +94,53 @@ class GrupoEntrenamiento extends Model
     public static function getAllGrupos($filtros, $idGrupoEntrenamiento = null)
     {
 
+        $search = $filtros['search'] ?? '';
+
+        $sucursal= $filtros['id_sucursal'] ?? '';
+        $categoria= $filtros['id_categoria'] ?? '';
+
+
+
         $query = DB::table('weps_grupo_entrenamiento as ge')
-            ->selectRaw('ge.*,c.nombre_categoria, gestion, nombre,paterno,materno, nombre_sucursal')
-            ->join('weps_sucursal as s', 's.id_sucursal', '=', 'ge.id_sucursal_fk')
+            ->selectRaw('ge.*,c.nombre_categoria, gestion, nombre,paterno,materno, nombre_sucursal');
+
+        if (empty($idGrupoEntrenamiento) == false) {
+            $query->selectRaw("(
+                SELECT JSON_ARRAYAGG(
+                    id_dia_fk
+                )
+                FROM weps_dia_grupo_entrenamiento as dge
+                WHERE dge.id_grupo_entrenamiento_fk = ge.id_grupo_entrenamiento AND dge.es_dia_extra = 0
+            ) as dias_entrenamiento");
+            $query->selectRaw("(
+                SELECT JSON_ARRAYAGG(
+                   id_dia_fk
+                )
+                FROM weps_dia_grupo_entrenamiento as dge
+                WHERE dge.id_grupo_entrenamiento_fk = ge.id_grupo_entrenamiento AND dge.es_dia_extra = 1
+            ) as dias_extra_entrenamiento");
+
+            $query->where('ge.id_grupo_entrenamiento', $idGrupoEntrenamiento);
+        }else{
+
+            if (!empty($search)) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('ge.nombre_grupo', 'like', '%' . $search . '%')
+                        ->orWhere('c.nombre_categoria', 'like', '%' . $search . '%')
+                        ->orWhere('gestion', 'like', '%' . $search . '%')
+                        ->orWhere('nombre', 'like', '%' . $search . '%')
+                        ->orWhere('paterno', 'like', '%' . $search . '%')
+                        ->orWhere('materno', 'like', '%' . $search . '%')
+                        ->orWhere('nombre_sucursal', 'like', '%' . $search . '%');
+                });
+            }
+
+            empty($sucursal) ?: $query->where('ge.id_sucursal_fk', $sucursal);
+            empty($categoria) ?: $query->where('ge.id_categoria', $categoria);
+
+        }
+
+        $query->join('weps_sucursal as s', 's.id_sucursal', '=', 'ge.id_sucursal_fk')
             ->join('weps_categoria as c', 'c.id_categoria', '=', 'ge.id_categoria')
             ->join('weps_gestion as g', 'g.id_gestion', '=', 'ge.id_gestion')
             ->join('weps_persona as p', 'p.id_persona', '=', 'ge.id_entrenador')

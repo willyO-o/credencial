@@ -225,13 +225,13 @@ $(function () {
 
             let itemId = $(this).closest("tr").data("id");
 
-            let nombre = $(this).closest("tr").find(".nombre").text();
+            let nombre = $(this).closest("tr").find(".nombre_sucursal").text();
 
             let btn = $(this);
 
 
             Swal.fire({
-                title: '¿Estas seguro de eliminar a la persona: ' + nombre + '?',
+                title: '¿Estas seguro de eliminar la sucursal: ' + nombre + '?',
                 text: "No podras revertir esto!",
                 icon: 'warning',
                 showCancelButton: true,

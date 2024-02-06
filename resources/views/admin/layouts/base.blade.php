@@ -95,7 +95,7 @@
 
 
 
-    <script src="{{ url('/admin/js/app-5dc3cc8b.js') }}"></script>
+    <script src="{{ url('/admin/js/app-9c4e4404.js') }}"></script>
 
     @yield('js')
 

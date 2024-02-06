@@ -112,7 +112,7 @@
                                     <li class="nav-item waves-effect waves-light">
                                         <a class="nav-link active" data-bs-toggle="tab" href="#all-noti-tab"
                                             role="tab" aria-selected="true">
-                                            Alertas de Almacen
+                                            Notificaciones
                                         </a>
                                     </li>
 
@@ -179,7 +179,7 @@
 
                             <div class="tab-pane fade p-4" id="alerts-tab" role="tabpanel"
                                 aria-labelledby="alerts-tab"></div>
-{{--
+                            {{--
                             <div class="notification-actions" id="notification-actions">
                                 <div class="d-flex text-muted justify-content-center">
                                     Select <div id="select-content" class="text-body fw-semibold px-1">0</div> Result
@@ -196,8 +196,8 @@
                     <button type="button" class="btn shadow-none" id="page-header-user-dropdown"
                         data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <span class="d-flex align-items-center">
-                            {{-- <img class="rounded-circle header-profile-user"
-                                src="{{ url('storage/user') . '/' . session('avatarUsuario') }}" alt="Header Avatar"> --}}
+                            <img class="rounded-circle header-profile-user"
+                                src="{{ url('storage/user/avatar') . '/' . session('avatarUsuario') }}" alt="Header Avatar">
                             <span class="text-start ms-xl-2">
                                 {{-- <span
                                     class="d-none d-xl-inline-block ms-1 fw-medium user-name-text">{{ session('nombreUsuario') }}</span>
@@ -208,11 +208,11 @@
                     </button>
                     <div class="dropdown-menu dropdown-menu-end">
                         <!-- item-->
-                        {{-- <h6 class="dropdown-header">Menú de Usuario</h6>
-                        <a class="dropdown-item" href="{{ route('perfil.index') }}"><i
+                        <h6 class="dropdown-header">Menú de Usuario</h6>
+                        <a class="dropdown-item" href="#"><i
                                 class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i> <span
                                 class="align-middle">Perfil</span></a>
-                        <a class="dropdown-item" href="{{ route("ayuda")}}"><i
+                        <a class="dropdown-item" href="#"><i
                                 class="mdi mdi-lifebuoy text-muted fs-16 align-middle me-1"></i> <span
                                 class="align-middle">Ayuda</span></a>
                         <div class="dropdown-divider"></div>
@@ -221,7 +221,7 @@
                             <button type="submit" class="dropdown-item"><i
                                     class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i> <span
                                     class="align-middle">Cerrar Sesión</span></button>
-                        </form> --}}
+                        </form>
                     </div>
                 </div>
             </div>

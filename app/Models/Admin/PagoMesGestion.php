@@ -4,10 +4,13 @@ namespace App\Models\Admin;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class PagoMesGestion extends Model
+class PagoMesGestion extends Model implements Auditable
 {
     use HasFactory;
+    use \OwenIt\Auditing\Auditable;
+
 
     protected $table = 'weps_pago_mes_gestion';
     protected $primaryKey = 'id_pago_mes_gestion';

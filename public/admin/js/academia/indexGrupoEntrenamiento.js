@@ -33,13 +33,14 @@ $(function () {
 
         $.post(baseUrl + '/admin/grupos-entrenamientos-parametrico', { _token: crfToken })
             .done(function (data) {
-                console.log(data);
                 listaCategorias = data.datos.categorias;
                 listaSucursales = data.datos.sucursales;
                 listaEntrenadores = data.datos.entrenadores;
                 llenarSelectCategoria();
                 llenarSelectSucursal();
                 llenarSelectEntrenador();
+
+                llenarFiltros();
             })
             .fail(function (jqXHR) {
                 processError(jqXHR);
@@ -50,6 +51,10 @@ $(function () {
     let selectCategoria = new Choices("#id_categoria", configChoices);
     let selectSucursal = new Choices("#id_sucursal_fk", configChoices);
     let selectEntrenador = new Choices("#id_entrenador", configChoices);
+
+
+    let filtroCategoria = new Choices("#filtroCategoria", configChoices);
+    let filtroSucursal = new Choices("#filtroSucursal", configChoices);
 
 
 
@@ -146,6 +151,61 @@ $(function () {
 
 
 
+    function llenarFiltros() {
+
+
+        let optionsSucursal = [];
+        // placeholder
+        optionsSucursal.push({
+            label: "Seleccione una Sucursal",
+            value: "",
+            id: "",
+        });
+
+        listaSucursales.forEach(function (row) {
+
+            optionsSucursal.push({
+                label: row.nombre_sucursal,
+                value: row.id_sucursal,
+                id: row.id_sucursal,
+            });
+
+
+        });
+
+        filtroSucursal.setChoices(optionsSucursal, "value", "label", true);
+
+        filtroSucursal.setChoiceByValue("");
+
+
+
+
+        let optionsCategoria = [];
+        // placeholder
+        optionsCategoria.push({
+            label: "Seleccione una Categoría",
+            value: "",
+            id: "",
+        });
+
+        listaCategorias.forEach(function (row) {
+
+            optionsCategoria.push({
+                label: row.nombre_categoria,
+                value: row.id_categoria,
+                id: row.id_categoria,
+            });
+
+
+        });
+
+        filtroCategoria.setChoices(optionsCategoria, "value", "label", true);
+
+        filtroCategoria.setChoiceByValue("");
+
+
+    }
+
 
 
 
@@ -174,10 +234,9 @@ $(function () {
     });
 
 
-    $("#filtroSelectTipoPersona,#filtroEstadoPersona")
+    $("#filtroSucursal,#filtroCategoria")
         .on("change", function (e) {
             e.preventDefault();
-
 
             scrollGrupoEntrenamiento.resetScrollPagination(getDataFilter());
 
@@ -185,7 +244,7 @@ $(function () {
 
 
     let timer = null;
-    $("#inputBuscarSucursal")
+    $("#inputBuscarGrupo")
         .on("input", function () {
 
             clearTimeout(timer);
@@ -201,10 +260,10 @@ $(function () {
     function getDataFilter() {
 
 
-        dataScroll.tipo_persona = $("#filtroSelectTipoPersona").val();
-        dataScroll.estado_persona = $("#filtroEstadoPersona").val();
+        dataScroll.id_categoria = $("#filtroCategoria").val();
+        dataScroll.id_sucursal = $("#filtroSucursal").val();
 
-        dataScroll.search = $("#inputBuscarSucursal").val();
+        dataScroll.search = $("#inputBuscarGrupo").val();
 
         return dataScroll;
     }
@@ -309,7 +368,7 @@ $(function () {
 
             esqueletonLoader();
 
-            $.get(baseUrl + '/admin/sucursales/' + itemId)
+            $.get(baseUrl + '/admin/grupos-entrenamientos/' + itemId)
                 .done(function (data) {
 
 
@@ -355,6 +414,27 @@ $(function () {
                         }
                     }
 
+                    $(`#formGrupoEntrenamiento input[name="turno"][value="${res.data.turno}"]`).prop("checked", true);
+
+                    selectCategoria.setChoiceByValue(res.data.id_categoria);
+                    selectSucursal.setChoiceByValue(res.data.id_sucursal_fk);
+                    selectEntrenador.setChoiceByValue(res.data.id_entrenador);
+
+                    let diasArray = JSON.parse(res.data.dias_entrenamiento || "[]");
+                    let diaExtraArray = JSON.parse(res.data.dias_extra_entrenamiento || "[]");
+
+                    if (diasArray.length > 0) {
+                        diasArray.forEach(function (dia) {
+                            $(`#check-dias-${dia}`).prop("checked", true);
+                        })
+                    }
+
+                    if (diaExtraArray.length > 0) {
+                        diaExtraArray.forEach(function (dia) {
+                            $(`#check-dia-extra-${dia}`).prop("checked", true);
+                        })
+                    }
+
                     $("#showModal").modal("show");
                 })
                 .fail(function (jqXHR) {
@@ -375,10 +455,10 @@ $(function () {
 
             let btn = $(this);
 
-            $.post(baseUrl + '/admin/sucursales/' + itemId, { _token: crfToken, _method: 'PATCH', estado_sucursal: estado })
+            $.post(baseUrl + '/admin/grupos-entrenamientos/' + itemId, { _token: crfToken, _method: 'PATCH', estado_grupo: estado })
                 .done(function (data) {
 
-                    notification(data.message, "Persona Actualizada")
+                    notification(data.message, "Grupo Actualizado")
 
                 })
                 .fail(function (jqXHR) {
@@ -397,13 +477,13 @@ $(function () {
 
             let itemId = $(this).closest("tr").data("id");
 
-            let nombre = $(this).closest("tr").find(".nombre").text();
+            let nombre = $(this).closest("tr").find(".nombre_grupo").text();
 
             let btn = $(this);
 
 
             Swal.fire({
-                title: '¿Estas seguro de eliminar a la persona: ' + nombre + '?',
+                title: '¿Estas seguro de eliminar el grupo de Entrenamiento: ' + nombre + '?',
                 text: "No podras revertir esto!",
                 icon: 'warning',
                 showCancelButton: true,
@@ -414,11 +494,11 @@ $(function () {
             }).then((result) => {
                 if (result.isConfirmed) {
 
-                    $.post(baseUrl + '/admin/sucursales/' + itemId, { _token: crfToken, _method: 'DELETE' })
+                    $.post(baseUrl + '/admin/grupos-entrenamientos/' + itemId, { _token: crfToken, _method: 'DELETE' })
                         .done(function (data) {
 
                             if (data.success) {
-                                notification(data.message, "Persona Eliminada...")
+                                notification(data.message, "Grupo de Entrenamiento...")
 
                                 btn.closest("tr").fadeOut("slow", function () {
                                     $(this).remove();
@@ -473,7 +553,6 @@ $(function () {
 
 
 
-    // $("#showModal").modal("show");
 
 
     $(".add-btn").click(function (e) {
@@ -517,7 +596,7 @@ $(function () {
 
             if (accion == "actualizar") {
 
-                actualizarSucursal(data);
+                actualizarGrupoEntrenamiento(data);
 
                 return;
             }
@@ -536,6 +615,10 @@ $(function () {
         $("#action").val("crear");
         $("#add-btn").text("Registrar Grupo de Entrenamiento");
         $("#tituloModal").text("Registrar Grupo de Entrenamiento");
+
+        llenarSelectCategoria();
+        llenarSelectSucursal();
+        llenarSelectEntrenador();
     }
 
     $("#cancel-btn,#close-modal").click(function (e) {
@@ -575,21 +658,21 @@ $(function () {
 
     }
 
-    function actualizarSucursal(data) {
+    function actualizarGrupoEntrenamiento(data) {
 
         $("#add-btn").prop("disabled", true).addClass("mdi-spin mdi-loading");
 
         data.push({ name: "_method", value: "PUT" });
 
-        $.post(baseUrl + '/admin/sucursales/' + $("#id_sucursal").val(), data)
+        $.post(baseUrl + '/admin/grupos-entrenamientos/' + $("#id_grupo_entrenamiento").val(), data)
             .done(function (data) {
 
                 if (data.success) {
                     $("#cancel-btn").trigger("click");
 
-                    notification(data.message, "Sucursal Actualizada")
+                    notification(data.message, "Grupo de Entrenamiento Actualizado Correctamente")
                     let row = rowHtml(data.data, 1);
-                    $("#tbodyListaGrupo").find(`tr[data-id="${data.data.id_sucursal}"]`).replaceWith(row);
+                    $("#tbodyListaGrupo").find(`tr[data-id="${data.data.id_grupo_entrenamiento}"]`).replaceWith(row);
 
                 }
 

@@ -36,11 +36,13 @@ Route::get('/captcha', [\App\Http\Controllers\CaptchaController::class, 'index']
 
 Auth::routes();
 
-Route::get('/admin/inicio', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/admin/inicio', [App\Http\Controllers\HomeController::class, 'index'])->name('admin.home');
+// Route::get('/admin/inicio', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::post('/admin/getInicio', [App\Http\Controllers\HomeController::class, 'getInicio'])->name('admin.getCharts');
 
 
 
-Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'], function () {
+Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin' , 'middleware' => 'auth'], function () {
     // Route::get('/dashboard', 'DashboardController@index');
     // Route::get('/users', 'UserController@index');
 
@@ -102,6 +104,14 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin'],
 
 
     Route::resource('asistencia', 'AsistenciaController');
+});
 
+
+
+Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin' , 'middleware' => 'auth'], function () {
+
+    Route::resource('/usuarios', 'UserController');
+    Route::post('/usuarios-listar', 'UserController@getAll')->name('usuarios.listar');
+    Route::post('usuarios-parametrico', 'UserController@getParametrico')->name('usuarios.param');
 
 });

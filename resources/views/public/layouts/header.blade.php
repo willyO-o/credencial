@@ -26,18 +26,20 @@
                                     data-touch-drag="false" data-nav-custom=".owl-carousel-navbar">
                                     <!-- Post Inline-->
                                     <article class="post-inline">
-                                        <time class="post-inline-time" datetime="2022">April 15, 2022</time>
-                                        <p class="post-inline-title">Sportland vs Dream Team</p>
+                                        <time class="post-inline-time" datetime="2022"> {{date("Y")}} </time>
+                                        <p class="post-inline-title">Sub 14 - Sub 15 - Sub 16</p>
                                     </article>
                                     <!-- Post Inline-->
                                     <article class="post-inline">
-                                        <time class="post-inline-time" datetime="2022">April 15, 2022</time>
-                                        <p class="post-inline-title">Sportland vs Real Madrid</p>
+                                        <time class="post-inline-time" datetime="2022"> {{date("Y")}} </time>
+                                        <p class="post-inline-title">Categoria Mayores</p>
+
                                     </article>
                                     <!-- Post Inline-->
                                     <article class="post-inline">
-                                        <time class="post-inline-time" datetime="2022">April 15, 2022</time>
-                                        <p class="post-inline-title">Sportland vs Barcelona</p>
+                                        <time class="post-inline-time" datetime="2022"> {{date("Y")}} </time>
+                                        <p class="post-inline-title">Entrenamiento de Arqueros Personalizado</p>
+
                                     </article>
                                 </div>
                             </div>
@@ -81,18 +83,17 @@
                         <div class="rd-navbar-search">
                             <button class="rd-navbar-search-toggle"
                                 data-rd-navbar-toggle=".rd-navbar-search"><span></span></button>
-                            <form class="rd-search" action="search-results.html"
+                            <form class="rd-search" action="#"
                                 data-search-live="rd-search-results-live" method="GET">
                                 <div class="form-wrap">
-                                    <label class="form-label" for="rd-navbar-search-form-input">Enter your
-                                        search request here...</label>
+                                    <label class="form-label" for="rd-navbar-search-form-input">Buscar...</label>
                                     <input class="rd-navbar-search-form-input form-input"
-                                        id="rd-navbar-search-form-input" type="text" name="s"
+                                        id="rd-navbar-search-form-input" type="text"
                                         autocomplete="off">
                                     <div class="rd-search-results-live" id="rd-search-results-live"></div>
                                 </div>
                                 <button class="rd-search-form-submit fl-budicons-launch-search81"
-                                    type="submit"></button>
+                                    type="buttom"></button>
                             </form>
                         </div>
                     </div>
@@ -123,11 +124,11 @@
                         </ul>
                         <div class="rd-navbar-main-element">
                             <ul class="list-inline list-inline-sm">
-                                <li><a class="icon icon-xs icon-light fa fa-facebook" href="#"></a></li>
-                                <li><a class="icon icon-xs icon-light fa fa-twitter" href="#"></a></li>
-                                <li><a class="icon icon-xs icon-light fa fa-google-plus" href="#"></a>
+                                <li><a class="icon icon-xs icon-light fa fa-facebook" href="https://www.facebook.com/people/Escuela-de-f%C3%BAtbol-Ramiro-Ticona/100066934180223/" target="_blank"></a></li>
+                                {{-- <li><a class="icon icon-xs icon-light fa fa-twitter" href="#"></a></li> --}}
+                                <li><a class="icon icon-xs icon-light fa fa-whatsapp" href="https://wa.me/59173726566" target="_blank"></a>
                                 </li>
-                                <li><a class="icon icon-xs icon-light fa fa-instagram" href="#"></a>
+                                <li><a class="icon icon-xs icon-light fa fa-instagram" href="https://www.tiktok.com/@academia.de.ftbol"  target="_blank"></a>
                                 </li>
                             </ul>
                         </div>

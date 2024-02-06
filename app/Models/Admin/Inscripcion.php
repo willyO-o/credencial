@@ -5,10 +5,12 @@ namespace App\Models\Admin;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class Inscripcion extends Model
+class Inscripcion extends Model implements Auditable
 {
     use HasFactory;
+    use \OwenIt\Auditing\Auditable;
 
     protected $table = 'weps_inscripcion';
     protected $primaryKey = 'id_inscripcion';
@@ -216,5 +218,30 @@ class Inscripcion extends Model
         $query->where('codigo', $codigo);
 
         return $query;
+    }
+
+    public static function getInscritosSucursal()
+    {
+
+        "
+        SELECT
+            id_sucursal,
+            nombre_sucursal,
+            COUNT(*) as total_inscripciones
+        FROM weps_inscripcion as i
+        JOIN weps_sucursal as s ON s.id_sucursal = i.id_sucursal_fk
+        WHERE i.estado_inscripcion IN('INSCRITO', 'PENDIENTE')
+        GROUP BY i.id_sucursal_fk
+        ";
+
+        $query = DB::table('weps_inscripcion as i')
+            ->selectRaw("id_sucursal, nombre_sucursal, COUNT(*) as total_inscripciones")
+            ->join('weps_sucursal as s', 's.id_sucursal', '=', 'i.id_sucursal_fk')
+            ->whereIn('i.estado_inscripcion', ["INSCRITO", "PENDIENTE"])
+            ->groupBy('id_sucursal')
+            ->groupBy('nombre_sucursal');
+
+        return $query;
+
     }
 }

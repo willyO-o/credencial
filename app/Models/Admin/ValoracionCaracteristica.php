@@ -4,10 +4,12 @@ namespace App\Models\Admin;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use \OwenIt\Auditing\Auditable;
 
-class ValoracionCaracteristica extends Model
+class ValoracionCaracteristica extends Model implements Auditable
 {
     use HasFactory;
+    use \OwenIt\Auditing\Auditable;
 
     protected $table = 'weps_valoracion_caracteristica';
 

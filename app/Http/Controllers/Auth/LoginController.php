@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -122,6 +123,7 @@ class LoginController extends Controller
 
             $request->session()->put('avatarUsuario',  $datosUsuario->us_avatar);
 
+            User::verifyUserAvatar($persona, $datosUsuario->usuario);
 
             $request->session()->put('nombreCompletoUsuario', $persona->nombre . ' ' . $persona->paterno . ' ' . $persona->materno);
 
@@ -132,7 +134,7 @@ class LoginController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Bienvenido al sistema, sera redireccionado en 3 segundos',
-                'url' => session('url.intended') ?? route('home')
+                'url' => session('url.intended') ?? route('admin.home')
             ]);
         }
 

@@ -2,8 +2,8 @@
 
     <!-- Section Contact-->
     <section class="section section-variant-1 bg-gray-100">
-        <div class="container">
-            <div class="row row-50">
+        <div class="container text-center">
+            {{-- <div class="row row-50">
                 <div class="col-lg-7 col-xl-8">
                     <!-- Heading Component-->
                     <article class="heading-component">
@@ -72,7 +72,10 @@
                         </dl>
                     </div>
                 </div>
-            </div>
+            </div> --}}
+
+            <a class="button button-lg button-primary" href="#">Proximamente</a>
+
         </div>
     </section>
 

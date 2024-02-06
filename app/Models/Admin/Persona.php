@@ -7,10 +7,12 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class Persona extends Model
+class Persona extends Model implements Auditable
 {
     use HasFactory;
+    use \OwenIt\Auditing\Auditable;
 
     // public $timestamps = false;
     public $table = 'weps_persona';
@@ -29,7 +31,7 @@ class Persona extends Model
         'correo',
         'direccion',
         'lugar_nacimiento',
-        'estado_persona',
+        // 'estado_persona',
         'apoderado',
         'foto',
         'id_tipo_persona_fk',
@@ -47,7 +49,7 @@ class Persona extends Model
         'correo' => 'nullable|email|max:240',
         'direccion' => 'nullable|max:200',
         'lugar_nacimiento' => 'nullable|max:200',
-        'estado_persona' => 'required',
+        // 'estado_persona' => 'nullable',
         'apoderado' => 'nullable|max:250',
         // 'foto' => 'nullable|max:200',
         'id_tipo_persona_fk' => 'required|exists:weps_tipo_persona,id_tipo_persona',

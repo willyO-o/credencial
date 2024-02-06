@@ -34,13 +34,12 @@
                     <div class="group-md group-middle">
                         <div class="group-item">
                             <ul class="list-inline list-inline-xs">
-                                <li><a class="icon icon-corporate fa fa-facebook" href="#"></a></li>
-                                <li><a class="icon icon-corporate fa fa-twitter" href="#"></a></li>
-                                <li><a class="icon icon-corporate fa fa-whatsapp" href="#"></a>
+                                <li><a class="icon icon-corporate fa fa-facebook" href="https://www.facebook.com/people/Escuela-de-f%C3%BAtbol-Ramiro-Ticona/100066934180223/" target="_blank"></a></li>
+                                <li><a class="icon icon-corporate fa fa-whatsapp" href="https://wa.me/59173726566" target="_blank"></a>
                                 </li>
-                                <li><a class="icon icon-corporate fa fa-instagram" href="#"></a></li>
+                                <li><a class="icon icon-corporate fa fa-instagram" href="https://www.tiktok.com/@academia.de.ftbol"  target="_blank"></a></li>
                             </ul>
-                        </div><a class="button button-sm button-gray-outline" href="contact-us.html">Contactar</a>
+                        </div><a class="button button-sm button-gray-outline" href="{{ route("contacto") }}">Contactar</a>
                     </div>
                 </div>
                 <div class="col-lg-6">
@@ -71,17 +70,17 @@
         <div class="container">
             <div class="layout-justify">
                 <!-- Rights-->
-                <p class="rights"><span>WalterPaco</span><span>&nbsp;&copy;&nbsp;</span><span
+                <p class="rights"><span>WalterPaco - WillyChana</span><span>&nbsp;&copy;&nbsp;</span><span
                         class="copyright-year"></span><span>.&nbsp;</span><a class="link-underline"
                         href="#">R.T.</a></p>
                 <nav class="nav-minimal">
                     <ul class="nav-minimal-list">
                         <li class="active"><a href="index.html">INICIO</a></li>
-                        <li><a href="#">Horarios</a></li>
-                        <li><a href="#">QUIENES SOMOS </a></li>
-                        <li><a href="roster.html">CONTACTO </a></li>
-                        <li><a href="news-1.html">REGLAMENTO</a></li>
-                        <li><a href="grid-shop.html">Inscripciones</a></li>
+                        <li><a href="{{route("horarios")}}">Horarios</a></li>
+                        <li><a href="{{route("quienes-somos")}}">QUIENES SOMOS </a></li>
+                        <li><a href="{{route("contacto")}}">CONTACTO </a></li>
+                        <li><a href="{{route("reglamento")}}">REGLAMENTO</a></li>
+                        <li><a href="{{route("inscripciones")}}">Inscripciones</a></li>
                     </ul>
                 </nav>
             </div>

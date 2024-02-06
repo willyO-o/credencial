@@ -5,19 +5,31 @@
         <div class="col-xxl-12">
             <div class="card" id="contactList">
                 <div class="card-header">
-                    <div class="row py-2 justify-content-between ">
+                    <div class="row py-2  ">
 
-                        <div class="col-md-6">
+                        <div class="col-xl-3 col-md-6">
                             <div class="search-box">
                                 <input type="search" class="form-control" placeholder="Buscar sucursal."
-                                    id="inputBuscarSucursal">
+                                    id="inputBuscarGrupo">
                                 <i class="ri-search-line search-icon"></i>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="">
+
+                                <select id="filtroSucursal" class="form-select"></select>
+
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="">
+                                <select id="filtroCategoria"  class="form-select"></select>
                             </div>
                         </div>
 
 
 
-                        <div class="col-auto  ">
+                        <div class="col-auto   ">
                             <button class="btn btn-outline-info add-btn"><i class="ri-add-fill me-1 align-bottom"></i>
                                 Registrar Nuevo Grupo de Entrenamiento
                             </button>
@@ -86,7 +98,8 @@
                         id="close-modal"></button>
                 </div>
 
-                <form class="tablelist-form" autocomplete="off" id="formGrupoEntrenamiento" novalidate action="#" method="POST">
+                <form class="tablelist-form" autocomplete="off" id="formGrupoEntrenamiento" novalidate action="#"
+                    method="POST">
 
                     <div class="modal-body">
 
@@ -112,7 +125,8 @@
 
                             <div class="col-lg-12">
                                 <div>
-                                    <label for="descripcion_grupo" class="form-label">Descripción del Grupo de entrenamiento
+                                    <label for="descripcion_grupo" class="form-label">Descripción del Grupo de
+                                        entrenamiento
                                         <small class="text-danger">*</small>
                                     </label>
                                     <textarea type="text" id="descripcion_grupo" name="descripcion_grupo" class="form-control txtNormal  " required
@@ -186,7 +200,8 @@
 
                             <div class="col-lg-3">
                                 <div>
-                                    <label for="fecha_creacion" class="form-label">Fecha Creación <small class="text-danger">*</small> </label>
+                                    <label for="fecha_creacion" class="form-label">Fecha Creación <small
+                                            class="text-danger">*</small> </label>
                                     <input type="date" id="fecha_creacion" name="fecha_creacion"
                                         class="form-control   " required placeholder="" />
                                     <div class="invalid-feedback">
@@ -199,8 +214,8 @@
 
                             <div class="col-lg-3">
                                 <div>
-                                    <label for="hora_fin" class="form-label">Fecha Fin</label>
-                                    <input type="date" id="hora_fin" name="hora_fin" class="form-control  "
+                                    <label for="fecha_fin" class="form-label">Fecha Fin</label>
+                                    <input type="date" id="fecha_fin" name="fecha_fin" class="form-control  "
                                         placeholder="" />
                                 </div>
                             </div>
@@ -208,14 +223,16 @@
 
                             <div class="col-lg-6">
                                 <div>
-                                    <label for="direccion_sucursal" class="form-label">Dias de entrenamiento  <small class="text-danger">*</small> </label><br>
+                                    <label for="direccion_sucursal" class="form-label">Dias de entrenamiento <small
+                                            class="text-danger">*</small> </label><br>
                                     @foreach ($dias as $dia)
                                         <div class="form-check form-check-inline">
                                             <input class="form-check-input" type="checkbox"
                                                 id="check-dias-{{ $dia->id_dia }}" name="dias[]"
                                                 value="{{ $dia->id_dia }}">
 
-                                            <label class="form-check-label" for="check-dias-{{ $dia->id_dia }}">{{ $dia->nombre_dia }}</label>
+                                            <label class="form-check-label"
+                                                for="check-dias-{{ $dia->id_dia }}">{{ $dia->nombre_dia }}</label>
                                         </div>
                                     @endforeach
 
@@ -229,8 +246,10 @@
 
                             <div class="col-lg-3">
                                 <div>
-                                    <label for="hora_inicio" class="form-label"> Hora de Inicio  <small class="text-danger">*</small> </label>
-                                    <input type="time" id="hora_inicio" name="hora_inicio" class="form-control  " min="06:00" max="21:00"  required />
+                                    <label for="hora_inicio" class="form-label"> Hora de Inicio <small
+                                            class="text-danger">*</small> </label>
+                                    <input type="time" id="hora_inicio" name="hora_inicio" class="form-control  "
+                                        min="06:00" max="21:00" required />
                                     <small class="text-muted"> </small>
 
                                 </div>
@@ -238,9 +257,11 @@
 
                             <div class="col-lg-3">
                                 <div>
-                                    <label for="hora_fin" class="form-label">Hora de Finalización  <small class="text-danger">*</small> </label>
+                                    <label for="hora_fin" class="form-label">Hora de Finalización <small
+                                            class="text-danger">*</small> </label>
 
-                                    <input type="time" id="hora_fin" name="hora_fin" class="form-control  " min="06:00" max="21:00"  required/>
+                                    <input type="time" id="hora_fin" name="hora_fin" class="form-control  "
+                                        min="06:00" max="21:00" required />
                                     <small class="text-muted"></small>
 
                                 </div>
@@ -279,14 +300,15 @@
 
                             <div class="col-lg-6">
                                 <div>
-                                    <label for="" class="form-label">Dia Extra de entrenamiento </label><br>
+                                    <label for="" class="form-label">Dia Extra de Entrenamiento </label><br>
                                     @foreach ($dias as $dia)
                                         <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="checkbox"
+                                            <input class="form-check-input" type="radio"
                                                 id="check-dia-extra-{{ $dia->id_dia }}" name="dia_extra[]"
                                                 value="{{ $dia->id_dia }}">
 
-                                            <label class="form-check-label" for="check-dia-extra-{{ $dia->id_dia }}">{{ $dia->nombre_dia }}</label>
+                                            <label class="form-check-label"
+                                                for="check-dia-extra-{{ $dia->id_dia }}">{{ $dia->nombre_dia }}</label>
                                         </div>
                                     @endforeach
 
@@ -302,7 +324,12 @@
                                 <div>
                                     <label for="hora_inicio_dia_extra" class="form-label"> Hora de Inicio dia
                                         Extra</label>
-                                    <input type="time" id="hora_inicio_dia_extra" name="hora_inicio_dia_extra"  min="06:00" max="21:00"  class="form-control  "  />
+                                    <input type="time" id="hora_inicio_dia_extra" name="hora_inicio_dia_extra"
+                                        min="06:00" max="21:00" class="form-control  " />
+
+                                        <div class="invalid-feedback">
+                                            Por favor seleccione una hora entre las 6:00 y 21:00.
+                                        </div>
 
                                     <small class="text-muted"> </small>
 
