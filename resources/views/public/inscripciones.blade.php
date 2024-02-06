@@ -1,7 +1,12 @@
 @section('content')
     <section class="section section-md bg-gray-100">
         <div class="container text-center">
-            <div class="row row-50 text-start">
+
+
+
+
+
+            {{-- <div class="row row-50 text-start">
                 <div class="col-md-12">
                     <div class="row row-50">
                         <div class="col-lg-6">
@@ -313,7 +318,8 @@
                         </table>
                     </div>
                 </div>
-            </div><a class="button button-lg button-primary" href="checkout.html">Proceed to Checkout</a>
+            </div> --}}
+            <a class="button button-lg button-primary" href="#">Proximamente</a>
         </div>
     </section>
 @endsection

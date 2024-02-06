@@ -17,7 +17,7 @@
 
 
 
-                        <div class="col-md-2  ">
+                        <div class="col-auto  ">
                             <button class="btn btn-outline-info add-btn"><i class="ri-add-fill me-1 align-bottom"></i>
                                 Registrar Nueva Categoria
                             </button>
@@ -163,13 +163,13 @@
         <div class="page-title-right">
             <ol class="breadcrumb m-0">
                 <li class="breadcrumb-item"><a href="javascript: void(0);"></a>Inicio</li>
-                <li class="breadcrumb-item active">Administrar Sucursales </li>
+                <li class="breadcrumb-item active">Administrar Categorias </li>
             </ol>
         </div>
     @endsection
 
     @section('title')
-        Administración de Sucursales
+        Administración de Categorias
     @endsection
 
     @section('js')

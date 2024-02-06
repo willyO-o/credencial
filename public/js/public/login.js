@@ -34,7 +34,15 @@ $(function () {
 
         $.post(baseUrl + "/login", datos)
             .done(function (data) {
-                console.log(data);
+                if (data.success) {
+
+                    setTimeout(function () {
+                        window.location.href = data.url;
+                    }, 3000);
+
+                    Swal.fire("Bienvenido...", data.message, "success");
+
+                }
 
             })
             .fail(function (jqXHR) {

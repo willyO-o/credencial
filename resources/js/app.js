@@ -12,8 +12,13 @@ import './principal';
 // import  '../../public/admin/js/academia/indexGrupoEntrenamiento';
 
 
+// import  '../../public/admin/js/seguridad/indexUsuario';
 
-import  '../../public/js/public/login';
+
+
+// import  '../../public/js/public/login';
+
+// import  '../../public/admin/js/inicio';
 
 
 import '../css/app.css';

@@ -14,7 +14,7 @@
     <!-- LOGO -->
     <div class="navbar-brand-box">
         <!-- Dark Logo-->
-        <a href="{{ route('home') }}" class="logo logo-dark">
+        <a href="{{ route('admin.home') }}" class="logo logo-dark">
             <span class="logo-sm">
                 <img src="{{ url('img/logo/logo_2023.png') }}" alt="" height="22">
             </span>
@@ -23,7 +23,7 @@
             </span>
         </a>
         <!-- Light Logo-->
-        <a href="{{ route('home') }}" class="logo logo-light">
+        <a href="{{ route('admin.home') }}" class="logo logo-light">
             <span class="logo-sm">
                 <img src="{{ url('img/logo/logo_2023.png') }}" alt="" height="22">
             </span>
@@ -43,7 +43,7 @@
             <ul class="navbar-nav" id="navbar-nav">
                 <li class="menu-title"><span data-key="t-menu">Menu</span></li>
                 <li class="nav-item">
-                    <a class="nav-link menu-link" href="#" aria-expanded="false">
+                    <a class="nav-link menu-link" href="{{route("admin.home")}}" aria-expanded="false">
                         <i class="mdi mdi-home"></i> <span data-key="t-inicio">Inicio</span>
                     </a>
                 </li>
@@ -106,6 +106,23 @@
                         </ul>
                     </div>
                 </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link menu-link" href="#seguridad" data-bs-toggle="collapse" role="button"
+                        aria-expanded="false" aria-controls="seguridad">
+                        <i class=" mdi mdi-cog"></i>
+                        <span data-key="t-seguridad"> Seguridad</span>
+                    </a>
+                    <div class="collapse menu-dropdown" id="seguridad">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item">
+                                <a href="{{ route("usuarios.index") }}" class="nav-link" data-key="t-usuarios"> Usuarios </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
 
 
             </ul>

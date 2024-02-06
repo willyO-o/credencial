@@ -12,7 +12,7 @@
                                         "NUEVAS ESTRELLAS" </span> </h1>
                                 <h4 data-caption-animate="fadeInUp" data-caption-delay="200">FÚTBOL - FUTSAL</h4><a
                                     class="button button-primary" data-caption-animate="fadeInUp" data-caption-delay="300"
-                                    href="about-us.html">Contacto</a>
+                                    href="{{ route('contacto') }}">Contactar</a>
                             </div>
                         </div>
                     </div>
@@ -27,7 +27,7 @@
                                 <h1 data-caption-animate="fadeInUp" data-caption-delay="100">Descubre tu potencial</h1>
                                 <h4 data-caption-animate="fadeInUp" data-caption-delay="200">Conoce nuestas Categorías</h4>
                                 <a class="button button-primary" data-caption-animate="fadeInUp" data-caption-delay="300"
-                                    href="about-us.html">Ver mas...</a>
+                                    href="{{ route('contacto') }}">Contactar</a>
                             </div>
                         </div>
                     </div>
@@ -41,8 +41,8 @@
                                 <h1 data-caption-animate="fadeInUp" data-caption-delay="100">Descubre tu Talento</h1>
                                 <h4 data-caption-animate="fadeInUp" data-caption-delay="200">Entrenamiento de Arqueros<br
                                         class="d-none d-xl-block"> Personalizado!!!</h4><a class="button button-primary"
-                                    data-caption-animate="fadeInUp" data-caption-delay="300" href="about-us.html">Ver
-                                    Mas...</a>
+                                    data-caption-animate="fadeInUp" data-caption-delay="300"
+                                    href="{{ route('contacto') }}">Contactar</a>
                             </div>
                         </div>
                     </div>
@@ -92,7 +92,7 @@
                                                 </path>
                                             </svg>
                                             <p>Te invitamos a ser parte de la Gran Escuela de Futbol...</p>
-                                        </div><a class="button" href="blog-post.html">Read more</a>
+                                        </div><a class="button" href="#">Ver video...</a>
                                     </div>
                                 </article>
                             </div>
@@ -140,8 +140,8 @@
                                             <tr>
                                                 <td><span>2</span></td>
                                                 <td class="team-inline">
-                                                    <div class="team-figure"><img src="img/logo/cancha.png" alt=""
-                                                            width="45" height="45">
+                                                    <div class="team-figure"><img src="img/logo/cancha.png"
+                                                            alt="" width="45" height="45">
 
                                                     </div>
                                                     <div class="team-title">
@@ -418,155 +418,7 @@
 
                         </div>
                     </div>
-                    <div class="main-component">
-                        <article class="heading-component ">
-                            <div class="heading-component-inner">
-                                <h5 class="heading-component-title">Temporada {{ date('Y') }} Horarios
-                                </h5><a class="button button-xs button-gray-outline" href="news-1.html">Ver mas</a>
-                            </div>
-                        </article>
 
-                        <div class="col-md-12">
-                            <!-- Post Future-->
-                            <article class="post-future post-future-horizontal"><a class="post-future-figure"
-                                    href="blog-post.html"><img src="soccer/images/news-3-1-370x325.jpg" alt=""
-                                        width="370" height="325"></a>
-                                <div class="post-future-main">
-                                    <h4 class="post-future-title"><a href="blog-post.html">Zidane: “We’re not
-                                            going to change the way we play at the Calderón”</a></h4>
-                                    <div class="post-future-meta">
-                                        <!-- Badge-->
-                                        <div class="badge badge-red">hot<span class="icon mdi mdi-fire"></span>
-                                        </div>
-                                        <div class="post-future-time"><span class="icon mdi mdi-clock"></span>
-                                            <time datetime="2022">April 15, 2022</time>
-                                        </div>
-                                    </div>
-                                    <hr>
-                                    <div class="post-future-text">
-                                        <p>Zidane spoke to the media at the Real Madrid City. The Whites coach
-                                            explained how the team is going in to the second leg of the
-                                            Champions...</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="col-md-12">
-                            <!-- Post Future-->
-                            <article class="post-future post-future-horizontal"><a class="post-future-figure"
-                                    href="blog-post.html"><img src="soccer/images/news-3-2-370x325.jpg" alt=""
-                                        width="370" height="325"></a>
-                                <div class="post-future-main">
-                                    <h4 class="post-future-title"><a href="blog-post.html">NFL Will Handle
-                                            Referee Pete Morelli’s Use of Profanity Internally</a></h4>
-                                    <div class="post-future-meta">
-                                        <!-- Badge-->
-                                        <div class="badge badge-primary">The League
-                                        </div>
-                                        <div class="post-future-time"><span class="icon mdi mdi-clock"></span>
-                                            <time datetime="2022">April 15, 2022</time>
-                                        </div>
-                                    </div>
-                                    <hr>
-                                    <div class="post-future-text">
-                                        <p>The NFL will internally address referee Pete Morelli's recent
-                                            microphone gaffe, a league spokesman said, but it does not appear
-                                            Morelli...</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        <div class="col-md-12">
-                            <!-- Swiper-->
-                            <div class="swiper-container swiper-slider post-slider"
-                                data-swiper='{"autoplay":false,"loop":false,"simulateTouch":false}'>
-                                <div class="swiper-wrapper">
-                                    <div class="swiper-slide">
-                                        <!-- Post Alice-->
-                                        <article class="post-alice"><img src="soccer/images/post-slide-1-769x397.jpg"
-                                                alt="" width="769" height="397">
-                                            <div class="post-alice-main">
-                                                <!-- Badge-->
-                                                <div class="badge badge-secondary">the team
-                                                </div>
-                                                <h3 class="post-alice-title"><a href="blog-post.html">Lewis
-                                                        named AIG MCAA
-                                                        Sevens head coach</a></h3>
-                                                <div class="divider"></div>
-                                                <div class="post-alice-time"><span class="icon mdi mdi-clock"></span>
-                                                    <time datetime="2022">April 15, 2022</time>
-                                                </div>
-                                            </div>
-                                        </article>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <!-- Post Alice-->
-                                        <article class="post-alice"><img src="soccer/images/post-slide-2-769x397.jpg"
-                                                alt="" width="769" height="397">
-                                            <div class="post-alice-main">
-                                                <!-- Badge-->
-                                                <div class="badge badge-primary">The League
-                                                </div>
-                                                <h3 class="post-alice-title"><a href="blog-post.html">rumors
-                                                        about world soccer championship 2022</a></h3>
-                                                <div class="divider"></div>
-                                                <div class="post-alice-time"><span class="icon mdi mdi-clock"></span>
-                                                    <time datetime="2022">April 15, 2022</time>
-                                                </div>
-                                            </div>
-                                        </article>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <!-- Post Alice-->
-                                        <article class="post-alice"><img src="soccer/images/post-slide-3-769x397.jpg"
-                                                alt="" width="769" height="397">
-                                            <div class="post-alice-main">
-                                                <!-- Post Video Button--><a class="post-video-button" href="#modal1"
-                                                    data-bs-toggle="modal"><span
-                                                        class="icon material-icons-play_arrow"></span></a>
-                                                <h3 class="post-alice-title"><a href="blog-post.html">2022
-                                                        Europa League Final</a></h3>
-                                                <div class="divider"></div>
-                                                <div class="post-alice-time"><span class="icon mdi mdi-clock"></span>
-                                                    <time datetime="2022">April 15, 2022</time>
-                                                </div>
-                                            </div>
-                                        </article>
-                                    </div>
-                                </div>
-                                <!-- Swiper Pagination-->
-                                <div class="swiper-pagination"></div>
-                                <!-- Swiper Navigation-->
-                                <div class="swiper-button-prev"></div>
-                                <div class="swiper-button-next"></div>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <!-- Post Future-->
-                            <article class="post-future post-future-horizontal"><a class="post-future-figure"
-                                    href="blog-post.html"><img src="soccer/images/news-3-3-370x325.jpg" alt=""
-                                        width="370" height="325"></a>
-                                <div class="post-future-main">
-                                    <h4 class="post-future-title"><a href="blog-post.html">Zidane: “We’re not
-                                            going to change the way we play at the Calderón”</a></h4>
-                                    <div class="post-future-meta">
-                                        <!-- Badge-->
-                                        <div class="badge badge-red">hot<span class="icon mdi mdi-fire"></span>
-                                        </div>
-                                        <div class="post-future-time"><span class="icon mdi mdi-clock"></span>
-                                            <time datetime="2022">April 15, 2022</time>
-                                        </div>
-                                    </div>
-                                    <hr>
-                                    <div class="post-future-text">
-                                        <p>Zidane spoke to the media at the Real Madrid City. The Whites coach
-                                            explained how the team is going in to the second leg of the
-                                            Champions...</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
 
                     <div class="main-component">
                         <!-- Heading Component-->
@@ -574,131 +426,57 @@
                             <div class="heading-component-inner">
                                 <h5 class="heading-component-title">ENTRENADORES
                                 </h5><a class="button button-xs button-gray-outline"
-                                    href="sport-elements.html">Calendar</a>
+                                    href="#">Calendar</a>
                             </div>
                         </article>
                         <!-- Game Result Bug-->
                         <div class="row row-30">
-                            <div class="col-sm-6 col-lg-4">
-                                <!-- Player Info Modern-->
-                                <div class="player-info-modern"><a class="player-info-modern-figure"
-                                        href="player-page.html"><img src="soccer/images/roster-player-1-368x286.png"
-                                            alt="" width="368" height="286"></a>
-                                    <div class="player-info-modern-footer">
-                                        <div class="player-info-modern-number">
-                                            <p>10</p>
-                                        </div>
-                                        <div class="player-info-modern-content">
-                                            <div class="player-info-modern-title">
-                                                <h5><a href="player-page.html">David Hawkins</a></h5>
-                                                <p>Defender</p>
+
+                            @foreach ($entrenadores as $entrenador)
+                                <div class="col-sm-6 col-lg-4">
+                                    <!-- Player Info Modern-->
+                                    <div class="player-info-modern"><a class="player-info-modern-figure"
+                                            href="player-page.html"><img src="soccer/images/roster-player-1-368x286.png"
+                                                alt="" width="368" height="286"></a>
+                                        <div class="player-info-modern-footer">
+                                            <div class="player-info-modern-number">
+                                                <p>
+                                                    <i class="fa fa-user"></i>
+                                                </p>
                                             </div>
-                                            <div class="player-info-modern-progress">
-                                                <!-- Linear progress bar-->
-                                                <article class="progress-linear progress-bar-modern animated">
-                                                    <div class="progress-header">
-                                                        <p>Pass Acc</p>
-                                                    </div>
-                                                    <div class="progress-bar-linear-wrap">
-                                                        <div class="progress-bar-linear"
-                                                            style="transition-duration: 1s; width: 95%;"></div>
-                                                    </div><span class="progress-value">95</span>
-                                                </article>
-                                                <!-- Linear progress bar-->
-                                                <article class="progress-linear progress-bar-modern animated">
-                                                    <div class="progress-header">
-                                                        <p>Shots Acc</p>
-                                                    </div>
-                                                    <div class="progress-bar-linear-wrap">
-                                                        <div class="progress-bar-linear"
-                                                            style="transition-duration: 1s; width: 70%;"></div>
-                                                    </div><span class="progress-value">70</span>
-                                                </article>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-6 col-lg-4">
-                                <!-- Player Info Modern-->
-                                <div class="player-info-modern"><a class="player-info-modern-figure"
-                                        href="player-page.html"><img src="soccer/images/roster-player-1-368x286.png"
-                                            alt="" width="368" height="286"></a>
-                                    <div class="player-info-modern-footer">
-                                        <div class="player-info-modern-number">
-                                            <p>10</p>
-                                        </div>
-                                        <div class="player-info-modern-content">
-                                            <div class="player-info-modern-title">
-                                                <h5><a href="player-page.html">David Hawkins</a></h5>
-                                                <p>Defender</p>
-                                            </div>
-                                            <div class="player-info-modern-progress">
-                                                <!-- Linear progress bar-->
-                                                <article class="progress-linear progress-bar-modern animated">
-                                                    <div class="progress-header">
-                                                        <p>Pass Acc</p>
-                                                    </div>
-                                                    <div class="progress-bar-linear-wrap">
-                                                        <div class="progress-bar-linear"
-                                                            style="transition-duration: 1s; width: 95%;"></div>
-                                                    </div><span class="progress-value">95</span>
-                                                </article>
-                                                <!-- Linear progress bar-->
-                                                <article class="progress-linear progress-bar-modern animated">
-                                                    <div class="progress-header">
-                                                        <p>Shots Acc</p>
-                                                    </div>
-                                                    <div class="progress-bar-linear-wrap">
-                                                        <div class="progress-bar-linear"
-                                                            style="transition-duration: 1s; width: 70%;"></div>
-                                                    </div><span class="progress-value">70</span>
-                                                </article>
+                                            <div class="player-info-modern-content">
+                                                <div class="player-info-modern-title">
+                                                    <h5><a href="player-page.html">{{ $entrenador->nombre }} {{ $entrenador->paterno }}</a></h5>
+                                                    {{-- <p>Defender</p> --}}
+                                                </div>
+                                                <div class="player-info-modern-progress">
+                                                    <!-- Linear progress bar-->
+                                                    <article class="progress-linear progress-bar-modern animated">
+                                                        <div class="progress-header">
+                                                            <p>Pass Acc</p>
+                                                        </div>
+                                                        <div class="progress-bar-linear-wrap">
+                                                            <div class="progress-bar-linear"
+                                                                style="transition-duration: 1s; width: 95%;"></div>
+                                                        </div><span class="progress-value">95</span>
+                                                    </article>
+                                                    <!-- Linear progress bar-->
+                                                    <article class="progress-linear progress-bar-modern animated">
+                                                        <div class="progress-header">
+                                                            <p>Shots Acc</p>
+                                                        </div>
+                                                        <div class="progress-bar-linear-wrap">
+                                                            <div class="progress-bar-linear"
+                                                                style="transition-duration: 1s; width: 70%;"></div>
+                                                        </div><span class="progress-value">70</span>
+                                                    </article>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-sm-6 col-lg-4">
-                                <!-- Player Info Modern-->
-                                <div class="player-info-modern"><a class="player-info-modern-figure"
-                                        href="player-page.html"><img src="soccer/images/roster-player-1-368x286.png"
-                                            alt="" width="368" height="286"></a>
-                                    <div class="player-info-modern-footer">
-                                        <div class="player-info-modern-number">
-                                            <p>10</p>
-                                        </div>
-                                        <div class="player-info-modern-content">
-                                            <div class="player-info-modern-title">
-                                                <h5><a href="player-page.html">David Hawkins</a></h5>
-                                                <p>Defender</p>
-                                            </div>
-                                            <div class="player-info-modern-progress">
-                                                <!-- Linear progress bar-->
-                                                <article class="progress-linear progress-bar-modern animated">
-                                                    <div class="progress-header">
-                                                        <p>Pass Acc</p>
-                                                    </div>
-                                                    <div class="progress-bar-linear-wrap">
-                                                        <div class="progress-bar-linear"
-                                                            style="transition-duration: 1s; width: 95%;"></div>
-                                                    </div><span class="progress-value">95</span>
-                                                </article>
-                                                <!-- Linear progress bar-->
-                                                <article class="progress-linear progress-bar-modern animated">
-                                                    <div class="progress-header">
-                                                        <p>Shots Acc</p>
-                                                    </div>
-                                                    <div class="progress-bar-linear-wrap">
-                                                        <div class="progress-bar-linear"
-                                                            style="transition-duration: 1s; width: 70%;"></div>
-                                                    </div><span class="progress-value">70</span>
-                                                </article>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            @endforeach
+
                         </div>
                     </div>
                 </div>
@@ -722,7 +500,7 @@
                                     <p class="button-media-action">Me Gusta<span
                                             class="icon material-icons-add_circle_outline icon-sm"></span></p>
                                     <span class="button-media-icon fa-facebook"></span>
-                                </a><a class="button-media button-media-google"
+                                </a><a class="button-media button-media-google" target="_blank"
                                     href="https://www.tiktok.com/@academia.de.ftbol">
                                     <h4 class="button-media-title">600+</h4>
                                     <p class="button-media-action">Tiktok<span
@@ -755,57 +533,27 @@
                             <!-- List Post Classic-->
                             <div class="list-post-classic">
                                 <!-- Post Classic-->
-                                <article class="post-classic">
-                                    <div class="post-classic-aside"><a class="post-classic-figure"
-                                            href="blog-post.html"><img src="soccer/images/blog-element-1-94x94.jpg"
-                                                alt="" width="94" height="94"></a></div>
-                                    <div class="post-classic-main">
-                                        <p class="post-classic-title"><a href="blog-post.html">Raheem Sterling
-                                                turns the tide for Manchester</a></p>
-                                        <div class="post-classic-time"><span class="icon mdi mdi-clock"></span>
-                                            <time datetime="2022">April 15, 2022</time>
+
+                                @foreach ($sucursales as $sucursal)
+                                    <article class="post-classic">
+                                        <div class="post-classic-aside"><a class="post-classic-figure"
+                                                href="#"><img src="soccer/images/blog-element-3-94x94.jpg"
+                                                    alt="" width="94" height="94"></a></div>
+                                        <div class="post-classic-main">
+                                            <p class="post-classic-title">
+                                                <a href="#">
+                                                    {{ $sucursal->nombre_sucursal }}
+                                                </a>
+                                            </p>
+                                            <div class="post-classic-time"><span class="icon mdi mdi-map-marker"></span>
+                                                <p>
+                                                    {{ $sucursal->direccion_sucursal }}
+                                                </p>
+                                            </div>
                                         </div>
-                                    </div>
-                                </article>
-                                <!-- Post Classic-->
-                                <article class="post-classic">
-                                    <div class="post-classic-aside"><a class="post-classic-figure"
-                                            href="blog-post.html"><img src="soccer/images/blog-element-2-94x94.jpg"
-                                                alt="" width="94" height="94"></a></div>
-                                    <div class="post-classic-main">
-                                        <p class="post-classic-title"><a href="blog-post.html">Prem in 90 seconds:
-                                                Chelsea's crisis is over!</a></p>
-                                        <div class="post-classic-time"><span class="icon mdi mdi-clock"></span>
-                                            <time datetime="2022">April 15, 2022</time>
-                                        </div>
-                                    </div>
-                                </article>
-                                <!-- Post Classic-->
-                                <article class="post-classic">
-                                    <div class="post-classic-aside"><a class="post-classic-figure"
-                                            href="blog-post.html"><img src="soccer/images/blog-element-3-94x94.jpg"
-                                                alt="" width="94" height="94"></a></div>
-                                    <div class="post-classic-main">
-                                        <p class="post-classic-title"><a href="blog-post.html">Good vibes back
-                                                at struggling Schalke</a></p>
-                                        <div class="post-classic-time"><span class="icon mdi mdi-clock"></span>
-                                            <time datetime="2022">April 15, 2022</time>
-                                        </div>
-                                    </div>
-                                </article>
-                                <!-- Post Classic-->
-                                <article class="post-classic">
-                                    <div class="post-classic-aside"><a class="post-classic-figure"
-                                            href="blog-post.html"><img src="soccer/images/blog-element-4-94x94.jpg"
-                                                alt="" width="94" height="94"></a></div>
-                                    <div class="post-classic-main">
-                                        <p class="post-classic-title"><a href="blog-post.html">Liverpool in
-                                                desperate need of backup players</a></p>
-                                        <div class="post-classic-time"><span class="icon mdi mdi-clock"></span>
-                                            <time datetime="2022">April 15, 2022</time>
-                                        </div>
-                                    </div>
-                                </article>
+                                    </article>
+                                @endforeach
+
                             </div>
                         </div>
 
@@ -813,7 +561,7 @@
                             <!-- Heading Component-->
                             <article class="heading-component">
                                 <div class="heading-component-inner">
-                                    <h5 class="heading-component-title">Our Awards
+                                    <h5 class="heading-component-title">Reconocimientos
                                     </h5>
                                 </div>
                             </article>
@@ -824,10 +572,10 @@
                                 <!-- Awards Item-->
                                 <div class="awards-item">
                                     <div class="awards-item-main">
-                                        <h4 class="awards-item-title"><span class="text-accent">World</span>Champions
+                                        <h4 class="awards-item-title"><span class="text-accent">Copa</span>Champions
                                         </h4>
                                         <div class="divider"></div>
-                                        <h5 class="awards-item-time">December 2014</h5>
+                                        <h5 class="awards-item-time">Diciembre 2020</h5>
                                     </div>
                                     <div class="awards-item-aside"> <img
                                             src="soccer/images/thumbnail-minimal-1-67x147.png" alt=""
@@ -835,7 +583,7 @@
                                     </div>
                                 </div>
                                 <!-- Awards Item-->
-                                <div class="awards-item">
+                                {{-- <div class="awards-item">
                                     <div class="awards-item-main">
                                         <h4 class="awards-item-title"><span class="text-accent">Best</span>Forward
                                         </h4>
@@ -859,7 +607,7 @@
                                             src="soccer/images/thumbnail-minimal-3-73x135.png" alt=""
                                             width="73" height="135">
                                     </div>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
                         <div class="aside-component">
@@ -921,7 +669,7 @@
                             <!-- Heading Component-->
                             <article class="heading-component">
                                 <div class="heading-component-inner">
-                                    <h5 class="heading-component-title">Fan Voting
+                                    <h5 class="heading-component-title">Colaboradores
                                     </h5>
                                 </div>
                             </article>
@@ -929,75 +677,39 @@
                                 <div class="group-md">
                                     <!-- Player Voting Item-->
                                     <div class="player-voting-item">
-                                        <div class="player-voting-item-figure"><img
-                                                src="soccer/images/player-5-152x144.jpg" alt="" width="152"
-                                                height="144">
+                                        <div class="player-voting-item-figure"><img src="{{ url('/img/rt/avatar.png') }}"
+                                                alt="" width="152" height="144">
                                             <div class="player-number">
-                                                <p>21</p>
+                                                <p>
+                                                    <i class="material-icons-thumb_up"></i>
+                                                </p>
                                             </div>
                                         </div>
                                         <div class="player-voting-item-title">
-                                            <p>Joe Montana</p>
+                                            <p>{{ config('app.constants.colaborator2') }}</p>
                                         </div>
-                                        <div class="player-voting-item-progress">
-                                            <!-- Linear progress bar-->
-                                            <article class="progress-linear progress-bar-modern progress-bar-modern-red">
-                                                <div class="progress-header">
-                                                    <p>Pass Acc</p>
-                                                </div>
-                                                <div class="progress-bar-linear-wrap">
-                                                    <div class="progress-bar-linear"></div>
-                                                </div><span class="progress-value">95</span>
-                                            </article>
-                                            <!-- Linear progress bar-->
-                                            <article class="progress-linear progress-bar-modern">
-                                                <div class="progress-header">
-                                                    <p>Shots Acc</p>
-                                                </div>
-                                                <div class="progress-bar-linear-wrap">
-                                                    <div class="progress-bar-linear"></div>
-                                                </div><span class="progress-value">70</span>
-                                            </article>
-                                        </div>
+
                                         <button class="button button-block button-icon button-icon-left button-primary"
-                                            type="button"><span class="icon material-icons-thumb_up"></span><span>854
-                                                votes</span></button>
+                                            type="button"><span
+                                                class="icon material-icons-thumb_up"></span><span>Contactar</span></button>
                                     </div>
-                                    <!-- Player Voting Item-->
+
                                     <div class="player-voting-item">
-                                        <div class="player-voting-item-figure"><img
-                                                src="soccer/images/player-6-152x144.jpg" alt="" width="152"
-                                                height="144">
+                                        <div class="player-voting-item-figure"><img src="{{ url('/img/rt/avatar.png') }}"
+                                                alt="" width="152" height="144">
                                             <div class="player-number">
-                                                <p>7</p>
+                                                <p>
+                                                    <i class="material-icons-thumb_up"></i>
+                                                </p>
                                             </div>
                                         </div>
                                         <div class="player-voting-item-title">
-                                            <p>George Blanda</p>
+                                            <p>{{ config('app.constants.colaborator3') }}</p>
                                         </div>
-                                        <div class="player-voting-item-progress">
-                                            <!-- Linear progress bar-->
-                                            <article class="progress-linear progress-bar-modern progress-bar-modern-red">
-                                                <div class="progress-header">
-                                                    <p>Pass Acc</p>
-                                                </div>
-                                                <div class="progress-bar-linear-wrap">
-                                                    <div class="progress-bar-linear"></div>
-                                                </div><span class="progress-value">95</span>
-                                            </article>
-                                            <!-- Linear progress bar-->
-                                            <article class="progress-linear progress-bar-modern">
-                                                <div class="progress-header">
-                                                    <p>Shots Acc</p>
-                                                </div>
-                                                <div class="progress-bar-linear-wrap">
-                                                    <div class="progress-bar-linear"></div>
-                                                </div><span class="progress-value">70</span>
-                                            </article>
-                                        </div>
+
                                         <button class="button button-block button-icon button-icon-left button-primary"
-                                            type="button"><span class="icon material-icons-thumb_up"></span><span>436
-                                                votes</span></button>
+                                            type="button"><span
+                                                class="icon material-icons-thumb_up"></span><span>Contactar</span></button>
                                     </div>
                                 </div>
                             </div>

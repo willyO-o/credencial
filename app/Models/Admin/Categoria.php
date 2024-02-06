@@ -7,10 +7,12 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Categoria extends Model
+use OwenIt\Auditing\Contracts\Auditable;
+
+class Categoria extends Model implements Auditable
 {
     use HasFactory;
-
+    use \OwenIt\Auditing\Auditable;
 
 
 

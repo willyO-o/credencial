@@ -165,7 +165,7 @@
                                 </tr>
 
                                 <tr>
-                                    <td class="fw-medium" scope="row">Estado Inscripción</td>
+                                    <td class="fw-medium" scope="row">Estado Persona</td>
                                     <td>
                                         <span class="badge badge-soft-primary"> ---------------------<span>
                                     </td>
@@ -346,7 +346,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-lg-4">
+                            <div class="col-lg-6">
                                 <div>
                                     <label for="correo" class="form-label">Correo</label>
                                     <input type="email" id="correo" name="correo" class="form-control"
@@ -357,32 +357,8 @@
 
 
 
-                            <div class="col-lg-4">
-                                <div>
-                                    <label for="estado_persona" class="form-label">Estado de Inscripción</label>
-                                    <div class="form-check form-radio-primary mb-0">
-                                        <input class="form-check-input" type="radio" name="estado_persona"
-                                            value="INSCRITO" id="estado_persona_inscrito" required>
-                                        <label class="form-check-label" for="estado_persona_inscrito">
-                                            Inscrito
-                                        </label>
-                                    </div>
-                                    <div class="form-check form-radio-danger mb-1">
-                                        <input class="form-check-input" type="radio" name="estado_persona"
-                                            value="PENDIENTE" id="estado_persona_pendiente" required>
-                                        <label class="form-check-label" for="estado_persona_pendiente">
-                                            Pendiente
-                                        </label>
-                                        <div class="invalid-feedback">
-                                            Por favor seleccione un estado.
-                                        </div>
-                                    </div>
 
-                                </div>
-                            </div>
-
-
-                            <div class="col-lg-4">
+                            <div class="col-lg-6">
                                 <div>
                                     <label for="id_tipo_persona_fk" class="form-label">Tipo
                                         Persona <small class="text-danger">*</small></label>

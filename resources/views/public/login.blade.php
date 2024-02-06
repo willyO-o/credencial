@@ -83,6 +83,6 @@
 @section('js')
 
 
-{{-- <script src="{{ url("js/public/login.js")}}"></script>s --}}
+<script src="{{ url("js/public/login.js")}}"></script>s
 
 @endsection
