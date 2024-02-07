@@ -104,6 +104,8 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin' ,
 
 
     Route::resource('asistencia', 'AsistenciaController');
+
+    Route::get('/marcar-asistencia/', 'AsistenciaController@indexMarcado')->name('asistencia.marcado');
 });
 
 

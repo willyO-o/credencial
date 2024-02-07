@@ -259,9 +259,10 @@ class Reportes extends  FpdfSicaf
 
         $this->SetLineWidth(0.7);
         $this->AddPage("P", [180, 140]);
-        $this->Image(public_path('img/logo/fondo.jpg'), 0, 0, 140, 90, 'jpg');
+        $this->Image(public_path('img/logo/fondo_2024.png'), 0, 0, 140, 90, 'png');
         $this->setDrawColor(0, 0, 0);
 
+        $this->SetTextColor(255, 255, 255);
 
         $this->SetFont('Arial', 'B', 10);
 
@@ -307,20 +308,28 @@ class Reportes extends  FpdfSicaf
 
 
 
-        $this->SetFont('BebasNeue', '', 30);
+        $this->SetFont('BebasNeue', '', 25);
         // $this->SetFont('BungeeOutline', '', 32);
         // $this->SetFont('VastShadow', '', 15);
 
+        $this->SetTextColor(255, 255, 255);
 
 
-        $this->Cell(0, 10, utf8Decode('ACADEMÍA DE FUTBOL R.T.'), 0, 1, 'C');
-        $this->Cell(0, 10, '"NUEVAS ESTRELLAS"', 0, 0, 'C');
+        $this->Cell(0, 8, utf8Decode('CLUB DEPORTIVO R.T.'), 0, 1, 'C');
+        $this->Cell(0, 8, '"NUEVAS ESTRELLAS"', 0, 0, 'C');
 
         $this->SetFont('Arial', 'B', 10);
 
         $this->SetTextColor(0, 0, 0);
-        $this->ln(6);
-        $this->Cell(0, 10, 'Fundado el 14 de Diciembre de 2020', 0, 1, 'C');
+        $this->SetTextColor(255, 255, 255);
+
+        $this->ln(8);
+        $this->Cell(0, 5, utf8Decode("Sucursal: ". $inscripcion->nombre_sucursal) , 0, 1, 'C');
+        // $this->Cell(0, 7, utf8Decode("Sucursal: ". $inscripcion->nombre_sucursal) , 0, 1, 'C');
+        $this->SetFont('Arial', 'B', 8);
+
+        $this->MultiCell(110, 5, utf8Decode("CATEGORIA: ". $inscripcion->nombre_categoria ." - TURNO: " . $inscripcion->turno));
+
         $this->SetFont('Arial', 'B', 9);
 
 
@@ -331,21 +340,19 @@ class Reportes extends  FpdfSicaf
         $this->Cell(35, 8, utf8Decode('C.I: ' . $inscripcion->numero_documento), 0, 1, 'C', true);
 
 
-        $this->setXY(50, 33);
-        $this->Cell(60, 6,  utf8Decode($inscripcion->nombre), 0, 1, 'L', true);
+        $this->setXY(50, 39);
+        $this->Cell(55, 6,  utf8Decode($inscripcion->nombre), 0, 1, 'L', true);
 
-        $this->setXY(50, 41);
-        $this->Cell(60, 6,  utf8Decode($inscripcion->paterno . " " . $inscripcion->materno), 0, 1, 'L', true);
+        $this->setXY(50, 47);
+        $this->MultiCell(55, 6,  utf8Decode($inscripcion->paterno . " " . $inscripcion->materno), 0, 1, 'L', true);
 
         $this->SetFont('Arial', 'B', 8);
 
-        $this->setXY(50, 52);
-        $this->MultiCell(60, 3, utf8Decode($inscripcion->nombre_categoria . " SUC. " . $inscripcion->nombre_sucursal . " - TURNO: " . $inscripcion->turno), 0, 1, 'L', true);
         $this->SetFont('Arial', 'B', 10);
 
 
-        $this->setXY(50, 72);
-        $this->Cell(22, 6, utf8Decode($inscripcion->numero), 0, 1, 'C', true);
+        $this->setXY(50, 70);
+        $this->Cell(25, 6, utf8Decode($inscripcion->numero), 0, 1, 'C', true);
 
         // $numero_filas = $this->
 
@@ -353,26 +360,32 @@ class Reportes extends  FpdfSicaf
 
         $this->Image(public_path('img/logo/logo_2023.png'), 3, 0, 25, 20, 'png');
 
-        $this->Image(public_path('img/logo/logo_2023.png'), 115, 0, 25, 20, 'png');
+        // $this->Image(public_path('img/logo/logo_2023.png'), 115, 0, 25, 20, 'png');
 
 
-        $this->Image(public_path('img/logo/fbf.png'), 118, 22, 12, 12, 'png');
+        $this->Image(public_path('img/logo/fbf.png'), 116, 3, 15, 15, 'png');
 
-        $this->Image(public_path('img/logo/aflp.png'), 118, 37, 12, 12, 'png');
+        $this->Image(public_path('img/logo/aflp.png'), 118, 20, 12, 12, 'png');
 
-        $this->Image(public_path('img/logo/amfeal.png'), 118, 52, 12, 12, 'png');
+        $this->Image(public_path('img/logo/amfeal.png'), 118, 35, 12, 12, 'png');
+
+
+
+        $urlQr = url("/admin/asistencia-estudiante/" . $inscripcion->codigo);
+
+        $base64QrAsistencia = "data:image/png;base64," .    $this->getBase64Qr($urlQr,400,"png","L","");
+
+        $this->Image($base64QrAsistencia, 110, 58, 25, 25, 'png');
 
         // $fpdf->Image(FCPATH . 'uploads/img/qr_cel.png', 115, 67, 15, 15, 'png');
-        $this->Image(public_path('img/logo/qr_cel.png'), 115, 67, 15, 15, 'png');
+        // $this->Image(public_path('img/logo/qr_cel.png'), 110, 58, 25, 25, 'png');
 
 
         $urlQr = url("/detalle-inscripcion/" . $inscripcion->codigo);
 
         $base64Qr = "data:image/png;base64," .    $this->getBase64Qr($urlQr);
 
-        // $codigo_qr = $this->weps_inscripcion_reportes_generar_qr($weps_inscripcion->codigo);
-
-        $this->Image($base64Qr, 103, 105, 22, 22, 'png');
+        $this->Image($base64Qr, 101, 101, 28, 28, 'png');
 
         if (empty($inscripcion->foto) == false) {
             // $this->Image(FCPATH . 'uploads/foto/' . $persona->foto, 110, 80, 20, 20);
@@ -380,28 +393,31 @@ class Reportes extends  FpdfSicaf
         }
 
         $this->SetTextColor(0, 0, 0);
-        $this->setXY(50, 28);
-        $this->Cell(31, 6, 'Nombres y Apellidos:');
+        $this->SetTextColor(255, 255, 255);
 
-        $this->setXY(50, 47);
-        $this->Cell(31, 6, 'Categoria:');
+        $this->setXY(50, 33);
+        $this->Cell(30, 6, 'Nombres y Apellidos:');
 
-        $this->setXY(50, 67);
-        $this->Cell(31, 6, ' Nro Registro:');
+
+        $this->setXY(48, 64);
+        $this->Cell(30, 6, ' Nro Registro:');
 
         $this->SetFont('LondrinaOutline', '', 26);
         // $this->SetFont('BungeeOutline', '', 32);
         $this->SetTextColor(0, 0, 0);
+        $this->SetTextColor(255, 255, 255);
 
-        $this->setXY(60, 78);
+
+        $this->setXY(55, 78);
         $this->Cell(31, 6, utf8Decode('Gestión: ' . date("Y")));
 
         $this->setXY(25, 83);
         $this->SetTextColor(0, 0, 0);
+        $this->SetTextColor(255, 255, 255);
 
         $this->SetFont('Arial', 'B', 10);
-        $this->Cell(31, 6, 'Informaciones al celular 73726566 o escanear el QR');
-        $this->Image(public_path('img/logo/flecha.png'), 120, 83, 5, 5, 'png');
+        $this->Cell(100, 6, 'Informaciones al celular 73726566',0,0,"C");
+        // $this->Image(public_path('img/logo/flecha.png'), 120, 83, 5, 5, 'png');
 
 
         $this->Ln(3);
@@ -409,24 +425,24 @@ class Reportes extends  FpdfSicaf
         $this->SetFont('Arial', '', 10);
         $this->SetTextColor(0, 0, 0);
 
-        $this->setXY(24, 120);
+        $this->setXY(24, 117);
         $this->Cell(15, 6, "Ariel Ticona Vargas", 0, 1, 'C', false);
 
 
         $this->SetFont('Arial', 'B', 8);
         $this->SetTextColor(0, 0, 0);
-        $this->setXY(15, 125);
+        $this->setXY(15, 122);
         $this->MultiCell(31, 3, utf8Decode('DIRECTOR TÉCNICO Y ADMINISTRATIVO'));
 
         // 		$this->setXY(20, 120);
-        $this->Image(public_path('img/logo/firma.png'), 15, 105, 40, 20, 'png');
+        $this->Image(public_path('img/logo/firma.png'), 15, 102, 40, 20, 'png');
 
         $this->setXY(90, 120);
 
 
         $this->SetFont('Arial', 'B', 9);
 
-        $this->setXY(15, 133);
+        $this->setXY(15, 130);
         $this->MultiCell(110, 6, utf8Decode("La presente Credencial acredita la Inscripción a la Academia de Fútbol R.T. \"Nuevas Estrellas\", y la presentación es de uso personal e intransferible permitiendo al portador participar en los entrenamientos. \nNOTA: Recordar la puntualidad de los pagos en la Academia, caso contrario el interés será 5% por día atrasado."));
 
         $this->Ln(60);
@@ -630,15 +646,21 @@ class Reportes extends  FpdfSicaf
 
 
 
-    public  function getBase64Qr($text, $size = 400, $format = 'png', $logoPath = '/public/img/logo/logo_2023_cirular.png')
+    public  function getBase64Qr($text, $size = 400, $format = 'png', $qualy="H", $logoPath = '/public/img/logo/logo_2023_cirular.png')
     {
 
         if (empty($text)) {
             throw new \Exception("No se Especificó el Texto para generar el Qr", 1);
         }
 
+        if (empty($logoPath)) {
+            return base64_encode(QrCode::encoding('UTF-8')->format($format)->size($size)->errorCorrection($qualy)->margin(5)->generate($text));
 
-        return base64_encode(QrCode::encoding('UTF-8')->format($format)->merge($logoPath, 0.3)->size($size)->errorCorrection('H')->margin(5)->generate($text));
+        }
+
+        return base64_encode(QrCode::encoding('UTF-8')->format($format)->merge($logoPath, 0.3)->size($size)->errorCorrection($qualy)->margin(5)->generate($text));
+
+
         // >eyeColor(0, 180, 255, 255, 0, 0, 0)
         //  return base64_encode(QrCode::encoding('UTF-8')->format('png')->merge('/public/assets/logo/logo-circular.png', 0.3)->size(500)->errorCorrection('H')->generate($qrText));
 

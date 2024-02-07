@@ -42,7 +42,7 @@ class SimpleCaptcha
             ],
             'fonts' => [
                 $font_path . 'times_new_yorker.ttf',
-                "{$font_path}captchaCode.ttf"
+                // "{$font_path}captchaCode.ttf"
             ],
             'characters' => 'ABCDEFGHJKLMNPRSTUVWXYZabcdefghjkmnprstuvwxyz23456789',
             'min_font_size' => 28,

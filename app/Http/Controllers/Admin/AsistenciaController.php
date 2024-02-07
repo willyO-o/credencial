@@ -63,4 +63,10 @@ class AsistenciaController extends Controller
     {
         //
     }
+
+    public function indexMarcado(Request $request)
+
+    {
+        return view('admin.asistencia.indexMarcadoAsistencia');
+    }
 }
