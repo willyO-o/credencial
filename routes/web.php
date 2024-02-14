@@ -22,6 +22,8 @@ Route::get('/reglamento', [\App\Http\Controllers\PaginaWebController::class, 're
 Route::get('/inscripciones', [\App\Http\Controllers\PaginaWebController::class, 'inscripciones'])->name('inscripciones');
 Route::get('/sucursales', [\App\Http\Controllers\PaginaWebController::class, 'sucursales'])->name('sucursales');
 
+Route::get('/galeria', [\App\Http\Controllers\PaginaWebController::class, 'galeria'])->name('galeria');
+
 
 Route::get('/detalle-inscripcion/{codigo}', [\App\Http\Controllers\PaginaWebController::class, 'detalleInscripcion'])->name('detalle-inscripcion');
 
@@ -105,7 +107,14 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin' ,
 
     Route::resource('asistencia', 'AsistenciaController');
 
-    Route::get('/marcar-asistencia/', 'AsistenciaController@indexMarcado')->name('asistencia.marcado');
+    Route::get('/marcar-asistencia', 'AsistenciaController@indexMarcado')->name('asistencia.marcado');
+
+    Route::post('/asistencia-estudiante', 'AsistenciaController@asistenciaEstudiante')->name('asistencia.estudiante');
+
+    Route::post('/asistencia-estudiante-registrar', 'AsistenciaController@asistenciaEstudianteRegistrar')->name('asistencia.estudiante.registrar');
+
+    Route::post('/asistencia-estudiante-listar', 'AsistenciaController@getListaAsistencias')->name('asistencia.estudiante.listar');
+
 });
 
 

@@ -371,9 +371,9 @@ class Reportes extends  FpdfSicaf
 
 
 
-        $urlQr = url("/admin/asistencia-estudiante/" . $inscripcion->codigo);
+        // $urlQr = url("/admin/asistencia-estudiante/" . $inscripcion->codigo);
 
-        $base64QrAsistencia = "data:image/png;base64," .    $this->getBase64Qr($urlQr,400,"png","L","");
+        $base64QrAsistencia = "data:image/png;base64," .    $this->getBase64Qr($inscripcion->codigo,400,"png","L","");
 
         $this->Image($base64QrAsistencia, 110, 58, 25, 25, 'png');
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Models\Admin\Asistencia;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Admin\Inscripcion;
 
 class AsistenciaController extends Controller
 {
@@ -68,5 +69,94 @@ class AsistenciaController extends Controller
 
     {
         return view('admin.asistencia.indexMarcadoAsistencia');
+    }
+
+    public function asistenciaEstudiante(Request $request)
+    {
+
+        $codigo = $request->input('codigo');
+
+        $inscripcion = Inscripcion::getInscripcionCodigo($codigo)->first();
+
+        if (empty($inscripcion->id_inscripcion)) {
+
+            return response()->json([
+                'error' => 'No se encontro la inscripcion del estudiante con el codigo ingresado.'
+            ], 404);
+        }
+
+        $asistencia = Asistencia::getAsistenciaActualInscripcion($inscripcion->id_inscripcion)->first();
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'inscripcion' => $inscripcion,
+                'asistencia' => $asistencia
+            ]
+        ]);
+    }
+
+    public function asistenciaEstudianteRegistrar(Request $request)
+    {
+
+        $idInscripcion = $request->input('idInscripcion');
+
+        $inscripcion = Inscripcion::findOrfail($idInscripcion);
+
+        $idAsistencia = $request->input('idAsistencia');
+
+        if (empty($idAsistencia) == false) {
+            $asistencia = Asistencia::findOrfail($idAsistencia);
+
+            if ($asistencia->salida != null) {
+                return response()->json([
+                    'message' => 'El estudiante ya marco su salida.',
+                    'errors' => 'El estudiante ya marco su salida.'
+                ], 404);
+            }
+
+            $asistencia->salida = date('Y-m-d H:i:s');
+
+            $asistencia->save();
+
+            return response()->json([
+                'success' => true,
+                'data' => $asistencia,
+                'message' => 'Se registro la salida del estudiante.'
+            ]);
+        }
+
+        $datosAsistencia = [
+            'id_inscripcion_fk' => $inscripcion->id_inscripcion,
+            'fecha_asistencia' => date('Y-m-d'),
+            'ingreso' => date('Y-m-d H:i:s'),
+            'estado_asistencia' => 'REGISTRADO'
+        ];
+
+        $asistencia = Asistencia::create($datosAsistencia);
+
+        return response()->json([
+            'success' => true,
+            'data' => $asistencia,
+            'message' => 'Se registro la asistencia del estudiante.'
+        ]);
+    }
+
+    public function getListaAsistencias(Request $request)
+    {
+        $filtros = $request->input('filtros');
+        $limit = $request->input('size');
+        $page = $request->input('page');
+
+        $data = Asistencia::getListaAsistencias($filtros)
+            ->paginate($limit, ['*'], 'page', $page);
+
+        $listado = $data->items();
+
+        return  response()->json([
+            'datos' => $listado,
+            'total' => $data->total(),
+            'page' => $data->currentPage(),
+        ]);
     }
 }
