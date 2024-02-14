@@ -11,9 +11,9 @@ class PaginaWebController extends Controller
     public function index()
     {
 
-        $sucursales= DB::table('weps_sucursal')->get();
+        $sucursales = DB::table('weps_sucursal')->get();
 
-        $entrenadores= DB::table('weps_persona')->where('id_tipo_persona_fk', 2)->where('estado_persona', "ACTIVO")->get();
+        $entrenadores = DB::table('weps_persona')->where('id_tipo_persona_fk', 2)->where('estado_persona', "ACTIVO")->get();
 
 
         return view('public.index')->with('sucursales', $sucursales)->with('entrenadores', $entrenadores);
@@ -47,6 +47,19 @@ class PaginaWebController extends Controller
     public function inscripciones()
     {
         return view('public.inscripciones');
+    }
+
+    public function galeria()
+    {
+
+        return view('public.galeria');
+    }
+
+    public function sucursales()
+    {
+        $sucursales = DB::table('weps_sucursal')->where('central', 0)->where('estado_sucursal', "ACTIVO")->get();
+        $central = DB::table('weps_sucursal')->where('central', 1)->first();
+        return view('public.sucursales')->with('sucursales', $sucursales)->with('central', $central);
     }
 
 
