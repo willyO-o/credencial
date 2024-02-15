@@ -44,6 +44,7 @@ class Reportes extends  FpdfSicaf
 
         $this->SetFont('Arial', 'B', 10);
 
+        $this->verificarFotoInscripcion($inscripcion);
         // $fpdf->Image(FCPATH . 'assets/publico/images/fondo.jpg', 0, 0, 250, 230, 'jpg');
 
         $this->Image(public_path('img/logo/fondo.jpg'), 0, 0, 250, 230, 'JPG');
@@ -124,11 +125,8 @@ class Reportes extends  FpdfSicaf
 
 
         $this->Image($base64Qr, 10, 80, 22, 22, 'png');
-        if (empty($inscripcion->foto) == false) {
-            // $this->Image(FCPATH . 'uploads/foto/' . $persona->foto, 110, 80, 20, 20);
-            $this->image(public_path('storage/' . $inscripcion->foto), 110.5, 80.5, 19, 19);
-        }
 
+        $this->image(public_path('storage/' . $inscripcion->foto), 110.5, 80.5, 19, 19);
 
 
         $this->Ln(3);
@@ -267,11 +265,16 @@ class Reportes extends  FpdfSicaf
         $this->SetFont('Arial', 'B', 10);
 
 
+        $this->verificarFotoInscripcion($inscripcion);
+
+        $this->setDrawColor(255,255,255);
+
         $this->Line(10, 35, 45, 35);
         $this->Line(10, 35, 10, 70);
         $this->Line(45, 35, 45, 70);
         $this->Line(10, 70, 45, 70);
 
+        $this->setDrawColor(0, 0, 0);
 
         $this->Line(10, 100, 130, 100);
         $this->Line(10, 170, 130, 170);
@@ -280,17 +283,15 @@ class Reportes extends  FpdfSicaf
 
 
 
-        // $this->setDrawColor(255,255,255);
 
-        $this->Line(10, 35, 45, 35);
+        // $this->Line(10, 35, 45, 35);
 
-        $this->Line(10, 67, 10, 70);
+        // $this->Line(10, 67, 10, 80);
 
-        $this->Line(10, 70, 45, 70);
+        // $this->Line(10, 70, 45, 70);
 
-        $this->Line(10, 70, 45, 70);
+        // $this->Line(10, 70, 45, 70);
 
-        $this->setDrawColor(0, 0, 0);
 
 
         $this->setXY(10, 3);
@@ -340,15 +341,33 @@ class Reportes extends  FpdfSicaf
         $this->Cell(35, 8, utf8Decode('C.I: ' . $inscripcion->numero_documento), 0, 1, 'C', true);
 
 
+        $this->SetFont('Arial', 'B', 7);
         $this->setXY(50, 39);
         $this->Cell(55, 6,  utf8Decode($inscripcion->nombre), 0, 1, 'L', true);
 
         $this->setXY(50, 47);
         $this->MultiCell(55, 6,  utf8Decode($inscripcion->paterno . " " . $inscripcion->materno), 0, 1, 'L', true);
 
+
+
+        $this->SetFillColor(255, 255, 255);
+        $this->SetTextColor(255, 255, 255);
+        $this->SetFont('Arial', 'B', 9);
+
+        $this->ln(3);
+        // $this->setXY(50, 55);
+        $this->Cell(42, 6, "");
+        $this->Cell(25, 6, 'F. Nacimiento:');
+
+        $this->SetFillColor(255, 255, 255);
+        $this->SetTextColor(0, 0, 0);
+        $this->Cell(25, 6,  utf8Decode(fechaMesLiteral( $inscripcion->fecha_nacimiento )), 0, 1, 'L', true);
+
+
         $this->SetFont('Arial', 'B', 8);
 
         $this->SetFont('Arial', 'B', 10);
+
 
 
         $this->setXY(50, 70);
@@ -373,12 +392,18 @@ class Reportes extends  FpdfSicaf
 
         // $urlQr = url("/admin/asistencia-estudiante/" . $inscripcion->codigo);
 
-        $base64QrAsistencia = "data:image/png;base64," .    $this->getBase64Qr($inscripcion->codigo,400,"png","L","");
+        $base64QrAsistencia = "data:image/png;base64," .    $this->getBase64Qr($inscripcion->codigo,400,"png","L","",2);
 
-        $this->Image($base64QrAsistencia, 110, 58, 25, 25, 'png');
+        $this->Image($base64QrAsistencia, 106, 55, 30, 30, 'png');
 
+        $this->SetXY(107, 85);
+
+        $this->SetTextColor(255, 255, 255);
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(40, 5, utf8Decode('QR para asistencia'), 0, 1);
         // $fpdf->Image(FCPATH . 'uploads/img/qr_cel.png', 115, 67, 15, 15, 'png');
         // $this->Image(public_path('img/logo/qr_cel.png'), 110, 58, 25, 25, 'png');
+
 
 
         $urlQr = url("/detalle-inscripcion/" . $inscripcion->codigo);
@@ -646,7 +671,7 @@ class Reportes extends  FpdfSicaf
 
 
 
-    public  function getBase64Qr($text, $size = 400, $format = 'png', $qualy="H", $logoPath = '/public/img/logo/logo_2023_cirular.png')
+    public  function getBase64Qr($text, $size = 400, $format = 'png', $qualy="H", $logoPath = '/public/img/logo/logo_2023_cirular.png',$margin=5)
     {
 
         if (empty($text)) {
@@ -654,11 +679,11 @@ class Reportes extends  FpdfSicaf
         }
 
         if (empty($logoPath)) {
-            return base64_encode(QrCode::encoding('UTF-8')->format($format)->size($size)->errorCorrection($qualy)->margin(5)->generate($text));
+            return base64_encode(QrCode::encoding('UTF-8')->format($format)->size($size)->errorCorrection($qualy)->margin($margin)->generate($text));
 
         }
 
-        return base64_encode(QrCode::encoding('UTF-8')->format($format)->merge($logoPath, 0.3)->size($size)->errorCorrection($qualy)->margin(5)->generate($text));
+        return base64_encode(QrCode::encoding('UTF-8')->format($format)->merge($logoPath, 0.3)->size($size)->errorCorrection($qualy)->margin($margin)->generate($text));
 
 
         // >eyeColor(0, 180, 255, 255, 0, 0, 0)
@@ -1194,5 +1219,26 @@ class Reportes extends  FpdfSicaf
 
 
         return $this->Output();
+    }
+
+
+    private function verificarFotoInscripcion($inscripcion)
+    {
+
+        if (empty($inscripcion->foto) || file_exists(public_path('storage/' . $inscripcion->foto)) == false) {
+
+            // error 404
+
+            // abort(404, "No se encontró la foto del estudiante");
+            $this->SetFont('Arial', 'B', 12);
+
+            $this->cell(0, 10, "Error:", 0, 1, 'C');
+            $this->cell(0, 10, utf8Decode("No se encontró la foto del estudiante"),  0, 1, 'C');
+            $this->SetFont('Arial', 'B', 10);
+            $this->cell(0, 10, utf8Decode( "Porfavor, resuba la Imagen o verifique para poder generar la tarjeta"), 0, 1, 'C');
+
+             $this->Output();
+            exit;
+        }
     }
 }
