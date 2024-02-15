@@ -101,7 +101,7 @@
                     <div class="collapse menu-dropdown" id="configuracion">
                         <ul class="nav nav-sm flex-column">
                             <li class="nav-item">
-                                <a href="#" class="nav-link" data-key="t-asistencia"> asistencia </a>
+                                <a href="{{ route("asistencia.marcado") }}" class="nav-link" data-key="t-asistencia"> asistencia </a>
                             </li>
                         </ul>
                     </div>

@@ -77,10 +77,10 @@
                                                 MAXIMO!</a></h3>
                                         <div class="post-gloria-meta">
                                             <!-- Badge-->
-                                            <div class="badge badge-primary">The League
+                                            <div class="badge badge-primary">Entrenando
                                             </div>
                                             <div class="post-gloria-time"><span class="icon mdi mdi-clock"></span>
-                                                <time datetime="2022">April 15, 2022</time>
+                                                <time datetime="2022">Abril 15, 2023</time>
                                             </div>
                                         </div>
                                         <div class="post-gloria-text">
@@ -92,7 +92,8 @@
                                                 </path>
                                             </svg>
                                             <p>Te invitamos a ser parte de la Gran Escuela de Futbol...</p>
-                                        </div><a class="button" href="#">Ver video...</a>
+                                        </div>
+                                        <a class="button" href="#modal1" data-bs-toggle="modal">Ver video...</a>
                                     </div>
                                 </article>
                             </div>
@@ -425,8 +426,7 @@
                         <article class="heading-component">
                             <div class="heading-component-inner">
                                 <h5 class="heading-component-title">ENTRENADORES
-                                </h5><a class="button button-xs button-gray-outline"
-                                    href="#">Calendar</a>
+                                </h5><a class="button button-xs button-gray-outline" href="#">Calendar</a>
                             </div>
                         </article>
                         <!-- Game Result Bug-->
@@ -446,7 +446,8 @@
                                             </div>
                                             <div class="player-info-modern-content">
                                                 <div class="player-info-modern-title">
-                                                    <h5><a href="player-page.html">{{ $entrenador->nombre }} {{ $entrenador->paterno }}</a></h5>
+                                                    <h5><a href="player-page.html">{{ $entrenador->nombre }}
+                                                            {{ $entrenador->paterno }}</a></h5>
                                                     {{-- <p>Defender</p> --}}
                                                 </div>
                                                 <div class="player-info-modern-progress">
@@ -527,7 +528,7 @@
                             <article class="heading-component">
                                 <div class="heading-component-inner">
                                     <h5 class="heading-component-title">Nuestas Sucursales
-                                    </h5><a class="button button-xs button-gray-outline" href="news-1.html">Ver mas</a>
+                                    </h5><a class="button button-xs button-gray-outline" href="{{ route("sucursales") }}">Ver mas</a>
                                 </div>
                             </article>
                             <!-- List Post Classic-->
@@ -616,49 +617,53 @@
                                 <div class="heading-component-inner">
                                     <h5 class="heading-component-title">Galería de Imágenes
                                     </h5>
+                                    <a class="button button-xs button-gray-outline" href="{{ route('galeria') }}">
+                                        Ver mas
+                                    </a>
+
                                 </div>
                             </article>
                             <article class="gallery" data-lightgallery="group">
                                 <div class="row row-10 row-narrow">
                                     <div class="col-6 col-sm-4 col-md-6 col-lg-4"><a class="thumbnail-creative"
                                             data-lightgallery="item"
-                                            href="soccer/images/gallery-soccer-1-original.jpg"><img
-                                                src="soccer/images/gallery-soccer-1-212x212.jpg" alt="">
+                                            href="rt/gallery/photo_1_2024-02-13_15-33-13.jpg"><img
+                                                src="rt/gallery/photo_1_2024-02-13_15-33-13.jpg" alt="">
                                             <div class="thumbnail-creative-overlay"></div>
                                         </a>
                                     </div>
                                     <div class="col-6 col-sm-4 col-md-6 col-lg-4"><a class="thumbnail-creative"
                                             data-lightgallery="item"
-                                            href="soccer/images/gallery-soccer-2-original.jpg"><img
-                                                src="soccer/images/gallery-soccer-2-212x212.jpg" alt="">
+                                            href="rt/gallery/photo_2_2024-02-13_15-33-13.jpg"><img
+                                                src="rt/gallery/photo_2_2024-02-13_15-33-13.jpg" alt="">
                                             <div class="thumbnail-creative-overlay"></div>
                                         </a>
                                     </div>
                                     <div class="col-6 col-sm-4 col-md-6 col-lg-4"><a class="thumbnail-creative"
                                             data-lightgallery="item"
-                                            href="soccer/images/gallery-soccer-3-original.jpg"><img
-                                                src="soccer/images/gallery-soccer-3-212x212.jpg" alt="">
+                                            href="rt/gallery/photo_2_2024-02-13_15-33-25.jpg"><img
+                                                src="rt/gallery/photo_2_2024-02-13_15-33-25.jpg" alt="">
                                             <div class="thumbnail-creative-overlay"></div>
                                         </a>
                                     </div>
                                     <div class="col-6 col-sm-4 col-md-6 col-lg-4"><a class="thumbnail-creative"
                                             data-lightgallery="item"
-                                            href="soccer/images/gallery-soccer-4-original.jpg"><img
-                                                src="soccer/images/gallery-soccer-4-212x212.jpg" alt="">
+                                            href="rt/gallery/photo_3_2024-02-13_15-33-13.jpg"><img
+                                                src="rt/gallery/photo_3_2024-02-13_15-33-13.jpg" alt="">
                                             <div class="thumbnail-creative-overlay"></div>
                                         </a>
                                     </div>
                                     <div class="col-6 col-sm-4 col-md-6 col-lg-4"><a class="thumbnail-creative"
                                             data-lightgallery="item"
-                                            href="soccer/images/gallery-soccer-5-original.jpg"><img
-                                                src="soccer/images/gallery-soccer-5-212x212.jpg" alt="">
+                                            href="rt/gallery/photo_4_2024-02-13_15-33-25.jpg"><img
+                                                src="rt/gallery/photo_4_2024-02-13_15-33-25.jpg" alt="">
                                             <div class="thumbnail-creative-overlay"></div>
                                         </a>
                                     </div>
                                     <div class="col-6 col-sm-4 col-md-6 col-lg-4"><a class="thumbnail-creative"
                                             data-lightgallery="item"
-                                            href="soccer/images/gallery-soccer-6-original.jpg"><img
-                                                src="soccer/images/gallery-soccer-6-212x212.jpg" alt="">
+                                            href="rt/gallery/photo_6_2024-02-13_15-33-13.jpg"><img
+                                                src="rt/gallery/photo_6_2024-02-13_15-33-13.jpg" alt="">
                                             <div class="thumbnail-creative-overlay"></div>
                                         </a>
                                     </div>
@@ -730,8 +735,12 @@
                 </div>
                 <div class="modal-body">
                     <div class="ratio ratio-16x9">
-                        <iframe width="560" height="315" src="https://www.youtube.com/embed/42STRZ2DTEM"
-                            allowfullscreen=""></iframe>
+                        {{-- <iframe width="560" height="315" src="https://www.youtube.com/embed/42STRZ2DTEM"
+                            allowfullscreen=""></iframe> --}}
+                        <video controls>
+                            <source src="{{ url('/rt/video/entrenamiento_1.mp4') }}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
                     </div>
                 </div>
             </div>
