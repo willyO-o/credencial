@@ -157,8 +157,8 @@ $(function () {
                 height: 250
             },
             rememberLastUsedCamera: true,
-            suportedScanningFormats: ["QR_CODE"],
-            suportedScanTypes: [Html5QrcodeScanType.SCAN_TYPE_CAMERA],
+            // suportedScanningFormats: ["QR_CODE"],
+            // suportedScanTypes: [Html5QrcodeScanType.SCAN_TYPE_CAMERA],
         },
           /* verbose= */ false
     );
