@@ -93,15 +93,15 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link menu-link" href="#configuracion" data-bs-toggle="collapse" role="button"
-                        aria-expanded="false" aria-controls="configuracion">
+                    <a class="nav-link menu-link" href="#asistencia" data-bs-toggle="collapse" role="button"
+                        aria-expanded="false" aria-controls="asistencia">
                         <i class=" mdi mdi-cog"></i>
-                        <span data-key="t-configuracion"> Configuración</span>
+                        <span data-key="t-asistencias"> Asistencia</span>
                     </a>
-                    <div class="collapse menu-dropdown" id="configuracion">
+                    <div class="collapse menu-dropdown" id="asistencia">
                         <ul class="nav nav-sm flex-column">
                             <li class="nav-item">
-                                <a href="{{ route("asistencia.marcado") }}" class="nav-link" data-key="t-asistencia"> asistencia </a>
+                                <a href="{{ route("asistencia.marcado") }}" class="nav-link" data-key="t-asistencia-estudiante"> Asistencia Estudiantil </a>
                             </li>
                         </ul>
                     </div>

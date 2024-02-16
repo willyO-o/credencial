@@ -47,7 +47,11 @@ class Reportes extends  FpdfSicaf
         $this->verificarFotoInscripcion($inscripcion);
         // $fpdf->Image(FCPATH . 'assets/publico/images/fondo.jpg', 0, 0, 250, 230, 'jpg');
 
-        $this->Image(public_path('img/logo/fondo.jpg'), 0, 0, 250, 230, 'JPG');
+        // $this->SetTextColor(255, 255, 255);
+
+        // $this->Image(public_path('img/logo/fondo.jpg'), 0, 0, 250, 230, 'JPG');
+        $this->Image(public_path('img/logo/fondo_2024vt.png'), 0, 0, 250, 230, 'png');
+
         $this->Image(public_path('img/logo/logo_2023_trans.png'), 30, 130, 75, 60, 'PNG');
 
         $this->Line(5, 5, 135, 5);
@@ -59,11 +63,14 @@ class Reportes extends  FpdfSicaf
 
         $this->Line(5, 36, 135, 36);
 
-        $this->Line(130, 80, 110, 80);
-        $this->Line(130, 100, 130, 80);
-        $this->Line(110, 100, 110, 80);
+        $this->setDrawColor(255,255,255);
 
-        $this->Line(130, 100, 110, 100);
+        $this->Line(132, 78, 108, 78);
+        $this->Line(132, 102, 132, 78);
+        $this->Line(108, 102, 108, 78);
+        $this->Line(132, 102, 108, 102);
+
+        $this->setDrawColor(0,0,0);
 
         $this->Line(5, 115, 135, 115);
         $this->Line(5, 210, 135, 210);
@@ -95,15 +102,16 @@ class Reportes extends  FpdfSicaf
 
         $this->SetFont('Arial', 'B', 8);
 
+
         $this->setY(8);
         $this->Cell(0, 5, 'TARJETA DE CONTROL DE MENSUALIDADES ' . date('Y'), 0, 1, 'C');
         $this->SetFont('Arial', 'B', 14);
 
-        $this->Cell(0, 5, utf8Decode('ACADEMIA DE FÚTBOL'), 0, 1, 'C');
+        $this->Cell(0, 5, utf8Decode('CLUB DEPORTIVO "R.T."'), 0, 1, 'C');
 
         $this->SetFont('Arial', 'B', 11);
 
-        $this->Cell(0, 5, '" R.T. Nuevas Estrellas "', 0, 1, 'C');
+        $this->Cell(0, 5, '" Nuevas Estrellas "', 0, 1, 'C');
         $this->SetFont('Arial', 'B', 9);
         $this->Cell(0, 4, utf8Decode("SUCURSAL " . $inscripcion->nombre_sucursal), 0, 1, 'C');
 
@@ -126,7 +134,7 @@ class Reportes extends  FpdfSicaf
 
         $this->Image($base64Qr, 10, 80, 22, 22, 'png');
 
-        $this->image(public_path('storage/' . $inscripcion->foto), 110.5, 80.5, 19, 19);
+        $this->image(public_path('storage/' . $inscripcion->foto), 108, 78, 24, 24);
 
 
         $this->Ln(3);
@@ -194,7 +202,10 @@ class Reportes extends  FpdfSicaf
         $this->Cell(3, 4, "", 0, 0, 'C');
 
         $this->SetFillColor(255, 255, 255);
+        // $this->SetTextColor(0, 0, 0);
+
         $this->Cell(22.01, 4, utf8Decode("N° " . $inscripcion->numero), 0, 0, 'C', true);
+        // $this->SetTextColor(255, 255, 255);
 
         $this->SetFillColor(0, 0, 0);
 
@@ -230,7 +241,7 @@ class Reportes extends  FpdfSicaf
 
 
 
-
+        $this->piePagina();
 
         return $this->Output();
 
@@ -325,11 +336,14 @@ class Reportes extends  FpdfSicaf
         $this->SetTextColor(255, 255, 255);
 
         $this->ln(8);
-        $this->Cell(0, 5, utf8Decode("Sucursal: ". $inscripcion->nombre_sucursal) , 0, 1, 'C');
+        $this->Cell(0, 5, utf8Decode("SUCURSAL: ". $inscripcion->nombre_sucursal) , 0, 1, 'C');
         // $this->Cell(0, 7, utf8Decode("Sucursal: ". $inscripcion->nombre_sucursal) , 0, 1, 'C');
-        $this->SetFont('Arial', 'B', 8);
+        $this->SetFont('Arial', 'B', 7.5);
 
-        $this->MultiCell(110, 5, utf8Decode("CATEGORIA: ". $inscripcion->nombre_categoria ." - TURNO: " . $inscripcion->turno));
+        $this->MultiCell(110, 5, utf8Decode("CATEGORIA: ". $inscripcion->nombre_categoria. " TURNO: " . $inscripcion->turno ),0,'C');
+
+        // $this->Cell(110, 5, utf8Decode(),0,'L');
+        // $this->Cell(110, 5, utf8Decode(" TURNO: " . $inscripcion->turno),0,'L');
 
         $this->SetFont('Arial', 'B', 9);
 
@@ -341,12 +355,12 @@ class Reportes extends  FpdfSicaf
         $this->Cell(35, 8, utf8Decode('C.I: ' . $inscripcion->numero_documento), 0, 1, 'C', true);
 
 
-        $this->SetFont('Arial', 'B', 7);
+        $this->SetFont('Arial', 'B', 8);
         $this->setXY(50, 39);
-        $this->Cell(55, 6,  utf8Decode($inscripcion->nombre), 0, 1, 'L', true);
+        $this->Cell(54, 7,  utf8Decode($inscripcion->nombre), 0, 1, 'L', true);
 
-        $this->setXY(50, 47);
-        $this->MultiCell(55, 6,  utf8Decode($inscripcion->paterno . " " . $inscripcion->materno), 0, 1, 'L', true);
+        $this->setXY(50, 52);
+        $this->MultiCell(54, 7,  utf8Decode($inscripcion->paterno . " " . $inscripcion->materno), 0, 1, 'L', true);
 
 
 
@@ -354,13 +368,15 @@ class Reportes extends  FpdfSicaf
         $this->SetTextColor(255, 255, 255);
         $this->SetFont('Arial', 'B', 9);
 
-        $this->ln(3);
+        // $this->ln(2);
         // $this->setXY(50, 55);
         $this->Cell(42, 6, "");
-        $this->Cell(25, 6, 'F. Nacimiento:');
+        $this->Cell(25, 6, 'FECHA NACIMIENTO:');
 
         $this->SetFillColor(255, 255, 255);
         $this->SetTextColor(0, 0, 0);
+
+        $this->setXY(50, 65);
         $this->Cell(25, 6,  utf8Decode(fechaMesLiteral( $inscripcion->fecha_nacimiento )), 0, 1, 'L', true);
 
 
@@ -370,8 +386,8 @@ class Reportes extends  FpdfSicaf
 
 
 
-        $this->setXY(50, 70);
-        $this->Cell(25, 6, utf8Decode($inscripcion->numero), 0, 1, 'C', true);
+        $this->setXY(106, 51);
+        $this->Cell(30, 5, utf8Decode($inscripcion->numero), 0, 1, 'C', true);
 
         // $numero_filas = $this->
 
@@ -420,28 +436,32 @@ class Reportes extends  FpdfSicaf
         $this->SetTextColor(0, 0, 0);
         $this->SetTextColor(255, 255, 255);
 
-        $this->setXY(50, 33);
-        $this->Cell(30, 6, 'Nombres y Apellidos:');
+        $this->setXY(49, 33);
+        $this->Cell(30, 6, utf8Decode('NOMBRE(S):'));
+
+        $this->setXY(49, 46);
+        $this->Cell(30, 6, utf8Decode('APELLIDOS:'));
 
 
-        $this->setXY(48, 64);
-        $this->Cell(30, 6, ' Nro Registro:');
+        // $this->setXY(48, 64);
+        // $this->Cell(30, 6, ' Nro Registro:');
 
-        $this->SetFont('LondrinaOutline', '', 26);
+        $this->SetFont('LondrinaOutline', '', 28);
+        // $this->SetFont('Arial', 'B', 20);
         // $this->SetFont('BungeeOutline', '', 32);
         $this->SetTextColor(0, 0, 0);
         $this->SetTextColor(255, 255, 255);
 
 
-        $this->setXY(55, 78);
-        $this->Cell(31, 6, utf8Decode('Gestión: ' . date("Y")));
+        $this->setXY(48, 78);
+        $this->Cell(30, 6, utf8Decode('GESTION: ' . date("Y")));
 
         $this->setXY(25, 83);
         $this->SetTextColor(0, 0, 0);
         $this->SetTextColor(255, 255, 255);
 
-        $this->SetFont('Arial', 'B', 10);
-        $this->Cell(100, 6, 'Informaciones al celular 73726566',0,0,"C");
+        // $this->SetFont('Arial', 'B', 10);
+        // $this->Cell(100, 6, 'Informaciones al celular 73726566',0,0,"C");
         // $this->Image(public_path('img/logo/flecha.png'), 120, 83, 5, 5, 'png');
 
 
@@ -483,6 +503,7 @@ class Reportes extends  FpdfSicaf
 
         $this->Ln(7);
 
+        $this->piePagina();
 
         return $this->Output();
 
@@ -492,7 +513,11 @@ class Reportes extends  FpdfSicaf
         exit;
     }
 
-
+    public function piePagina($setY = -10){
+        $this->SetY($setY);
+        $this->SetFont('Arial', 'I', 6);
+        $this->Cell(0, 6, utf8Decode(config('app.constants.sistem')." - ".config('app.constants.sistem_prefix')), 0, 0, "R");
+    }
 
     public function pagosInscripcion($datos)
     {

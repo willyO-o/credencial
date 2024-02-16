@@ -6,7 +6,9 @@
             </div>
             <div class="col-sm-6">
                 <div class="text-sm-end d-none d-sm-block">
-                   {{ config('app.constants.full_name') }}  {{ config('app.constants.name')}} - V {{ config('app.constants.version') }}
+                   {{ config('app.constants.sistem') }} -   {{ config('app.constants.sistem_prefix')}}
+                   <i class="mdi mdi-soccer text-info"></i>
+                    V {{ config('app.constants.version') }}
                 </div>
             </div>
         </div>
