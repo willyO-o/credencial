@@ -355,7 +355,7 @@ class Reportes extends  FpdfSicaf
         $this->Cell(35, 8, utf8Decode('C.I: ' . $inscripcion->numero_documento), 0, 1, 'C', true);
 
 
-        $this->SetFont('Arial', 'B', 8);
+        $this->SetFont('Arial', 'B', 10);
         $this->setXY(50, 39);
         $this->Cell(54, 7,  utf8Decode($inscripcion->nombre), 0, 1, 'L', true);
 
@@ -370,14 +370,17 @@ class Reportes extends  FpdfSicaf
 
         // $this->ln(2);
         // $this->setXY(50, 55);
+        $this->SetFont('Arial', 'B', 8);
         $this->Cell(42, 6, "");
         $this->Cell(25, 6, 'FECHA NACIMIENTO:');
 
         $this->SetFillColor(255, 255, 255);
         $this->SetTextColor(0, 0, 0);
 
+        $this->SetFont('Arial', 'B', 11);
+
         $this->setXY(50, 65);
-        $this->Cell(25, 6,  utf8Decode(fechaMesLiteral( $inscripcion->fecha_nacimiento )), 0, 1, 'L', true);
+        $this->Cell(35, 7,  utf8Decode(fechaMesLiteral( $inscripcion->fecha_nacimiento )), 0, 1, 'L', true);
 
 
         $this->SetFont('Arial', 'B', 8);
@@ -436,12 +439,16 @@ class Reportes extends  FpdfSicaf
         $this->SetTextColor(0, 0, 0);
         $this->SetTextColor(255, 255, 255);
 
+        $this->SetFont('Arial', 'B', 8);
+
         $this->setXY(49, 33);
         $this->Cell(30, 6, utf8Decode('NOMBRE(S):'));
 
         $this->setXY(49, 46);
         $this->Cell(30, 6, utf8Decode('APELLIDOS:'));
 
+
+        // $this->SetFont('Arial', 'B', 8);
 
         // $this->setXY(48, 64);
         // $this->Cell(30, 6, ' Nro Registro:');
