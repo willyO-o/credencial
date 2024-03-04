@@ -226,7 +226,7 @@
                                             <input type="date" class="form-control" id="fecha_inicio"
                                                 name="fecha_inicio" required value="{{ date('Y-m-d') }}"
                                                 max="{{ date('Y-m-d', strtotime('+1 year')) }}"
-                                                min="{{ date('Y-m-d', strtotime('-5 month')) }}" />
+                                                min="2022-01-01" />
 
                                             <div class="invalid-feedback">
                                                 Por favor ingrese una fecha de inicio.
