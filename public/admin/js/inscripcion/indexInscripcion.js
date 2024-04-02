@@ -7,6 +7,13 @@ $(function () {
     const defaultImage = baseUrl + "/assets/images/users/user-dummy-img.jpg";
 
 
+    const estadoInscripcion = {
+        "PENDIENTE": "warning",
+        "INSCRITO": "success",
+        "CONCLUIDO": "danger",
+        "RETIRADO": "danger",
+    }
+
 
     let listaSucursales = [];
     let listaGrupoEntrenamiento = [];
@@ -158,7 +165,7 @@ $(function () {
 
 
         dataScroll.tipo_persona = $("#filtroSelectTipoPersona").val();
-        dataScroll.estado_persona = $("#filtroEstadoPersona").val();
+        dataScroll.estado_inscripcion = $("#filtroEstadoPersona").val();
 
         dataScroll.search = $("#inputBuscarPersona").val();
 
@@ -447,7 +454,7 @@ $(function () {
                     <div class="flex-shrink-0 me-2">
                         ${item.foto ? `<a class="image-popup cursor-pointer  "> <img src="${baseUrl}/storage/${item.foto}" alt="" class="avatar-lg  rounded"> </a>` : `<img src="${baseUrl}/assets/images/users/user-dummy-img.jpg" alt="" class="avatar-lg  ">`}
                     </div>
-                            <div class="flex-grow-1">
+                        <div class="flex-grow-1">
                                 <h5 class="fs-14 mb-1">
                                 <a class="flex-grow-1 btn-update-photo" href="javascript:void(0)" data-persona="${item.id_persona}"
                                     data-bs-toggle="tooltip" data-bs-placement="top" title="Actualizar Foto">
@@ -489,7 +496,10 @@ $(function () {
 
             </td>
             <td class="tipoPersonal">
-                ${item.estado_inscripcion || ""}
+                <span class="text-${estadoInscripcion[item.estado_inscripcion] || "primary"}">
+                 ${item.estado_inscripcion || ""}
+
+                </span>
             </td>
 
             <td class="grupo break-word">
@@ -520,27 +530,28 @@ $(function () {
                             <i class="mdi mdi-pencil-outline mdi-20px"></i>
                         </a>
                     </li>
-                    <li class="list-inline-item edit d-none" >
-                        <a href="javascript:void(0);" class="text-muted hover-danger d-inline-block item-btn" tooltip="tooltip" data-bs-placement="top" title="Eliminar Persona">
-                            <i class="ri-delete-bin-2-line fs-16"></i>
-                        </a>
-                    </li>
+
 
                 </ul>
                 <ul class="list-inline hstack gap-2 mb-0">
+                    <li class="list-inline-item edit" >
+                        <a href="javascript:void(0);" class="text-muted hover-danger d-inline-block remove-item-btn" tooltip="tooltip" data-bs-placement="top" title="Eliminar Inscripción">
+                            <i class="ri-delete-bin-2-line fs-16"></i>
+                        </a>
+                    </li>
                     <li class="list-inline-item edit" >
                         <a href="javascript:void(0);" class="text-primary hover-secondary d-inline-block card-control-btn" tooltip="tooltip" data-bs-placement="top" title="TARJETA DE CONTROL">
                             <i class="mdi mdi-card-text-outline mdi-20px"></i>
                         </a>
                     </li>
+
+                </ul>
+                <ul class="list-inline hstack gap-2 mb-0">
                     <li class="list-inline-item edit" >
                         <a href="javascript:void(0);" class="text-success hover-secondary d-inline-block card-btn" tooltip="tooltip" data-bs-placement="top" title="Credencial">
                             <i class=" mdi mdi-card-account-details-star-outline mdi-20px"></i>
                         </a>
                     </li>
-                </ul>
-                <ul class="list-inline hstack gap-2 mb-0">
-
                     <li class="list-inline-item edit" >
                         <a href="javascript:void(0);" class="text-secondary hover-secondary d-inline-block pay-list-btn" tooltip="tooltip" data-bs-placement="top" title="Listar Pagos">
                             <i class=" mdi mdi-cash-register mdi-20px"></i>
@@ -673,16 +684,16 @@ $(function () {
             e.preventDefault();
 
 
-            return false;
+            // return false;
             let itemId = $(this).closest("tr").data("id");
 
-            let nombre = $(this).closest("tr").find(".nombre").text();
+            let numero = $(this).closest("tr").find(".numero").text();
 
             let btn = $(this);
 
 
             Swal.fire({
-                title: '¿Estas seguro de eliminar a la persona: ' + nombre + '?',
+                title: '¿Estas seguro de eliminar a la inscripcion numero: <b>' + numero + '</b>?',
                 text: "No podras revertir esto!",
                 icon: 'warning',
                 showCancelButton: true,
@@ -693,14 +704,14 @@ $(function () {
             }).then((result) => {
                 if (result.isConfirmed) {
 
-                    $.post(baseUrl + '/admin/personas/' + itemId, { _token: crfToken, _method: 'DELETE' })
+                    $.post(baseUrl + '/admin/inscripciones/' + itemId, { _token: crfToken, _method: 'DELETE' })
                         .done(function (data) {
 
                             if (data.success) {
                                 notification(data.message, "Persona Eliminada...")
 
                                 btn.closest("tr").fadeOut("slow", function () {
-                                    $(this).remove();
+                                    btn.closest("tr").remove();
                                 })
                             }
 
@@ -1014,7 +1025,7 @@ $(function () {
                     $("#cancel-btn").trigger("click");
 
                     notification(data.message, "Inscripción Actualizada")
-                    let row = rowHtml(data.data,1);
+                    let row = rowHtml(data.data, 1);
                     $("#tbodyListaInscripcion").find(`tr[data-id="${data.data.id_inscripcion}"]`).replaceWith(row, 1);
 
                 }
@@ -1588,7 +1599,7 @@ $(function () {
             estado_pago: $("#filtro_estado_pago").val(),
         }
 
-        $.get(baseUrl + '/admin/pagos-inscripcion/' + idInscripcion,datos)
+        $.get(baseUrl + '/admin/pagos-inscripcion/' + idInscripcion, datos)
             .done(function (data) {
                 htmlPagos(data.data);
             })

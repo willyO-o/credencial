@@ -14,7 +14,7 @@
                                 <i class="ri-search-line search-icon"></i>
                             </div>
                         </div>
-                        <div class="col-md-2">
+                        {{-- <div class="col-md-2">
                             <select class="form-select" id="filtroSelectTipoPersona">
                                 <option value="">Todos</option>
                                 @foreach ($tipoPersona as $tp)
@@ -22,15 +22,15 @@
                                         {{ $tp->tipo_persona }}</option>
                                 @endforeach
                             </select>
-                        </div>
+                        </div> --}}
 
 
-                        <div class="col-md-2">
+                        <div class="col-md-4">
                             <select class="form-select" id="filtroEstadoPersona">
-                                <option value="">Todos</option>
+                                <option value="">Estado (Todos)</option>
                                 @foreach ($estadoPersona as $estado)
-                                    <option value="{{ $estado->estado_persona ?? 0 }}">
-                                        {{ $estado->estado_persona ?? 'SIN DEFINIR' }}</option>
+                                    <option value="{{ $estado->estado_inscripcion ?? 0 }}">
+                                        {{ $estado->estado_inscripcion ?? 'SIN DEFINIR' }}</option>
                                 @endforeach
                             </select>
                         </div>

@@ -1,3 +1,4 @@
+
 @section('content')
     <div class="row">
 
@@ -5,7 +6,7 @@
         <div class="col-lg-12">
             <div class="card" id="contactList">
                 <div class="card-header">
-                    <div class="row py-2">
+                    <div class="row py-2 justify-content-between">
 
                         <div class="col-md-6">
                             <div class="search-box">
@@ -14,7 +15,7 @@
                                 <i class="ri-search-line search-icon"></i>
                             </div>
                         </div>
-                        <div class="col-md-2">
+                        {{-- <div class="col-md-2">
                             <select class="form-select" id="filtroSelectTipoPersona">
                                 <option value="">Todos</option>
                                 @foreach ($tipoPersona as $tp)
@@ -22,21 +23,21 @@
                                         {{ $tp->tipo_persona }}</option>
                                 @endforeach
                             </select>
-                        </div>
+                        </div> --}}
 
 
-                        <div class="col-md-2">
+                        <div class="col-md-3">
                             <select class="form-select" id="filtroEstadoPersona">
-                                <option value="">Todos</option>
+                                <option value="">Estado (Todos)</option>
                                 @foreach ($estadoPersona as $estado)
-                                    <option value="{{ $estado->estado_persona ?? 0 }}">
-                                        {{ $estado->estado_persona ?? 'SIN DEFINIR' }}</option>
+                                    <option value="{{ $estado->estado_inscripcion ?? 0 }}">
+                                        {{ $estado->estado_inscripcion ?? 'SIN DEFINIR' }}</option>
                                 @endforeach
                             </select>
                         </div>
 
 
-                        <div class="col-md-2  ">
+                        <div class="col-auto  ">
                             <button class="btn btn-primary add-btn w-100"><i class="ri-add-fill me-1 align-bottom"></i>
                                 Registrar Inscripción
                             </button>
@@ -50,7 +51,7 @@
                     <div>
                         <div class="table-responsive table-card  overflow-auto scroll-style" style="height: 65vh;"
                             id="containerListaInscripcion">
-                            <table class="table align-middle table-wrap table-sm  mb-0" id="tablaInscripcion">
+                            <table class="table align-middle table-hover table-wrap table-sm  mb-0" id="tablaInscripcion">
                                 <thead class="table-light sticky-top top-0 z-index-10 ">
                                     <tr>
                                         <th data-sort="nombre" scope="col">Nro. <br> Inscripción</th>
@@ -275,6 +276,14 @@
                                                     value="RETIRADO" id="estado_ret" required>
                                                 <label class="form-check-label" for="estado_ret">
                                                     Retirado
+                                                </label>
+
+                                            </div>
+                                            <div class="form-check form-radio-danger mb-1">
+                                                <input class="form-check-input" type="radio" name="estado_inscripcion"
+                                                    value="CAMBIO DE TURNO" id="estado_cambio" required>
+                                                <label class="form-check-label" for="estado_cambio">
+                                                    Cambio de turno
                                                 </label>
                                                 <div class="invalid-feedback">
                                                     Por favor seleccione un estado de Inscripcion.
@@ -1200,7 +1209,7 @@
     <script src="{{ url('/assets/libs/glightbox/js/glightbox.min.js') }}"></script>
     <script src="{{ url('/js/plugins/croppie_2.6.5_croppie.min.js') }}"></script>
 
-    <script src="{{ url('/admin/js/inscripcion/indexInscripcion.js') }}"></script>
+    <script src="{{ url('/admin/js/inscripcion/indexInscripcion.js?v=4') }}"></script>
 
     <!-- Sweet Alerts js -->
 @endsection

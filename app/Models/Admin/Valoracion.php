@@ -163,7 +163,7 @@ class Valoracion extends Model implements Auditable
         $search = convMayuscula(str_replace(' ', '%', $search));
 
         $tipoPersona = $filtros['tipo_persona'] ?? '';
-        $estadoPersona = $filtros['estado_persona'] ?? '';
+        $estadoPersona = $filtros['estado_inscripcion'] ?? '';
 
         $fieldsAdd = ", correo, direccion, lugar_nacimiento, estado_persona, apoderado,  i.created_at, i.updated_at,id_tipo_persona_fk,tipo_persona";
 
@@ -218,7 +218,7 @@ class Valoracion extends Model implements Auditable
 
             if ($estadoPersona != '') {
 
-                $estadoPersona == 0 ?  $query->whereNull('estado_persona') : $query->where('estado_persona', $estadoPersona);
+                $estadoPersona == 0 ?  $query->whereNull('estado_inscripcion') : $query->where('estado_inscripcion', $estadoPersona);
             }
         }
 

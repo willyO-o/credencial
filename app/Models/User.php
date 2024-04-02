@@ -3,15 +3,16 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Rol;
 use App\Models\Admin\Persona;
 use App\Models\Admin\Sucursal;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Facades\DB;
 use Laravolt\Avatar\Facade as Avatar;
 use Illuminate\Notifications\Notifiable;
+use OwenIt\Auditing\Contracts\Auditable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use OwenIt\Auditing\Contracts\Auditable;
 
 class User extends Authenticatable implements Auditable
 {
@@ -89,6 +90,12 @@ class User extends Authenticatable implements Auditable
 
         return $this->belongsTo(Persona::class, 'id_persona_fk', 'id_persona');
     }
+
+    public static  function getRol($idRol)
+    {
+        return Rol::find($idRol);
+    }
+
 
     public function sucursales()
     {
@@ -192,5 +199,4 @@ class User extends Authenticatable implements Auditable
 
         return $nombreArchivo;
     }
-
 }
