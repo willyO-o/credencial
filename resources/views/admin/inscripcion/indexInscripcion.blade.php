@@ -285,6 +285,13 @@
                                                 <label class="form-check-label" for="estado_cambio">
                                                     Cambio de turno
                                                 </label>
+                                            </div>
+                                            <div class="form-check form-radio-danger mb-1">
+                                                <input class="form-check-input" type="radio" name="estado_inscripcion"
+                                                    value="CAMBIO DE TURNO" id="estado_cambio_sucursal" required>
+                                                <label class="form-check-label" for="estado_cambio_sucursal">
+                                                    Cambio de sucursal
+                                                </label>
                                                 <div class="invalid-feedback">
                                                     Por favor seleccione un estado de Inscripcion.
                                                 </div>
