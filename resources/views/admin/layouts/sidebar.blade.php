@@ -1,8 +1,6 @@
-<!-- ========== App Menu ========== -->
 @php
-    // dd(session()->all());
-    $listRoles = session('rolesUsuario')['rol'];
 
+    $listRoles = session('rolesUsuario')->rol;
 @endphp
 
 
