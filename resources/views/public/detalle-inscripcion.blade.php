@@ -17,7 +17,7 @@
                             <!-- Player Voting Item-->
                             <div class="player-voting-item">
                                 <div class="player-voting-item-figure"><img
-                                        src="{{ url('storage/foto/foto_63d09bed02fec.jpeg') }}" alt="" width="160"
+                                        src="{{ url('storage/'.$inscripcion->foto) }}" alt="" width="160"
                                         height="152">
                                     <div class="player-number">
                                         <p>
@@ -182,19 +182,19 @@
                 <!-- Nav tabs-->
                 <ul class="nav nav-tabs" role="tablist">
                     <li class="nav-item" role="tab" aria-selected="false" tabindex="-1">
-                        <a class="nav-link show active" href="#tabs-pagos" data-bs-toggle="tab" aria-selected="true"
+                        <a class="nav-link py-3 show active" href="#tabs-pagos" data-bs-toggle="tab" aria-selected="true"
                             role="tab">
                             Resumen de Pagos
                         </a>
                     </li>
-                    <li class="nav-item" role="tab" aria-selected="false" tabindex="-1">
-                        <a class="nav-link" href="#tabs-asistencia" data-bs-toggle="tab" aria-selected="false" role="tab"
+                    <li class="nav-item d-none" role="tab" aria-selected="false" tabindex="-1">
+                        <a class="nav-link py-3" href="#tabs-asistencia" data-bs-toggle="tab" aria-selected="false" role="tab"
                             tabindex="-1">
                             Control de Asistencia
                         </a>
                     </li>
-                    <li class="nav-item" role="tab" aria-selected="false" tabindex="-1">
-                        <a class="nav-link" href="#tabs-valoracion" data-bs-toggle="tab" aria-selected="false" role="tab"
+                    <li class="nav-item d-none" role="tab" aria-selected="false" tabindex="-1">
+                        <a class="nav-link py-3" href="#tabs-valoracion" data-bs-toggle="tab" aria-selected="false" role="tab"
                             tabindex="-1">
                             Valoración Física
                         </a>
@@ -229,6 +229,12 @@
                                             <td>{{ fechaMesLiteral($pago->fecha_pago) }}</td>
                                         </tr>
                                     @endforeach
+
+                                    @if (count($pagos) == 0)
+                                        <tr>
+                                            <td colspan="100%" class="text-center text-danger p-5">No se encontraron registros</td>
+                                        </tr>
+                                    @endif
 
                                 </tbody>
                             </table>
