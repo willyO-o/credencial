@@ -115,7 +115,7 @@ class AsistenciaController extends Controller
                 ], 404);
             }
 
-            $asistencia->salida = date('Y-m-d H:i:s');
+            $asistencia->salida = now()->toDateTimeString();
 
             $asistencia->save();
 
@@ -129,7 +129,7 @@ class AsistenciaController extends Controller
         $datosAsistencia = [
             'id_inscripcion_fk' => $inscripcion->id_inscripcion,
             'fecha_asistencia' => date('Y-m-d'),
-            'ingreso' => date('Y-m-d H:i:s'),
+            'ingreso' => now()->toDateTimeString(),
             'estado_asistencia' => 'REGISTRADO'
         ];
 
