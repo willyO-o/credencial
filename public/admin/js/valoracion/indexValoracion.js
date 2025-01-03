@@ -10,6 +10,7 @@ $(function () {
         "PENDIENTE": "warning",
         "INSCRITO": "success",
         "CONCLUIDO": "danger",
+        "RETIRADO": "danger",
     }
 
 
@@ -178,7 +179,7 @@ $(function () {
 
 
         dataScroll.tipo_persona = $("#filtroSelectTipoPersona").val();
-        dataScroll.estado_persona = $("#filtroEstadoPersona").val();
+        dataScroll.estado_inscripcion = $("#filtroEstadoPersona").val();
 
         dataScroll.search = $("#inputBuscarPersona").val();
 

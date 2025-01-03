@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Admin\Gestion;
 use App\Models\Admin\Persona;
 use App\Models\Admin\Valoracion;
+use App\Models\Admin\Inscripcion;
 use App\Models\Admin\TipoPersona;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
@@ -21,7 +22,8 @@ class ValoracionController extends Controller
     {
         $tipoPersona = TipoPersona::where('estado_tipo', 'ACTIVO')->get();
 
-        $estadoPersona = Persona::select('estado_persona')->distinct()->get();
+        $estadoPersona = Inscripcion::select('estado_inscripcion')->distinct()->get();
+
         $meses = DB::table('weps_mes')->orderBy('id_mes')->get();
         $gestiones =  Gestion::orderBy('id_gestion', 'DESC')->get();
         return view('admin.valoracion.indexValoracion')

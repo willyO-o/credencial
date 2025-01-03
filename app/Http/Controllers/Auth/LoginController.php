@@ -112,14 +112,14 @@ class LoginController extends Controller
 
             $datosUsuario = Auth::user();
             $persona = $datosUsuario->persona;
-            // $roles = $datosUsuario->roles;
+            $roles = User::getRol($datosUsuario->id_rol_fk);
 
 
             // $request->session()->put('idUsuario', Auth::id());
 
             $request->session()->put('nombreUsuario', $datosUsuario->usuario);
 
-            // $request->session()->put('rolesUsuario', $roles);
+            $request->session()->put('rolesUsuario', $roles);
 
             $request->session()->put('avatarUsuario',  $datosUsuario->us_avatar);
 

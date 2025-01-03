@@ -193,10 +193,16 @@ return [
     'constants'=>[
         'name'=>'RT',
         'full_name'=>'ACADEMIA DE FÚTBOL RAMIRO TICONA',
+<<<<<<< HEAD
         'version'=>'1.0.4',
+=======
+        'version'=>'1.1.2',
+>>>>>>> main
         'colaborator1'=>'Ariel Ticona Vargas',
         'colaborator2'=>'Willy Marcos Chana Tito',
         'colaborator3'=>'Walter Emilio Paco Siles',
+        'sistem'=>'SISTEMA INTEGRADO DE DEPORTES',
+        'sistem_prefix'=>'SISDEP',
     ],
 
 ];

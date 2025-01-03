@@ -204,7 +204,11 @@ class AsistenciaController extends Controller
                 ], 404);
             }
 
+<<<<<<< HEAD
             $asistencia->salida = now()->format('H:i');
+=======
+            $asistencia->salida = now()->toDateTimeString();
+>>>>>>> main
 
             $asistencia->save();
 
@@ -217,11 +221,17 @@ class AsistenciaController extends Controller
 
         $datosAsistencia = [
             'id_inscripcion_fk' => $inscripcion->id_inscripcion,
+<<<<<<< HEAD
             'id_grupo_entrenamiento_fk' => $inscripcion->id_grupo_entrenamiento,
             'fecha_asistencia' => now()->format('Y-m-d'),
             'ingreso' => now()->format('H:i'),
             'estado_asistencia' => 'REGISTRADO',
             'permiso' => 0
+=======
+            'fecha_asistencia' => date('Y-m-d'),
+            'ingreso' => now()->toDateTimeString(),
+            'estado_asistencia' => 'REGISTRADO'
+>>>>>>> main
         ];
 
         $validator = \Validator::make($datosAsistencia, Asistencia::$rules, Asistencia::$messages);
