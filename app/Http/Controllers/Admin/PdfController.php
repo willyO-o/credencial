@@ -149,7 +149,7 @@ class PdfController extends Controller
 
         $fechaMesSeleccionado = date('Y-m-d', strtotime(str_replace('/', '-', $fechaMesSeleccionado)));
 
-        $mes = date('m', strtotime($fechaMesSeleccionado));
+        $mes = (int) date('m', strtotime($fechaMesSeleccionado));
         $anio = date('Y', strtotime($fechaMesSeleccionado));
 
 

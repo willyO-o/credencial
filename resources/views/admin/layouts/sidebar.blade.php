@@ -86,7 +86,6 @@
                         <i class="mdi mdi-format-list-bulleted"></i> <span data-key="t-categorias">Categorías</span>
                     </a>
                 </li> --}}
-<<<<<<< HEAD
                 <li class="nav-item">
                     <a class="nav-link menu-link" href="{{ route('seguimientos.index') }}" aria-expanded="false">
                         <i class="mdi mdi-format-list-bulleted"></i> <span data-key="t-seguimientos">Seguimientos</span>
@@ -110,15 +109,7 @@
                         </ul>
                     </div>
                 </li>
-=======
-                    <li class="nav-item">
-                        <a class="nav-link menu-link" href="{{ route('seguimientos.index') }}" aria-expanded="false">
-                            <i class="mdi mdi-format-list-bulleted"></i> <span
-                                data-key="t-seguimientos">Seguimientos</span>
-                        </a>
-                    </li>
                 @endif
->>>>>>> main
 
 
                 @if ($listRoles == 'ADMINISTRADOR' || $listRoles == 'ENTRENADOR' || $listRoles == 'TÉCNICO')
