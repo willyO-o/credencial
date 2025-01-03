@@ -17,7 +17,7 @@
                             <!-- Player Voting Item-->
                             <div class="player-voting-item">
                                 <div class="player-voting-item-figure"><img
-                                        src="{{ url('storage/foto/foto_63d09bed02fec.jpeg') }}" alt="" width="160"
+                                        src="{{ url('storage/'.$inscripcion->foto) }}" alt="Foto no  encontrada" width="160"
                                         height="152">
                                     <div class="player-number">
                                         <p>

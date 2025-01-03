@@ -8,6 +8,7 @@ use App\Lib\reportes\easytable\easyTable;
 
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
+use function Ramsey\Uuid\v1;
 
 class Reportes extends  FpdfSicaf
 {
@@ -20,7 +21,22 @@ class Reportes extends  FpdfSicaf
     //     parent::__construct();
     // }
 
+    protected $dias = [
+        "0" => "Domingo",
+        "1" => "Lunes",
+        "2" => "Martes",
+        "3" => "Miercoles",
+        "4" => "Jueves",
+        "5" => "Viernes",
+        "6" => "Sabado",
+    ];
 
+    protected $coloresAsistenciaHexadecima=[
+        "A"=> "#00FF00",
+        "F"=> "#FF0000",
+        "P"=> "#0000FF",
+        ""=> "#000000",
+    ];
 
 
 
@@ -267,7 +283,7 @@ class Reportes extends  FpdfSicaf
 
         $this->verificarFotoInscripcion($inscripcion);
 
-        $this->setDrawColor(255,255,255);
+        $this->setDrawColor(255, 255, 255);
 
         $this->Line(10, 35, 45, 35);
         $this->Line(10, 35, 10, 70);
@@ -325,11 +341,11 @@ class Reportes extends  FpdfSicaf
         $this->SetTextColor(255, 255, 255);
 
         $this->ln(8);
-        $this->Cell(0, 5, utf8Decode("Sucursal: ". $inscripcion->nombre_sucursal) , 0, 1, 'C');
+        $this->Cell(0, 5, utf8Decode("Sucursal: " . $inscripcion->nombre_sucursal), 0, 1, 'C');
         // $this->Cell(0, 7, utf8Decode("Sucursal: ". $inscripcion->nombre_sucursal) , 0, 1, 'C');
         $this->SetFont('Arial', 'B', 8);
 
-        $this->MultiCell(110, 5, utf8Decode("CATEGORIA: ". $inscripcion->nombre_categoria ." - TURNO: " . $inscripcion->turno));
+        $this->MultiCell(110, 5, utf8Decode("CATEGORIA: " . $inscripcion->nombre_categoria . " - TURNO: " . $inscripcion->turno));
 
         $this->SetFont('Arial', 'B', 9);
 
@@ -361,7 +377,7 @@ class Reportes extends  FpdfSicaf
 
         $this->SetFillColor(255, 255, 255);
         $this->SetTextColor(0, 0, 0);
-        $this->Cell(25, 6,  utf8Decode(fechaMesLiteral( $inscripcion->fecha_nacimiento )), 0, 1, 'L', true);
+        $this->Cell(25, 6,  utf8Decode(fechaMesLiteral($inscripcion->fecha_nacimiento)), 0, 1, 'L', true);
 
 
         $this->SetFont('Arial', 'B', 8);
@@ -392,7 +408,7 @@ class Reportes extends  FpdfSicaf
 
         // $urlQr = url("/admin/asistencia-estudiante/" . $inscripcion->codigo);
 
-        $base64QrAsistencia = "data:image/png;base64," .    $this->getBase64Qr($inscripcion->codigo,400,"png","L","",2);
+        $base64QrAsistencia = "data:image/png;base64," .    $this->getBase64Qr($inscripcion->codigo, 400, "png", "L", "", 2);
 
         $this->Image($base64QrAsistencia, 106, 55, 30, 30, 'png');
 
@@ -441,7 +457,7 @@ class Reportes extends  FpdfSicaf
         $this->SetTextColor(255, 255, 255);
 
         $this->SetFont('Arial', 'B', 10);
-        $this->Cell(100, 6, 'Informaciones al celular 73726566',0,0,"C");
+        $this->Cell(100, 6, 'Informaciones al celular 73726566', 0, 0, "C");
         // $this->Image(public_path('img/logo/flecha.png'), 120, 83, 5, 5, 'png');
 
 
@@ -671,7 +687,7 @@ class Reportes extends  FpdfSicaf
 
 
 
-    public  function getBase64Qr($text, $size = 400, $format = 'png', $qualy="H", $logoPath = '/public/img/logo/logo_2023_cirular.png',$margin=5)
+    public  function getBase64Qr($text, $size = 400, $format = 'png', $qualy = "H", $logoPath = '/public/img/logo/logo_2023_cirular.png', $margin = 5)
     {
 
         if (empty($text)) {
@@ -680,7 +696,6 @@ class Reportes extends  FpdfSicaf
 
         if (empty($logoPath)) {
             return base64_encode(QrCode::encoding('UTF-8')->format($format)->size($size)->errorCorrection($qualy)->margin($margin)->generate($text));
-
         }
 
         return base64_encode(QrCode::encoding('UTF-8')->format($format)->merge($logoPath, 0.3)->size($size)->errorCorrection($qualy)->margin($margin)->generate($text));
@@ -742,9 +757,9 @@ class Reportes extends  FpdfSicaf
             utf8Decode(''),
         ]);
 
-        $this->SetWidths([30, 55,55, 25]);
-        $this->SetTypeCell(['m', 'm', 'm','m']);
-        $this->SetAligns(['C', 'C', 'C','C']);
+        $this->SetWidths([30, 55, 55, 25]);
+        $this->SetTypeCell(['m', 'm', 'm', 'm']);
+        $this->SetAligns(['C', 'C', 'C', 'C']);
 
         $this->SetFont('Arial', '', 10);
 
@@ -757,10 +772,10 @@ class Reportes extends  FpdfSicaf
 
 
 
-        $urlFoto= public_path('/assets/images/users/user-dummy-img.jpg');
+        $urlFoto = public_path('/assets/images/users/user-dummy-img.jpg');
 
         if (empty($inscripcion->foto) == false) {
-            $urlFoto= public_path('storage/' . $inscripcion->foto);
+            $urlFoto = public_path('storage/' . $inscripcion->foto);
         }
 
 
@@ -768,7 +783,7 @@ class Reportes extends  FpdfSicaf
         $this->image($urlFoto, 25, 50, 30, 30);
 
         $this->setXY(161, 50);
-        $this->Cell(30, 30, "", 1,0,"",1);
+        $this->Cell(30, 30, "", 1, 0, "", 1);
 
         $this->image(public_path('img/logo/logo_2023.png'), 162, 55, 30, 20, 'png');
 
@@ -786,7 +801,7 @@ class Reportes extends  FpdfSicaf
 
         $this->setXY(0, 80);
 
-        $tabla= $this->getHeadTable($this, 6);
+        $tabla = $this->getHeadTable($this, 6);
         $tabla->rowStyle('border:1;bgcolor:#000000;valign:M;font-style:B;font-size:7; font-color:#ffffff;');
         $tabla->easyCell(utf8Decode("DATOS DEL JUGADOR"), "colspan:6;align:C;font-style:B");
 
@@ -802,11 +817,11 @@ class Reportes extends  FpdfSicaf
 
         $tabla->rowStyle('border:1;bgcolor:#fff;valign:M;font-style:B;font-size:8; font-color:#000;');
 
-        $tabla->easyCell(utf8Decode(calcEdad($inscripcion->fecha_nacimiento)." años"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode(calcEdad($inscripcion->fecha_nacimiento) . " años"), " align:C;font-style:B");
         $tabla->easyCell(utf8Decode($datosValoracion->puesto), " align:C;font-style:B");
         $tabla->easyCell(utf8Decode($datosValoracion->dorsal), " align:C;font-style:B");
-        $tabla->easyCell(utf8Decode($datosValoracion->altura." m."), " align:C;font-style:B");
-        $tabla->easyCell(utf8Decode($datosValoracion->peso. " Kg."), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode($datosValoracion->altura . " m."), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode($datosValoracion->peso . " Kg."), " align:C;font-style:B");
         $tabla->easyCell(utf8Decode($datosValoracion->pierna), " align:C;font-style:B");
         $tabla->printRow();
 
@@ -839,10 +854,10 @@ class Reportes extends  FpdfSicaf
 
             $tabla->rowStyle('border:1;bgcolor:#fff;valign:M;font-style:B;font-size:8; font-color:#000;');
             $rowValoracion = $this->getRowValoracion($valoracion, $caracteristica->id_caracteristica);
-            $valoracionAtributo= json_decode($rowValoracion->atributos ?? "[]");
+            $valoracionAtributo = json_decode($rowValoracion->atributos ?? "[]");
             foreach ($atributos as $keyAttr => $atributo) {
 
-                $value = $this->getAtributeValue( $atributo->id_atributo, $valoracionAtributo);
+                $value = $this->getAtributeValue($atributo->id_atributo, $valoracionAtributo);
 
                 $tabla->easyCell(utf8Decode($value), " align:C;font-style:B");
             }
@@ -855,7 +870,7 @@ class Reportes extends  FpdfSicaf
             $tabla->rowStyle('border:1;bgcolor:#fff;valign:M;font-style:B;font-size:8; font-color:#000;');
 
             $tabla->easyCell(utf8Decode("Observaciones: "), ";align:R;font-style:B");
-            $tabla->easyCell(utf8Decode($rowValoracion->observacion_valoracion), "colspan:".($nroColumnas-1).";align:L;font-style:N");
+            $tabla->easyCell(utf8Decode($rowValoracion->observacion_valoracion), "colspan:" . ($nroColumnas - 1) . ";align:L;font-style:N");
             $tabla->printRow();
 
 
@@ -893,12 +908,12 @@ class Reportes extends  FpdfSicaf
 
     private function calcularMedia($atributos)
     {
-        $media= 0;
-        $contador= 0;
+        $media = 0;
+        $contador = 0;
 
         foreach ($atributos as $key => $atributo) {
 
-            if($atributo->valor != null && $atributo->valor != ""){
+            if ($atributo->valor != null && $atributo->valor != "") {
                 $media += $atributo->valor;
                 $contador++;
             }
@@ -909,11 +924,9 @@ class Reportes extends  FpdfSicaf
         $media = $media == 0 ? " 0" : round($media / $contador, 1);
 
         return $media;
-
-
     }
 
-    private function getRowValoracion($valoracion,$idCaracteristica)
+    private function getRowValoracion($valoracion, $idCaracteristica)
     {
 
         //bjeto por defecto
@@ -1235,10 +1248,426 @@ class Reportes extends  FpdfSicaf
             $this->cell(0, 10, "Error:", 0, 1, 'C');
             $this->cell(0, 10, utf8Decode("No se encontró la foto del estudiante"),  0, 1, 'C');
             $this->SetFont('Arial', 'B', 10);
-            $this->cell(0, 10, utf8Decode( "Porfavor, resuba la Imagen o verifique para poder generar la tarjeta"), 0, 1, 'C');
+            $this->cell(0, 10, utf8Decode("Porfavor, resuba la Imagen o verifique para poder generar la tarjeta"), 0, 1, 'C');
 
-             $this->Output();
+            $this->Output();
             exit;
         }
+    }
+
+
+
+
+    public function tablaAsistencia($datos)
+    {
+        $this->imprimirEncabezado = false;
+        $this->setterDasher = false;
+
+        $this->AddPage("L", "Letter");
+
+        $this->SetMargins(15, 20, 15);
+
+
+
+        // $this->AddPage("P", "Letter");
+        $this->SetAutoPageBreak(true, 25);
+
+        $this->SetFont('Arial', 'B', 12);
+
+        // $this->Image(public_path('img/membretes/menbrete_horizontal.jpg'), 0, 0, 219, 280, 'JPG');
+
+        //color de borde gris claro
+
+
+        //cambiar color de texto
+        $this->SetTextColor(30, 90, 173);
+        //color de lineas de borde
+        $this->SetDrawColor(89, 184, 114);
+
+        $this->ln();
+
+        // $this->SetY(20);
+
+
+        $this->Cell(0, 7, utf8Decode("Reporte de asistencia del mes de {$datos["mes"]} - {$datos["anio"]}"), 0, 1, 'C');
+
+        $this->SetFont('Arial', '', 8);
+
+        $grupo= $datos["grupo"];
+
+        $this->MultiCell(250, 7, utf8Decode("{$grupo["nombre_categoria"]} - {$grupo["nombre_grupo"]}, sucursal:  {$grupo["nombre_sucursal"]}, horario: {$grupo["hora_inicio"]} - {$grupo["hora_fin"]}, dias: {$grupo["dia"]} "), 0, "C");
+
+        $this->SetFont('Arial', '', 6);
+
+        // $this->SetY(23);
+
+
+        $this->Cell(0, 5, utf8Decode("f. impresion: " . date("d/m/Y H:i:s")), 0, 1, 'R');
+
+
+
+        $listadoFechas = $this->generarFechasMesEstrenamiento($datos["grupo"], $datos["nroMes"], $datos["anio"]);
+        $cantidadFechas = count($listadoFechas);
+        $cantidadSemanas = ceil($cantidadFechas / count($this->generarDiasEntrenamiento($datos["grupo"])));
+
+        $this->ln();
+
+
+        $this->SetFont('Arial', '', 7);
+
+
+        $this->SetDash(.4, .6);
+
+        $porColumna = 200 / $cantidadFechas;
+
+        $columnasFechas = "";
+        for ($i = 0; $i < $cantidadFechas; $i++) {
+            $columnasFechas .= $porColumna . ",";
+        }
+
+        // return true;
+
+        // return var_dump($columnasFechas);
+
+        // border punteado
+
+        $tabla = new easyTable($this, '{60,' . $columnasFechas . '15,15,15}', 'width:300; align:R{LC}; border:1;border-color:#000;border-width:0.01;split-row:true;border-style:D;valign:M;');
+        // $tabla->SetSplitRows(true);
+        $this->SetTextColor(255, 255, 255);
+
+        $tabla->rowStyle('border:1;bgcolor:#59b872;valign:M;font-style:B;font-size:6;font-color:#fff;');
+
+        $tabla->easyCell(utf8Decode("Nombre Inscrito"), " align:C;font-style:B;rowspan:2");
+
+
+        for ($i = 1; $i <= $cantidadSemanas; $i++) {
+
+            $nroColumnas = $this->contarDiasSemana($listadoFechas, $i);
+
+            $tabla->easyCell(utf8Decode("Semana $i"), "colspan:{$nroColumnas};align:C;font-style:B");
+        }
+
+
+        $tabla->easyCell(utf8Decode("Asistencia"), " align:C;font-style:B;rowspan:2");
+        $tabla->easyCell(utf8Decode("Faltas"), " align:C;font-style:B;rowspan:2");
+        $tabla->easyCell(utf8Decode("Permisos"), " align:C;font-style:B;rowspan:2");
+
+        $tabla->printRow();
+
+
+
+        $this->SetTextColor(0, 0, 0);
+
+
+        $tabla->rowStyle('border:1;bgcolor:#59b872;valign:M;font-style:B;font-size:6;font-color:#fff;');
+
+        // $tabla->easyCell(utf8Decode("Nombre Inscrito"), " align:C;font-style:B");
+
+        foreach ($listadoFechas as $key => $fecha) {
+            $tabla->easyCell(utf8Decode($fecha["dia"] . " \n " . $fecha["nroDiaMensual"]), " align:C;font-style:B");
+        }
+
+        $tabla->printRow();
+
+
+        // $tabla->endTable(0);
+
+        foreach ($datos["asistencias"] as $llave => $fila) {
+            $tabla->rowStyle('border:1;bgcolor:#fff;valign:M;font-style:B;font-size:6;');
+
+            $tabla->easyCell(utf8Decode($fila["nombre"]. " ". $fila["paterno"]. " ".$fila["materno"]), " align:L;font-style:B");
+
+            $totalesAsistencias = ["A" => 0, "F" => 0, "P" => 0, "" => 0];
+
+            foreach ($listadoFechas as $key => $fecha) {
+
+                $asistencia = $this->extraerAsistencia($fila->asistencias, $fecha["fecha"]);
+                $tabla->easyCell(utf8Decode($asistencia), " align:C;font-style:B;font-color:".$this->coloresAsistenciaHexadecima[$asistencia]);
+
+                $totalesAsistencias[$asistencia]++;
+            }
+
+            $tabla->easyCell(utf8Decode($totalesAsistencias["A"]), " align:C;font-style:B");
+            $tabla->easyCell(utf8Decode($totalesAsistencias["F"]), " align:C;font-style:B");
+            $tabla->easyCell(utf8Decode($totalesAsistencias["P"]), " align:C;font-style:B");
+
+            $tabla->printRow();
+        }
+
+
+        $tabla->endTable(0);
+
+        return $this->Output();
+    }
+
+    public function extraerAsistencia($asistencias, $fecha)
+    {
+        $asistencias = json_decode($asistencias);
+        $asistencia = "F";
+
+
+        if ($fecha > date("Y-m-d")) {
+            return "";
+        }
+
+
+        foreach ($asistencias as $key => $item) {
+
+            if (!$item->fecha_asistencia) {
+                return $asistencia = "F";
+            }
+
+            if ($item->fecha_asistencia != $fecha) {
+                $asistencia = "F";
+            }
+
+            if ($item->fecha_asistencia == $fecha) {
+                if ($item->permiso == "1") {
+                    $asistencia = "P";
+                    return $asistencia;
+                }
+
+
+                $asistencia = "A";
+                return $asistencia;
+            }
+        }
+
+        return $asistencia;
+    }
+
+
+
+    public function generarDiasEntrenamiento($grupo)
+    {
+        $listadoDias = explode(",", $grupo->dia);
+
+        $listadoDias = array_map(function ($item) {
+            $item = str_replace("á", "a", $item);
+            return trim($item);
+        }, $listadoDias);
+
+        $listadoDiasObjeto = [];
+
+        foreach ($this->dias as $key => $diaSem) {
+
+            $diaSem = trim($diaSem);
+            if (in_array($diaSem, $listadoDias)) {
+                $listadoDiasObjeto[$key] = $diaSem;
+            }
+        }
+
+        if ($grupo->dia_extra) {
+
+            if (in_array($grupo->dia_extra, $listadoDias) == false) {
+
+                foreach ($this->dias as $key => $diaSem) {
+                    $diaSem = trim($diaSem);
+                    $diaExtra = str_replace("á", "a", trim($grupo->dia_extra));
+
+                    if ($diaSem == $diaExtra) {
+                        $listadoDiasObjeto[$key] = $diaExtra;
+                    }
+                }
+            }
+        }
+
+        return $listadoDiasObjeto;
+    }
+
+    public function generarFechasMesEstrenamiento($grupo, $mes, $anio)
+    {
+        $listadoDias = $this->generarDiasEntrenamiento($grupo);
+
+
+        $ultimoDia = cal_days_in_month(CAL_GREGORIAN, (int)$mes, $anio);
+
+
+
+        $diasMes = [];
+        for ($i = 1; $i <= $ultimoDia; $i++) {
+            $fecha = $anio . "-" . $mes . "-" . $i;
+            $diaSemana = date("w", strtotime($fecha));
+
+            $diaMensual = date("d", strtotime($fecha));
+
+            $nombreDia = $this->dias[$diaSemana];
+
+            if (in_array($nombreDia, $listadoDias)) {
+
+                $fechaReal = date("Y-m-d", strtotime($fecha));
+                $diasMes[] = [
+                    "nroDiaMensual" => $i,
+                    "diaSemana" => $diaSemana,
+                    "fecha" => $fechaReal,
+                    "dia" => $nombreDia,
+                    "diaMensual" => $diaMensual,
+                    "nroSemana" => $this->getWeekNumber($fechaReal),
+
+                ];
+            }
+        }
+
+        return $diasMes;
+    }
+
+
+
+    public function getWeekNumber($fecha)
+    {
+        $fechaEntrada = new \DateTime($fecha, new \DateTimeZone('America/La_Paz'));
+        $firstDayOfMonth = new \DateTime($fechaEntrada->format("Y-m-01"), new \DateTimeZone('America/La_Paz'));
+        $dayOfWeek = $firstDayOfMonth->format("w"); // Día de la semana del primer día del mes
+        $adjustedDate = $fechaEntrada->format("d") + $dayOfWeek - 1; // Ajustamos la fecha al inicio de la semana
+        return floor($adjustedDate / 7) + 1; // Calculamos la semana dentro del mes
+
+    }
+
+
+    public function contarDiasSemana($fechasMes, $nroSemana)
+    {
+        $contador = 0;
+
+        foreach ($fechasMes as $key => $fecha) {
+            if ($fecha["nroSemana"] == $nroSemana) {
+                $contador++;
+            }
+        }
+
+        return $contador;
+    }
+
+
+    public function reporteAsignacioness2($asignaciones)
+    {
+
+        $this->AddPage("P", "Letter");
+
+        $this->SetMargins(20, 20, 20);
+
+        $this->setterDasher = true;
+
+
+        // $this->AddPage("P", "Letter");
+        $this->SetAutoPageBreak(true, 25);
+
+        $this->SetFont('Arial', 'B', 12);
+
+        // $this->Image(public_path('img/membretes/menbrete_horizontal.jpg'), 0, 0, 219, 280, 'JPG');
+
+        //color de borde gris claro
+
+
+        //cambiar color de texto
+        $this->SetTextColor(30, 90, 173);
+        //color de lineas de borde
+        $this->SetDrawColor(146, 175, 213);
+
+        $this->ln();
+
+        $this->SetY(20);
+
+
+        $this->Cell(0, 10, utf8Decode("          Reporte de Asignaciones"), 0, 1, 'C');
+
+
+        $this->SetFont('Arial', '', 6);
+
+        $this->SetY(23);
+
+
+        $this->Cell(180, 10, utf8Decode("f. impresion: " . date("d/m/Y H:i:s")), 0, 1, 'R');
+
+
+
+        $this->ln(5);
+
+
+        $this->SetFont('Arial', '', 7);
+
+
+        $this->SetDash(.4, .6);
+
+
+
+
+
+
+        // border punteado
+        $tabla = new easyTable($this, '{10, 15, 20, 30,40,60,20}', 'width:300; align:R{LC}; border:1;border-color:#8aa5ca;border-width:0.01;split-row:true;border-style:D;valign:M;');
+        // $tabla->SetSplitRows(true);
+
+        $tabla->rowStyle('border:1;bgcolor:#b0c1d7;valign:M;font-style:B;font-size:7;');
+
+        $tabla->easyCell(utf8Decode("N°"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Cod. Asignacion"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Fecha Asignación"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Responsable"), " align:C;font-style:B");
+
+        $tabla->easyCell(utf8Decode("Detalles de Asignación"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Activos Asignados"), " align:C;font-style:B");
+        $tabla->easyCell(utf8Decode("Estado"), " align:C;font-style:B");
+
+
+        $tabla->printRow();
+        // $tabla->endTable(0);
+
+        // $tabla = new easyTable($this, '{10, 15, 20, 30,50,50,20}', 'width:300; align:R{LC}; border:1;border-color:#8aa5ca;border-width:0.01;split-row:true;border-style:D;valign:M;');
+
+
+        $contador = 1;
+        try {
+
+
+            foreach ($asignaciones as $asignacion) {
+
+
+
+                $activos = json_decode($asignacion->activos ?? "[]");
+                $rows = count($activos) > 0 ? count($activos) : 1;
+
+                // dd($activos, $rows);
+
+                $tabla->easyCell(utf8Decode($contador++), " align:C;rowspan:$rows");
+                $tabla->easyCell(utf8Decode($asignacion->cod_asignacion), " align:C;font-size:7;rowspan:$rows");
+                $tabla->easyCell(utf8Decode(date("d/m/Y", strtotime($asignacion->fecha_asignacion))), " align:C;rowspan:$rows");
+                $tabla->easyCell(utf8Decode($asignacion->nombre . " " . $asignacion->paterno . " " . $asignacion->materno . " (" . $asignacion->tipo_personal . ")"), " align:L;rowspan:$rows");
+                $tabla->easyCell(utf8Decode($asignacion->detalle_asignacion ?? "-"), " align:L;rowspan:$rows");
+
+                if (count($activos) > 0) {
+                    $cantidad_activos = $rows  - 1;
+                    foreach ($activos as $key => $item) {
+                        $borde = $cantidad_activos == $key ? "border:BR" : ($key == 0 ? "border:TR" : "border:R");
+                        $bgCelda = $key % 2 == 0 ? "" : "bgcolor:#f3f6f9;";
+
+                        $tabla->easyCell(utf8Decode(($key + 1) . ". " . $item->cuaf . ($item->cantidad_grupo ? "(" . $item->nro_correlativo_grupo . "/" . $item->nro_correlativo_grupo . ")" : "")), " align:L;font-size:7;$bgCelda" . $borde);
+                        $tabla->easyCell(utf8Decode($item->estado_actual), " align:L;font-size:7;$bgCelda" . $borde);
+                        $tabla->printRow();
+                    }
+                } else {
+
+                    $tabla->easyCell(utf8Decode("Sin Datos"), "align:L;font-size:7;colspan:2");
+                    $tabla->printRow();
+                }
+
+                // $this->CheckPageBreak($this->getY());
+
+            }
+        } catch (\Exception $e) {
+            // dd($e);
+        }
+
+        $tabla->endTable(0);
+
+
+
+        $this->SetFont('Arial', 'B', 8);
+
+        //crear nombre del archivo
+
+
+        $this->SetTitle("Reporte Aignaciones de Activos " . date("d-m-Y"));
+
+        return $this->Output();
     }
 }

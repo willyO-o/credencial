@@ -23,6 +23,8 @@ class GrupoEntrenamientoController extends Controller
         $gestiones = DB::table('weps_gestion')->orderBy('gestion', 'desc')->get();
 
         return view('admin.academia.indexGrupoEntrenamiento')->with('dias', $dias)->with('gestiones', $gestiones);
+
+
     }
 
     /**
@@ -385,5 +387,29 @@ class GrupoEntrenamientoController extends Controller
             'success' => true,
             'datos' => $data,
         ]);
+    }
+
+
+    public function getGruposEntrenamiento()
+    {
+        $data = GrupoEntrenamiento::join('weps_categoria as c', 'c.id_categoria', 'weps_grupo_entrenamiento.id_categoria')
+            ->join('weps_persona  as p', 'p.id_persona', 'weps_grupo_entrenamiento.id_entrenador')
+            ->join('weps_sucursal as s', 's.id_sucursal', 'weps_grupo_entrenamiento.id_sucursal_fk')
+            ->select('weps_grupo_entrenamiento.*', 'c.nombre_categoria', 'p.nombre', 'p.paterno','p.materno', 's.nombre_sucursal')
+            ->orderBy('id_grupo_entrenamiento', 'desc')
+            // ->where('weps_grupo_entrenamiento.estado_grupo', 'ACTIVO')
+            ->get();
+
+        return  response()->json($data);
+    }
+
+
+    public function getDiasEntrenamiento(Request $request)
+    {
+        $idGrupoEntrenamiento = $request->input('id_grupo_entrenamiento');
+
+        $data = GrupoEntrenamiento::getDiasEntrenamiento($idGrupoEntrenamiento);
+
+        return  response()->json($data);
     }
 }

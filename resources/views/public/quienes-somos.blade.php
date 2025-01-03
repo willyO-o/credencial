@@ -6,7 +6,7 @@
                     <!-- Heading Component-->
                     <article class="heading-component">
                         <div class="heading-component-inner">
-                            <h5 class="heading-component-title">Our History
+                            <h5 class="heading-component-title">Nuestra Historia
                             </h5>
                         </div>
                     </article>
@@ -18,9 +18,9 @@
                             <!-- Nav tabs-->
                             <ul class="nav nav-tabs">
                                 <li class="nav-item" role="presentation"><a class="nav-link active" href="#tabs-1-1"
-                                        data-bs-toggle="tab"><span>2021-{{ date('Y') }}</span></a></li>
+                                        data-bs-toggle="tab"><span>2020-{{ date('Y') }}</span></a></li>
                                 <li class="nav-item" role="presentation"><a class="nav-link" href="#tabs-1-2"
-                                        data-bs-toggle="tab"><span> 2001-2012</span></a></li>
+                                        style="display:none" data-bs-toggle="tab"><span> 2001-2012</span></a></li>
                             </ul>
                             <button class="button button-nav button-next" data-nav-next=""><span
                                     class="icon mdi mdi-chevron-right"></span></button>
@@ -34,27 +34,36 @@
                                             <h2>2021-{{ date('Y') }}</h2>
                                             <h4> Fundado el 14 de diciembre de 2020 </h4>
                                             <p>
-                                                Atletico has a rich history of success in the World Cup. The team has
-                                                appeared in the tournament 10 times and has won the tournament 3 times. The
-                                                team has also finished as runners-up twice and has reached the semifinals
-                                                on three other occasions. Atletico has also won the Copa America 15 times,
-                                                the most of any team. The team has also won the CONCACAF Gold Cup 6 times.
+                                                Nuevas Estrellas es una academia de fútbol fundada el 14 de diciembre de
+                                                2020, inspirada en el legado y pasión de Ramiro Ticona, un referente del
+                                                fútbol local que dedicó su vida a promover el deporte como herramienta de
+                                                transformación social. Nuestro nombre rinde homenaje a su compromiso y
+                                                visión, buscando formar no solo jugadores talentosos, sino también personas
+                                                íntegras y líderes dentro y fuera de la cancha.
                                             </p>
-                                            <p>For the 2014 World Cup, the team was drawn into Group G, along with Ghana,
-                                                Germany, and Portugal. We took revenge on the Ghanaians, winning 2–1. Then
-                                                we tied our second group game against Portugal 2–2. In the final game of the
-                                                group stage, Atletico fell to Germany 1–0, but moved on to the knockout
-                                                stage on goal difference. We still continue improving our soccer techniques
-                                                today.</p>
+                                            <p>En Nuevas Estrellas, creemos que cada niño y joven tiene el potencial de
+                                                brillar. Ofrecemos un programa de formación integral que combina técnicas
+                                                modernas de entrenamiento con valores fundamentales como el respeto, la
+                                                disciplina y el trabajo en equipo.</p>
+                                            <p>
+                                                Nuestro objetivo es ser una cuna de talentos que impulse a futuras
+                                                generaciones a alcanzar sus sueños deportivos, fomentando al mismo tiempo el
+                                                amor por el deporte y una vida saludable. Únete a nosotros y sé parte de
+                                                esta gran familia donde las estrellas no nacen, se forman.
+                                            </p>
                                         </div>
                                         <div class="col-lg-6">
                                             <!-- Owl Carousel-->
                                             <div class="owl-carousel owl-carousel-dots-modern" data-items="1"
                                                 data-dots="true" data-nav="false" data-stage-padding="0" data-loop="false"
-                                                data-margin="0" data-mouse-drag="false"><img
-                                                    src="images/about-us-1-529x350.jpg" alt="" width="529"
-                                                    height="350"><img src="images/about-us-2-529x350.jpg" alt=""
-                                                    width="529" height="350"><img src="images/about-us-3-529x350.jpg"
+                                                data-margin="0" data-mouse-drag="false">
+                                                <img src="{{ url('/rt/gallery/photo_27_2024-02-13_15-33-25-1.jpg') }}"
+                                                    alt="" width="529" height="350">
+                                                <img src="{{ url('/rt/gallery/photo_2024-02-13_15-32-27.jpg') }}"
+                                                    alt="" width="529" height="350">
+                                                <img src="{{ url('/rt/gallery/photo_24_2024-02-13_15-33-25.jpg') }}"
+                                                    alt="" width="529" height="350">
+                                                <img src="{{ url('/rt/gallery/photo_21_2024-02-13_15-33-25.jpg') }}"
                                                     alt="" width="529" height="350">
                                             </div>
                                         </div>
@@ -65,11 +74,25 @@
                                         <div class="col-6 col-md-3">
                                             <div class="thumbnail-minimal">
                                                 <div class="thumbnail-minimal-figure"><img
-                                                        src="images/thumbnail-minimal-1-67x147.png" alt=""
-                                                        width="67" height="147">
+                                                        src="{{ url('/rt/gallery/photo_8_2024-02-13_15-33-25-1.JPG') }}"
+                                                        alt="" width="67" height="147">
                                                 </div>
                                                 <div class="thumbnail-minimal-title">
-                                                    <p>European Cups</p>
+                                                    <p>Técnica</p>
+                                                </div>
+                                                <div class="thumbnail-minimal-counter">
+                                                    <h2>1</h2>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-3">
+                                            <div class="thumbnail-minimal">
+                                                <div class="thumbnail-minimal-figure"><img
+                                                        src="{{ url('/rt/gallery/photo_2_2024-02-13_15-33-13-1.jpg') }}"
+                                                        alt="" width="68" height="126">
+                                                </div>
+                                                <div class="thumbnail-minimal-title">
+                                                    <p>Táctica</p>
                                                 </div>
                                                 <div class="thumbnail-minimal-counter">
                                                     <h2>2</h2>
@@ -79,25 +102,11 @@
                                         <div class="col-6 col-md-3">
                                             <div class="thumbnail-minimal">
                                                 <div class="thumbnail-minimal-figure"><img
-                                                        src="images/thumbnail-minimal-2-68x126.png" alt=""
-                                                        width="68" height="126">
+                                                        src="{{ url('/rt/gallery/photo_6_2024-02-13_15-33-25-1.jpg') }}"
+                                                        alt="" width="73" height="135">
                                                 </div>
                                                 <div class="thumbnail-minimal-title">
-                                                    <p>FIFA World Cups</p>
-                                                </div>
-                                                <div class="thumbnail-minimal-counter">
-                                                    <h2>1</h2>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-6 col-md-3">
-                                            <div class="thumbnail-minimal">
-                                                <div class="thumbnail-minimal-figure"><img
-                                                        src="images/thumbnail-minimal-3-73x135.png" alt=""
-                                                        width="73" height="135">
-                                                </div>
-                                                <div class="thumbnail-minimal-title">
-                                                    <p>American Cups</p>
+                                                    <p>Preparación Física</p>
                                                 </div>
                                                 <div class="thumbnail-minimal-counter">
                                                     <h2>3</h2>
@@ -107,14 +116,14 @@
                                         <div class="col-6 col-md-3">
                                             <div class="thumbnail-minimal">
                                                 <div class="thumbnail-minimal-figure"><img
-                                                        src="images/thumbnail-minimal-4-68x126.png" alt=""
-                                                        width="68" height="126">
+                                                        src="{{ url('/rt/gallery/photo_15_2024-02-13_15-33-25-1.jpg') }}"
+                                                        alt="" width="68" height="126">
                                                 </div>
                                                 <div class="thumbnail-minimal-title">
-                                                    <p>International Cups</p>
+                                                    <p>Preparación Psicológica</p>
                                                 </div>
                                                 <div class="thumbnail-minimal-counter">
-                                                    <h2>1</h2>
+                                                    <h2>4</h2>
                                                 </div>
                                             </div>
                                         </div>
@@ -142,11 +151,9 @@
                                             <div class="owl-carousel owl-carousel-dots-modern" data-items="1"
                                                 data-dots="true" data-nav="false" data-stage-padding="0"
                                                 data-loop="false" data-margin="0" data-mouse-drag="false"><img
-                                                    src="images/about-us-1-529x350.jpg" alt="" width="529"
-                                                    height="350"><img src="images/about-us-2-529x350.jpg"
-                                                    alt="" width="529" height="350"><img
-                                                    src="images/about-us-3-529x350.jpg" alt="" width="529"
-                                                    height="350">
+                                                    src="" alt="" width="529" height="350"><img
+                                                    src="" alt="" width="529" height="350"><img
+                                                    src="" alt="" width="529" height="350">
                                             </div>
                                         </div>
                                     </div>
@@ -155,8 +162,7 @@
                                     <div class="row row-30">
                                         <div class="col-6 col-md-3">
                                             <div class="thumbnail-minimal">
-                                                <div class="thumbnail-minimal-figure"><img
-                                                        src="images/thumbnail-minimal-1-67x147.png" alt=""
+                                                <div class="thumbnail-minimal-figure"><img src="" alt=""
                                                         width="67" height="147">
                                                 </div>
                                                 <div class="thumbnail-minimal-title">
@@ -169,8 +175,7 @@
                                         </div>
                                         <div class="col-6 col-md-3">
                                             <div class="thumbnail-minimal">
-                                                <div class="thumbnail-minimal-figure"><img
-                                                        src="images/thumbnail-minimal-2-68x126.png" alt=""
+                                                <div class="thumbnail-minimal-figure"><img src="" alt=""
                                                         width="68" height="126">
                                                 </div>
                                                 <div class="thumbnail-minimal-title">
@@ -183,8 +188,7 @@
                                         </div>
                                         <div class="col-6 col-md-3">
                                             <div class="thumbnail-minimal">
-                                                <div class="thumbnail-minimal-figure"><img
-                                                        src="images/thumbnail-minimal-3-73x135.png" alt=""
+                                                <div class="thumbnail-minimal-figure"><img src="" alt=""
                                                         width="73" height="135">
                                                 </div>
                                                 <div class="thumbnail-minimal-title">
@@ -197,8 +201,7 @@
                                         </div>
                                         <div class="col-6 col-md-3">
                                             <div class="thumbnail-minimal">
-                                                <div class="thumbnail-minimal-figure"><img
-                                                        src="images/thumbnail-minimal-4-68x126.png" alt=""
+                                                <div class="thumbnail-minimal-figure"><img src="" alt=""
                                                         width="68" height="126">
                                                 </div>
                                                 <div class="thumbnail-minimal-title">

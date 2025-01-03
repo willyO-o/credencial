@@ -244,4 +244,52 @@ class Inscripcion extends Model implements Auditable
         return $query;
 
     }
+
+
+    public static function getAsistenciasGrupo($idGrupoEntrenamiento, $mes, $anio)
+    {
+        return Inscripcion::join('weps_persona as p', 'p.id_persona', '=', 'weps_inscripcion.id_persona')
+        ->leftJoin('weps_asistencia as a', function ($join) use ($mes, $anio) {
+            $join->on('a.id_inscripcion_fk', '=', 'weps_inscripcion.id_inscripcion')
+                ->whereRaw('MONTH(a.fecha_asistencia) = ?', [$mes])
+                ->whereRaw('YEAR(a.fecha_asistencia) = ?', [$anio]);
+        })
+        ->select(
+            'weps_inscripcion.id_grupo_entrenamiento',
+            'weps_inscripcion.id_persona',
+            'weps_inscripcion.id_inscripcion',
+            'p.nombre',
+            'p.paterno',
+            'p.materno',
+            'estado_inscripcion',
+        )
+        // Agrupar en un objeto de array las asistencias en orden ascendente por fecha
+        ->selectRaw('
+                JSON_ARRAYAGG(
+                    JSON_OBJECT(
+                        "id_asistencia", a.id_asistencia,
+                        "fecha_asistencia", a.fecha_asistencia,
+                        "ingreso", a.ingreso,
+                        "salida", a.salida,
+                        "estado_asistencia", a.estado_asistencia,
+                        "permiso", a.permiso
+                    )
+                ) as asistencias
+            ')
+        ->groupBy([
+            'weps_inscripcion.id_grupo_entrenamiento',
+            'weps_inscripcion.id_persona',
+            'weps_inscripcion.id_inscripcion',
+            'p.nombre',
+            'p.paterno',
+            'p.materno',
+            'estado_inscripcion'
+        ])
+        ->where('weps_inscripcion.id_grupo_entrenamiento', $idGrupoEntrenamiento)
+        ->orderBy('a.fecha_asistencia', 'asc')
+        ->orderBy('p.nombre', 'asc')
+        ->get();
+
+
+    }
 }

@@ -107,6 +107,8 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin' ,
 
     Route::resource('asistencia', 'AsistenciaController');
 
+    Route::get('/asistencia-pdf', 'PdfController@asistencia')->name('asistencia.estudiante');
+
     Route::get('/marcar-asistencia', 'AsistenciaController@indexMarcado')->name('asistencia.marcado');
 
     Route::post('/asistencia-estudiante', 'AsistenciaController@asistenciaEstudiante')->name('asistencia.estudiante');
@@ -115,6 +117,13 @@ Route::group(['prefix' => 'admin', 'namespace' => 'App\Http\Controllers\Admin' ,
 
     Route::post('/asistencia-estudiante-listar', 'AsistenciaController@getListaAsistencias')->name('asistencia.estudiante.listar');
 
+
+
+    Route::get('/listar-grupos-entrenamiento','GrupoEntrenamientoController@getGruposEntrenamiento')->name('listar.grupos.entrenamiento');
+
+
+    Route::get('/buscar-estudiante','PersonaController@buscarEstudiante')->name('buscar.estudiante');
+    Route::get('/listar-dias-entrenamiento-grupo','GrupoEntrenamientoController@getDiasEntrenamiento')->name('listar-dias-entrenamiento');
 });
 
 

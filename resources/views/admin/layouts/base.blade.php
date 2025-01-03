@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="{{ url('/admin/css/app-0143830c.css') }}">
 
 
-    {{-- @vite(['resources/sass/app.scss']) --}}
+    @vite(['resources/sass/app.scss'])
 
 
 
@@ -104,7 +104,7 @@
     <script src="{{ url('/assets/js/app.js') }}"></script>
 
 
-    {{-- @vite(['resources/js/app.js']) --}}
+    @vite(['resources/js/app.js'])
 
 </body>
 

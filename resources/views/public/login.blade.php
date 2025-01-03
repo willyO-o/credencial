@@ -26,7 +26,7 @@
                                 </div>
                                 <div class="form-wrap">
                                     <img src="{{ route('captcha') }}" class="img-fluid" id="captchaImg" alt="">
-                                    <button type="button" class="btn btn-primary" id="refreshCaptcha" data-bs-toggle="tooltip" data-bs-placement="top" title="Recargar Imagen de Captcha">
+                                    <button type="button" class="btn btn-primary" id="refreshCaptcha" data-bs-toggle="tooltip" data-bs-placement="top" tabindex="-1" title="Recargar Imagen de Captcha">
                                         <i class="fa fa-refresh"></i>
                                     </button>
 
@@ -83,6 +83,6 @@
 @section('js')
 
 
-<script src="{{ url("js/public/login.js")}}"></script>s
+<script src="{{ url("js/public/login.js")}}"></script>
 
 @endsection

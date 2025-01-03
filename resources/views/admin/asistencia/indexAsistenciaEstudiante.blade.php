@@ -7,15 +7,15 @@
                 <div class="card-header">
                     <div class="row py-2">
 
-                        <div class="col-md-6">
+                        <div class="col-md-4 d-none">
                             <div class="search-box">
                                 <input type="search" class="form-control"
                                     placeholder="Buscar Nro. Inscripción, nombre o C.I." id="inputBuscarPersona">
                                 <i class="ri-search-line search-icon"></i>
                             </div>
                         </div>
-                        <div class="col-md-2">
-                            <select class="form-select" id="filtroSelectTipoPersona">
+                        <div class="col-md-6">
+                            <select class="form-select" id="filtroGrupoEntrenamiento">
                                 <option value="">Todos</option>
 
                             </select>
@@ -23,33 +23,38 @@
 
 
                         <div class="col-md-2">
-                            <select class="form-select" id="filtroEstadoPersona">
-                                <option value="">Todos</option>
 
-                            </select>
+                            <div class="input-group">
+                                <input type="hidden" id="filtroMes" class=' form-control' type="text" value="{{date("d/m/Y")}}" />
+                                <input id="selectorMes" class="form-control" type="text" value=""  readonly/>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <button type="button" class="btn btn-danger" id="btnGenerarPDF">
+                                <i class=" bx bxs-file-pdf"></i>
+                                PDF
+                            </button>
+
                         </div>
 
                     </div>
 
-                    <div id="contadorListaPersonal"></div>
 
                 </div>
                 <div class="card-body ">
                     <div>
-                        <div class="table-responsive table-card  overflow-auto scroll-style" style="height: 65vh;"
+                        <div class="table-responsive table-card  overflow-auto scroll-style" "
                             id="containerListaAsistencia">
-                            <table class="table align-middle table-bordered border-primary table-sm  mb-0" id="tablaAsistencia">
-                                <thead class="table-light sticky-top top-0 z-index-10 ">
+                            <table class="table align-middle table-bordered border-dark table-sm  mb-0 text-center table-hover" id="tablaAsistencia">
+                                <thead class="table-light  ">
                                     <tr>
-                                        <th data-sort="nombre" scope="col">Nro. </th>
-                                        <th data-sort="nombre" scope="col">Estudiante</th>
-                                        <th data-sort="celular" scope="col">Fecha Inicio/Fin</th>
+                                        <th >Nombre </th>
+                                        <th >Mes </th>
 
                                     </tr>
                                 </thead>
-                                <tbody class="small" id="tbodyEstudiantesAsistencia">
 
-                                </tbody>
                                 <tr>
                                     <td colspan="100%" class="text-center py-4" id="loadingPersonal">
                                     </td>
@@ -84,6 +89,17 @@
     {{-- <link href="{{ url('assets/libs/sweetalert2/sweetalert2.min.css') }}" rel="stylesheet" type="text/css" /> --}}
     <link rel="stylesheet" href="{{ url('/assets/libs/glightbox/css/glightbox.min.css') }}">
     <link rel="stylesheet" href="{{ url('/css/croppie_2.6.5_croppie.min.css') }}">
+
+    <link rel="stylesheet" href="{{ url('/css/jquery-ui.css') }}">
+    <link rel="stylesheet" href="{{ url('/css/MonthPicker.min.css') }}">
+    <style>
+        .table-excel2 {
+            background-color: #34a853d1 !important;
+            color: white;
+
+
+        }
+    </style>
 @endsection
 
 @section('breadcrumb')
@@ -100,6 +116,7 @@
 @endsection
 
 @section('js')
+
     <!-- list.js min js -->
     {{-- <script src="{{ url('assets/libs/list.js/list.min.js') }}"></script> --}}
     {{-- <script src="{{ url('assets/libs/list.pagination.js/list.pagination.min.js') }}"></script> --}}
@@ -107,6 +124,12 @@
 
     <script src="{{ url('/assets/libs/glightbox/js/glightbox.min.js') }}"></script>
     <script src="{{ url('/js/plugins/croppie_2.6.5_croppie.min.js') }}"></script>
+    <script src="{{ url('/js/plugins/jquery-ui.js') }}"></script>
+
+
+    <script src="{{ url('/js/plugins/MonthPicker.min.js') }}"></script>
+
+    <script src="{{ url('/admin/js/asistencia/indexAsistenciaEstudiante.js') }}"></script>
 
     {{-- <script src="{{ url('/admin/js/inscripcion/indexInscripcion.js') }}"></script> --}}
 

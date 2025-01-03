@@ -4,7 +4,7 @@ $(function () {
 
 
 
-    window.processError = function (jqXHR) {
+    window.processError = function (jqXHR, element= null) {
 
         // console.log(jqXHR);
 
@@ -16,6 +16,11 @@ $(function () {
                 html: html,
                 icon: 'error',
                 confirmButtonText: 'Aceptar',
+            })
+            .then((result) => {
+                if(element){
+                    element.resume();
+                }
             })
         }
 
@@ -240,6 +245,9 @@ $(function () {
         }
         if (formato == 'fh') {
             fechaFormateada = `${diaFormateado} ${mes}, ${año} - ${horaFormateada}:${minutoFormateado} ${ampm}`;
+        }
+        if (formato == 'h') {
+            fechaFormateada = `${horaFormateada}:${minutoFormateado} ${ampm}`;
         }
 
         return fechaFormateada;

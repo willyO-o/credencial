@@ -148,4 +148,30 @@ class GrupoEntrenamiento extends Model implements Auditable
 
         return $query;
     }
+
+
+
+    public static function getGrupoEntrenamiento($idGrupoEntrenamiento)
+    {
+        return GrupoEntrenamiento::join('weps_categoria as c', 'c.id_categoria', 'weps_grupo_entrenamiento.id_categoria')
+            ->join('weps_persona  as p', 'p.id_persona', 'weps_grupo_entrenamiento.id_entrenador')
+            ->join('weps_sucursal as s', 's.id_sucursal', 'weps_grupo_entrenamiento.id_sucursal_fk')
+            ->select('weps_grupo_entrenamiento.*', 'c.nombre_categoria', 'p.nombre', 'p.paterno','p.materno', 's.nombre_sucursal')
+            ->orderBy('id_grupo_entrenamiento', 'desc')
+            ->where('id_grupo_entrenamiento', $idGrupoEntrenamiento)
+            ->get();
+    }
+
+
+    public static function getDiasEntrenamiento($idGrupoEntrenamiento)
+    {
+
+        return DB::table('weps_dia_grupo_entrenamiento as dge')
+            ->selectRaw('dge.*, dge.id_dia_fk, dge.es_dia_extra, d.nombre_dia')
+            ->join('weps_dia as d', 'd.id_dia', '=', 'dge.id_dia_fk')
+            ->where('dge.id_grupo_entrenamiento_fk', $idGrupoEntrenamiento)
+            ->orderBy('dge.id_dia_fk', 'asc')
+            ->get();
+    }
+
 }

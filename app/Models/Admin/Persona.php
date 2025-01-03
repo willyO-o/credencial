@@ -192,4 +192,35 @@ class Persona extends Model implements Auditable
 
         return $query;
     }
+
+
+    public static function buscarEstudiante($filtros)
+    {
+        $search = $filtros['search'] ?? '';
+
+        $search = convMayuscula(str_replace(' ', '%', $search));
+
+
+        $query = DB::table('weps_persona as p')
+            ->selectRaw("i.id_inscripcion as id,concat(numero,', ',nombre,' ',COALESCE(paterno,''),' ',COALESCE(materno,''),', C.I.: ',COALESCE(numero_documento,'')) as text, i.id_grupo_entrenamiento,p.foto")
+            ->join('weps_inscripcion as i', 'i.id_persona', '=', 'p.id_persona')
+            ->join('weps_grupo_entrenamiento as ge', 'ge.id_grupo_entrenamiento', '=', 'i.id_grupo_entrenamiento')
+            ->join('weps_sucursal as s', 's.id_sucursal', '=', 'ge.id_sucursal_fk')
+            ->orderBy('i.id_inscripcion', 'desc')
+            ->where('id_tipo_persona_fk','=', 1)
+            ->where('i.estado_inscripcion', '!=', 'RETIRADO')
+            ->limit(15);
+
+
+        $query->where(function ($query) use ($search) {
+            $query->whereRaw("concat(nombre,' ',COALESCE(paterno,''),' ',COALESCE(materno,''),' ',numero_documento) LIKE ?", ["%$search%"])
+                ->orWhereRaw("concat(COALESCE(paterno,''),' ',COALESCE(materno,''),' ',nombre,' ',numero_documento) LIKE ?", ["%$search%"])
+                ->orWhereRaw("concat(nombre,' ',COALESCE(materno,''),' ',COALESCE(paterno,''),' ',numero_documento) LIKE ?", ["%$search%"])
+                ->orWhereRaw("concat(nombre,' ',COALESCE(materno,''),' ',COALESCE(paterno,''),' ',numero) LIKE ?", ["%$search%"])
+                ->orWhereRaw("concat(numero,' ',COALESCE(paterno,''),' ',nombre,' ',COALESCE(materno,'')) LIKE ?", ["%$search%"])
+                ->orWhereRaw("concat(numero_documento,' ',COALESCE(paterno,''),' ',nombre,' ',COALESCE(materno,'')) LIKE ?", ["%$search%"]);
+        });
+
+        return $query;
+    }
 }

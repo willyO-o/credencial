@@ -172,7 +172,7 @@ return [
         App\Providers\RouteServiceProvider::class,
 
         OwenIt\Auditing\AuditingServiceProvider::class,
-        
+
     ])->toArray(),
 
     /*
@@ -193,7 +193,7 @@ return [
     'constants'=>[
         'name'=>'RT',
         'full_name'=>'ACADEMIA DE FÚTBOL RAMIRO TICONA',
-        'version'=>'1.0.0',
+        'version'=>'1.0.4',
         'colaborator1'=>'Ariel Ticona Vargas',
         'colaborator2'=>'Willy Marcos Chana Tito',
         'colaborator3'=>'Walter Emilio Paco Siles',

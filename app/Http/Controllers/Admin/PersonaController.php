@@ -258,4 +258,15 @@ class PersonaController extends Controller
     }
 
 
+
+
+    public function buscarEstudiante(Request $request)
+    {
+        $list = Persona::buscarEstudiante($request->all())->get();
+
+        return response()->json($list);
+
+    }
+
+
 }
