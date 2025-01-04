@@ -275,7 +275,7 @@
     <script src="{{ url('/assets/libs/glightbox/js/glightbox.min.js') }}"></script>
     <script src="{{ url('/js/plugins/croppie_2.6.5_croppie.min.js') }}"></script>
 
-    <script src="{{ url('/admin/js/asistencia/indexMarcadoAsistencia.js') }}"></script>
+    <script src="{{ url('/admin/js/asistencia/indexMarcadoAsistencias.js?v='.config('app.constants.version') ) }}"></script>
 
     <!-- Sweet Alerts js -->
 @endsection

@@ -15,7 +15,7 @@
     <link rel="dns-prefetch" href="//fonts.bunny.net">
 
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
-    <link rel="shortcut icon" href="{{ url('psg.ico') }}">
+    <link rel="shortcut icon" href="{{ url('favicon.ico') }}">
 
     @include('admin.layouts.head-css')
 

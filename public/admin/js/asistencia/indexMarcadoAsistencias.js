@@ -2,6 +2,7 @@ $(function () {
     "use strict";
 
 
+    console.log("probando :)");
 
     var start = moment().subtract(29, 'days');
     var end = moment();
