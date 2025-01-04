@@ -203,7 +203,7 @@ class Inscripcion extends Model implements Auditable
 
         $query = DB::table('weps_inscripcion as i')
             ->selectRaw("id_inscripcion,  i.id_grupo_entrenamiento, tipo_inscripcion, fecha_inicio, i.fecha_fin, fecha_registro, i.descripcion,
-                i.observacion, estado_inscripcion, monto_inscripcion, codigo, numero, correlativo_gestion, i.id_sucursal_fk, turno,dia,
+                i.observacion, estado_inscripcion, monto_inscripcion, codigo, numero, correlativo_gestion, i.id_sucursal_fk, turno,dia,dia_extra,
                 p.id_persona,numero_documento, nombre, paterno,materno, genero,fecha_nacimiento,foto,celular,
                 nombre_grupo, nombre_categoria, nombre_sucursal,gestion , correo, direccion, lugar_nacimiento, estado_persona, apoderado,  i.created_at, i.updated_at,id_tipo_persona_fk,tipo_persona")
             ->join('weps_persona as p', 'p.id_persona', '=', 'i.id_persona')

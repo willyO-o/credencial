@@ -14464,6 +14464,22 @@ html .page .text-secondary {
 	color: #f05c5c;
 }
 
+html .page .text-success {
+	color: #198754;
+}
+
+html .page .text-warning {
+	color: #ffa04c;
+}
+
+html .page .text-danger {
+	color: #fd6565;
+}
+
+html .page .text-info {
+	color: #28c0e1;
+}
+
 /*
 *
 * Offsets

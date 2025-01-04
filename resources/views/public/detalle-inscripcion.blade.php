@@ -1,11 +1,12 @@
 @section('content')
     <!-- Privacy Policy-->
 
-    @php
 
-    @endphp
 
     <section class="section section-md bg-default">
+        <input type="hidden" id="idInscripcion" value="{{ $inscripcion->id_inscripcion }}">
+        <input type="hidden" id="fechaInicio" value="{{ $inscripcion->fecha_inicio }}">
+        <input type="hidden" id="idGrupo" value="{{ $inscripcion->id_grupo_entrenamiento }}">
         <div class="container">
 
             <div class="row">
@@ -16,9 +17,8 @@
                         <div class="group-md">
                             <!-- Player Voting Item-->
                             <div class="player-voting-item">
-                                <div class="player-voting-item-figure"><img
-                                        src="{{ url('storage/'.$inscripcion->foto) }}" alt="Foto no  encontrada" width="160"
-                                        height="152">
+                                <div class="player-voting-item-figure"><img src="{{ url('storage/' . $inscripcion->foto) }}"
+                                        alt="Foto no  encontrada" width="160" height="152">
                                     <div class="player-number">
                                         <p>
                                             <span class="material-icons-star"></span>
@@ -184,18 +184,19 @@
                     <li class="nav-item" role="tab" aria-selected="false" tabindex="-1">
                         <a class="nav-link py-3 show active" href="#tabs-pagos" data-bs-toggle="tab" aria-selected="true"
                             role="tab">
-                            Resumen de Pagos
-                        </a>
-                    </li>
-                    <li class="nav-item d-none" role="tab" aria-selected="false" tabindex="-1">
-                        <a class="nav-link py-3" href="#tabs-asistencia" data-bs-toggle="tab" aria-selected="false" role="tab"
-                            tabindex="-1">
                             Control de Asistencia
                         </a>
                     </li>
+                    <li class="nav-item" role="tab" aria-selected="false" tabindex="-1">
+                        <a class="nav-link py-3" href="#tabs-asistencia" data-bs-toggle="tab" aria-selected="false"
+                            role="tab" tabindex="-1">
+                            Resumen de Pagos
+
+                        </a>
+                    </li>
                     <li class="nav-item d-none" role="tab" aria-selected="false" tabindex="-1">
-                        <a class="nav-link py-3" href="#tabs-valoracion" data-bs-toggle="tab" aria-selected="false" role="tab"
-                            tabindex="-1">
+                        <a class="nav-link py-3" href="#tabs-valoracion" data-bs-toggle="tab" aria-selected="false"
+                            role="tab" tabindex="-1">
                             Valoración Física
                         </a>
                     </li>
@@ -203,6 +204,34 @@
                 <!-- Tab panes-->
                 <div class="tab-content">
                     <div class="tab-pane fade active show" id="tabs-pagos" role="tabpanel">
+
+
+                                <h5 class="text-center">Tabla de Resumen de Asistencias del Inscrito</h5>
+                                <p class="text-center">
+                                    Dias de entrenamiento : {{ $inscripcion->dia }}
+                                    @if($inscripcion->dia_extra)
+                                    , {{ $inscripcion->dia_extra }}
+                                    @endif
+                                </p>
+                                <p class="text-center">
+                                    <small>
+                                        <b>Nota:</b> Las celdas en blanco son los días que no corresponde a los días de entrenamiento
+
+                                    </small>
+                                </p>
+
+                        <div class="table-responsive mt-2">
+                            <table class="table table-sm table-bordered text-center" id="tabla-asistencias">
+
+
+                            </table>
+                        </div>
+
+
+
+                    </div>
+                    <div class="tab-pane fade" id="tabs-asistencia" role="tabpanel">
+
 
                         <div class="table-responsive " style="height: 400px">
                             <table class="table  table-sm">
@@ -232,7 +261,8 @@
 
                                     @if (count($pagos) == 0)
                                         <tr>
-                                            <td colspan="100%" class="text-center text-danger p-5">No se encontraron registros</td>
+                                            <td colspan="100%" class="text-center text-danger p-5">No se encontraron
+                                                registros</td>
                                         </tr>
                                     @endif
 
@@ -240,67 +270,7 @@
                             </table>
                         </div>
 
-                    </div>
-                    <div class="tab-pane fade" id="tabs-asistencia" role="tabpanel">
-                        <!-- Product comment-->
-                        <div class="product-comment">
-                            <div class="product-comment-aside"><img class="img-circle" src="images/shop/thumb-1.jpg"
-                                    width="66" height="66" alt=""></div>
-                            <div class="product-comment-main">
-                                <div class="product-comment-main-header">
-                                    <div class="product-comment-title heading-5"><span>Emma peterson</span></div>
-                                    <div class="product-comment-time"><span>2 days ago</span></div>
-                                    <ul class="product-comment-rating">
-                                        <li><span class="material-icons-star"></span></li>
-                                        <li><span class="material-icons-star"></span></li>
-                                        <li><span class="material-icons-star"></span></li>
-                                        <li><span class="material-icons-star"></span></li>
-                                        <li><span class="material-icons-star_half"></span></li>
-                                    </ul>
-                                </div>
-                                <div class="product-comment-main-footer">
-                                    <p>The product you delivered me has surpassed all my expectations. The item is one of
-                                        the best,
-                                        all-purpose items ever crafted. I love everything about my purchase. I have had a
-                                        lot of
-                                        such kind of items in my life, so it’s easy for me to compare and write this
-                                        positive
-                                        feedback. Reliable, secure, quirky, easy to clean in and out. My kinda stuff. I
-                                        purchased
-                                        it, used privately, nothing's gone wrong with it, it’s pretty easy to service
-                                        yourself.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Product comment-->
-                        <div class="product-comment">
-                            <div class="product-comment-aside"><img class="img-circle" src="images/shop/thumb-2.jpg"
-                                    width="66" height="66" alt=""></div>
-                            <div class="product-comment-main">
-                                <div class="product-comment-main-header">
-                                    <div class="product-comment-title heading-5"><span>Erika wood</span></div>
-                                    <div class="product-comment-time"><span>2 days ago</span></div>
-                                    <ul class="product-comment-rating">
-                                        <li><span class="material-icons-star"></span></li>
-                                        <li><span class="material-icons-star"></span></li>
-                                        <li><span class="material-icons-star"></span></li>
-                                        <li><span class="material-icons-star"></span></li>
-                                        <li><span class="material-icons-star_half"></span></li>
-                                    </ul>
-                                </div>
-                                <div class="product-comment-main-footer">
-                                    <p>This saves so much time! Don't know how I managed without it before. First time use
-                                        recently,
-                                        have now used the item several times - a great way to have instant results. Great
-                                        value,
-                                        easy to follow instructions. I read the reviews and was pleased to see such positive
-                                        reports
-                                        of this company. I checked the website, prices looked very good, I could get service
-                                        in my
-                                        area. The communication is top notch, and the service has been good.</p>
-                                </div>
-                            </div>
-                        </div>
+
                     </div>
                 </div>
             </div>
@@ -318,7 +288,8 @@
 @endsection
 
 @section('breadcrumb')
-    <section class="section parallax-container breadcrumbs-wrap" data-parallax-img="images/bg-breadcrumbs-1-1920x726.jpg">
+    {{-- <section class="section parallax-container breadcrumbs-wrap" data-parallax-img="/assets/images/bg-breadcrumbs-1-1920x726.jpg"> --}}
+    <section class="section parallax-container breadcrumbs-wrap" data-parallax-img="">
         <div class="parallax-content breadcrumbs-custom context-dark">
             <div class="container">
                 <h3 class="breadcrumbs-custom-title">Detalles de Inscripción</h3>
@@ -335,4 +306,5 @@
 @endsection
 
 @section('js')
+    <script src="{{url("/js/public/detalleInscripcion.js")}}"> </script>
 @endsection

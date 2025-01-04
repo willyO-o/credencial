@@ -4,7 +4,7 @@ $(function () {
 
 
 
-    window.processError = function (jqXHR, element= null) {
+    window.processError = function (jqXHR, element = null) {
 
         // console.log(jqXHR);
 
@@ -17,11 +17,11 @@ $(function () {
                 icon: 'error',
                 confirmButtonText: 'Aceptar',
             })
-            .then((result) => {
-                if(element){
-                    element.resume();
-                }
-            })
+                .then((result) => {
+                    if (element) {
+                        element.resume();
+                    }
+                })
         }
 
         if (jqXHR.status == 500) {
@@ -107,7 +107,7 @@ $(function () {
         // }).showToast();
 
 
-        const toast=Swal.mixin({
+        const toast = Swal.mixin({
             toast: true,
             position: position,
             showConfirmButton: false,
@@ -115,7 +115,7 @@ $(function () {
             timerProgressBar: true,
             customClass: {
                 popup: 'bg-light',
-                timerProgressBar: 'bg-'+type,
+                timerProgressBar: 'bg-' + type,
             },
             didOpen: (toast) => {
                 toast.addEventListener('mouseenter', Swal.stopTimer)
@@ -217,7 +217,7 @@ $(function () {
 
         // Asegurarse de que la fecha se interpreta como UTC
 
-        if (fecha == null || fecha == undefined || fecha == ''||fecha=='0000-00-00') {
+        if (fecha == null || fecha == undefined || fecha == '' || fecha == '0000-00-00') {
             return '';
         }
 
@@ -327,7 +327,7 @@ $(function () {
 
     window.numeroMonto = function (valor) {
 
-        if (valor == null || valor == undefined || valor == ''||valor==0) {
+        if (valor == null || valor == undefined || valor == '' || valor == 0) {
             return '0.00';
         }
 

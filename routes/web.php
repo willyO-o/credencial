@@ -27,6 +27,8 @@ Route::get('/galeria', [\App\Http\Controllers\PaginaWebController::class, 'galer
 
 Route::get('/detalle-inscripcion/{codigo}', [\App\Http\Controllers\PaginaWebController::class, 'detalleInscripcion'])->name('detalle-inscripcion');
 
+Route::post('/asistencias-inscripcion', [\App\Http\Controllers\PaginaWebController::class, 'asistenciasInscripcion'])->name('asistencias-inscripcion');
+
 
 Route::get('/velzon/{file?}', function (string $file = 'index') {
     return view('velzon.' . $file);

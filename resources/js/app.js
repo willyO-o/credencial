@@ -20,8 +20,10 @@ import './principal';
 
 // import  '../../public/admin/js/inicio';
 
-import '../../public/admin/js/asistencia/indexMarcadoAsistencia';
+// import '../../public/admin/js/asistencia/indexMarcadoAsistencia';
 // import '../../public/admin/js/asistencia/indexAsistenciaEstudiante';
+
+// import '../../public/js/public/detalleInscripcion';
 
 import '../css/app.css';
 

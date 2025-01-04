@@ -3,6 +3,8 @@ $(function () {
 
 
 
+    var start = moment().subtract(29, 'days');
+    var end = moment();
 
 
     let dataScroll = {
@@ -10,7 +12,11 @@ $(function () {
         'size': 15,
         'search': '',
         '_token': crfToken,
+        'fecha_inicio': start.format('YYYY-MM-DD'),
+        'fecha_fin': end.format('YYYY-MM-DD'),
+
     }
+
 
 
     let scrollGrupoEntrenamiento = $('#tbodyListaAsistencia').scrollPagination({
@@ -28,6 +34,67 @@ $(function () {
     });
 
 
+
+
+
+
+    function cb(start, end) {
+        $('#reportrange span').html(start.format('DD/MM/YYYY') + ' - ' + end.format('DD/MM/YYYY'));
+    }
+
+    $('#reportrange').daterangepicker({
+        startDate: start,
+        endDate: end,
+        ranges: {
+            'Hoy': [moment(), moment()],
+            'Ayer': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+            'Ultimos 7 Dias': [moment().subtract(6, 'days'), moment()],
+            'Ultimos 30 Dias': [moment().subtract(29, 'days'), moment()],
+            'Este Mes': [moment().startOf('month'), moment().endOf('month')],
+            'Mes Pasado': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            'Ultimos 3 Meses': [moment().subtract(3, 'month').startOf('month'), moment().endOf('month')],
+            'Este Año': [moment().startOf('year'), moment().endOf('year')],
+            'Año Pasado': [moment().subtract(1, 'year').startOf('year'), moment().subtract(1, 'year').endOf('year')],
+
+
+        },
+        locale: {
+            format: 'DD/MM/YYYY', // Formato de fecha
+            separator: " - ",
+            applyLabel: "Aplicar",
+            cancelLabel: "Cancelar",
+            fromLabel: "Desde",
+            toLabel: "Hasta",
+            customRangeLabel: "Rango Personalizado",
+            weekLabel: "Sem",
+            daysOfWeek: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sa"],
+            monthNames: [
+                "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+            ],
+            monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+            firstDay: 1,
+            cancelClass: "btn-danger",
+            applyClass: "btn-info",
+        },
+        language: 'es'
+    }, cb);
+
+    cb(start, end);
+
+
+    $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+
+        dataScroll.fecha_inicio = picker.startDate.format('YYYY-MM-DD');
+        dataScroll.fecha_fin = picker.endDate.format('YYYY-MM-DD');
+
+        scrollGrupoEntrenamiento.resetScrollPagination(getDataFilter());
+
+
+    });
+
+
+
     $("#filtroSucursal,#filtroCategoria")
         .on("change", function (e) {
             e.preventDefault();
@@ -38,7 +105,7 @@ $(function () {
 
 
     let timer = null;
-    $("#inputBuscarGrupo")
+    $("#buscarAsistencia")
         .on("input", function () {
 
             clearTimeout(timer);
@@ -54,10 +121,10 @@ $(function () {
     function getDataFilter() {
 
 
-        dataScroll.id_categoria = $("#filtroCategoria").val();
-        dataScroll.id_sucursal = $("#filtroSucursal").val();
+        // dataScroll.fecha_inicio = $("#filtroCategoria").val();
+        // dataScroll.fecha_fin = $("#filtroSucursal").val();
 
-        dataScroll.search = $("#inputBuscarGrupo").val();
+        dataScroll.search = $("#buscarAsistencia").val();
 
         return dataScroll;
     }
@@ -257,18 +324,18 @@ $(function () {
                         confirmButtonColor: '#3085d6',
                         confirmButtonText: 'Aceptar'
                     })
-                    .then((result) => {
-                        html5QrcodeScanner.resume();
-                    })
+                        .then((result) => {
+                            html5QrcodeScanner.resume();
+                        })
 
                 }
             })
             .fail(function (jqXHR) {
-                processError(jqXHR,html5QrcodeScanner);
+                processError(jqXHR, html5QrcodeScanner);
             })
-            // .always(function () {
-            //     html5QrcodeScanner.resume();
-            // })
+        // .always(function () {
+        //     html5QrcodeScanner.resume();
+        // })
 
 
     }

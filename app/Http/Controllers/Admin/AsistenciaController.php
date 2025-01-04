@@ -246,7 +246,9 @@ class AsistenciaController extends Controller
 
     public function getListaAsistencias(Request $request)
     {
-        $filtros = $request->input('filtros');
+
+        // return var_dump($request->all());
+        $filtros = $request->all();
         $limit = $request->input('size');
         $page = $request->input('page');
 

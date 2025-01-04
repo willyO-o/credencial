@@ -929,6 +929,8 @@ File: Main Js File
 			}else{
                 try {
                     currentPath = location.href;
+
+                    console.log(currentPath);
                     a = document.getElementById("navbar-nav").querySelector('[href="' + currentPath + '"]');
                     if (a) {
                         a.classList.add("active");

@@ -167,7 +167,7 @@ class GrupoEntrenamiento extends Model implements Auditable
     {
 
         return DB::table('weps_dia_grupo_entrenamiento as dge')
-            ->selectRaw('dge.*, dge.id_dia_fk, dge.es_dia_extra, d.nombre_dia')
+            ->selectRaw('dge.*, dge.id_dia_fk, dge.es_dia_extra, d.nombre_dia,d.dia_semanal')
             ->join('weps_dia as d', 'd.id_dia', '=', 'dge.id_dia_fk')
             ->where('dge.id_grupo_entrenamiento_fk', $idGrupoEntrenamiento)
             ->orderBy('dge.id_dia_fk', 'asc')

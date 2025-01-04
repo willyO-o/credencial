@@ -27,9 +27,24 @@
 
 
             <div class="card">
+                <div class="card-header row">
+                    <div class="col-9">
+                        <input type="search" class="form-control" id="buscarAsistencia"
+                            placeholder="Buscar por inscripcion, nombre o C.I.  de estudiante"
+                            aria-label="Buscar por nombre o celular" aria-describedby="button-addon2">
+                    </div>
+                    <div class="col-auto">
+                        <div id="reportrange"
+                            style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">
+                            <i class="mdi mdi-calendar"></i>&nbsp;
+                            <span></span> <i class="fa fa-caret-down"></i>
+                        </div>
+                    </div>
 
+                </div>
                 <div class="card-body ">
                     <div>
+
                         <div class="table-responsive table-card  overflow-auto scroll-style" style="height: 65vh;"
                             id="containerListaAsistencia">
                             <table class="table align-middle table-wrap table-sm  mb-0" id="tablaAsistencia">
@@ -221,6 +236,8 @@
     <link rel="stylesheet" href="{{ url('/assets/libs/glightbox/css/glightbox.min.css') }}">
     <link rel="stylesheet" href="{{ url('/css/croppie_2.6.5_croppie.min.css') }}">
     <link rel="stylesheet" href="{{ url('/css/select2.min.css') }}">
+
+    <link rel="stylesheet" href="{{ url('/css/daterangepicker.css') }}">
 @endsection
 
 @section('breadcrumb')
@@ -239,9 +256,16 @@
 @section('js')
     {{-- <script src="{{ url('/assets/js/pages/qrCode.min.js') }}"></script> --}}
 
-    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    {{-- <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script> --}}
+    <script src="{{ url('/assets/libs/moment/moment.js') }}"></script>
+    <script src="{{ url('/js/plugins/daterangepicker.min.js') }}"></script>
+
+    {{-- <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script> --}}
+    {{-- <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" /> --}}
+
 
     <script src="{{ url('/js/plugins/select2.min.js') }}"></script>
+    <script src="{{ url('/js/plugins/html5-qrcode.min.js') }}"></script>
     <!-- list.js min js -->
     {{-- <script src="{{ url('assets/libs/list.js/list.min.js') }}"></script> --}}
     {{-- <script src="{{ url('assets/libs/list.pagination.js/list.pagination.min.js') }}"></script> --}}
@@ -251,7 +275,7 @@
     <script src="{{ url('/assets/libs/glightbox/js/glightbox.min.js') }}"></script>
     <script src="{{ url('/js/plugins/croppie_2.6.5_croppie.min.js') }}"></script>
 
-    {{-- <script src="{{ url('/admin/js/asistencia/indexMarcadoAsistencia.js') }}"></script> --}}
+    <script src="{{ url('/admin/js/asistencia/indexMarcadoAsistencia.js') }}"></script>
 
     <!-- Sweet Alerts js -->
 @endsection

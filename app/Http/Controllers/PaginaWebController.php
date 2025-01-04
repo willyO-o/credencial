@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Admin\Inscripcion;
+use App\Models\Admin\Asistencia;
+use App\Models\Admin\GrupoEntrenamiento;
 use Illuminate\Support\Facades\DB;
 
 class PaginaWebController extends Controller
@@ -80,5 +82,23 @@ class PaginaWebController extends Controller
         return view('public.detalle-inscripcion')
             ->with('pagos', $pagos)
             ->with('inscripcion', $inscripcion);
+    }
+
+    public function asistenciasInscripcion(Request $request)
+    {
+
+        $idInscripcion =  $request->input('idInscripcion');
+        $idGrupoEntrenamiento =  $request->input('idGrupoEntrenamiento');
+
+        $diasEntrenamiento = GrupoEntrenamiento::getDiasEntrenamiento($idGrupoEntrenamiento);
+        $asistenciaMensual = Asistencia::getAsistenciaMensual($idInscripcion)->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                "asistencia" => $asistenciaMensual,
+                'diasEntrenamiento' => $diasEntrenamiento
+            ]
+        ]);
     }
 }
