@@ -5,10 +5,13 @@ namespace App\Models\Admin;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class Asistencia extends Model
+class Asistencia extends Model  implements Auditable
 {
     use HasFactory;
+
+    use \OwenIt\Auditing\Auditable;
 
     protected $table = 'weps_asistencia';
     protected $primaryKey = 'id_asistencia';
