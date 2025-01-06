@@ -66,7 +66,7 @@ class Reportes extends  FpdfSicaf
         // $this->SetTextColor(255, 255, 255);
 
         // $this->Image(public_path('img/logo/fondo.jpg'), 0, 0, 250, 230, 'JPG');
-        $this->Image(public_path('img/logo/fondo_2024vt.png'), 0, 0, 250, 230, 'png');
+        $this->Image(public_path('img/logo/fondo_2025vt.png'), 0, 0, 140, 220, 'png');
 
         $this->Image(public_path('img/logo/logo_2023_trans.png'), 30, 130, 75, 60, 'PNG');
 
@@ -284,7 +284,7 @@ class Reportes extends  FpdfSicaf
 
         $this->SetLineWidth(0.7);
         $this->AddPage("P", [180, 140]);
-        $this->Image(public_path('img/logo/fondo_2024.png'), 0, 0, 140, 90, 'png');
+        $this->Image(public_path('img/logo/fondo_2025vt1.png'), 0, 0, 140, 90, 'png');
         $this->setDrawColor(0, 0, 0);
 
         $this->SetTextColor(255, 255, 255);
