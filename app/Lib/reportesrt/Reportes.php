@@ -133,7 +133,7 @@ class Reportes extends  FpdfSicaf
 
         $this->Cell(0, 4, 'Fundado el 14 de diciembre de 2020', 0, 1, 'C');
         $this->SetFont('Arial', 'B', 9);
-        $this->Cell(0, 4, 'Consultas y Referencias: cel: 73726566 - 76577491 - 71980795', 0, 1, 'C');
+        $this->Cell(0, 4, 'Consultas y Referencias: cel: 73726566 - 68100601', 0, 1, 'C');
 
         $this->Image(public_path('img/logo/logo_2023.png'), 8, 8, 25, 20, 'png');
         $this->Image(public_path('img/logo/amfeal.png'), 110, 10, 15, 15, 'png');
