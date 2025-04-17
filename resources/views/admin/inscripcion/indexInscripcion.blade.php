@@ -781,8 +781,8 @@
                                                 required>
                                                 @foreach ($gestiones as $gestion)
 
-                                                        <option value="{{ $gestion->id_gestion }}" {{ $gestion->estado_gestion != "ACTIVO" ? "disabled" : "" }}>
-                                                            {{ $gestion->gestion }} {{ $gestion->estado_gestion != "ACTIVO" ? " - ".$gestion->estado_gestion : "" }}</option>
+                                                        <option value="{{ $gestion->id_gestion }}" >
+                                                            {{ $gestion->gestion }} </option>
 
                                                 @endforeach
 
