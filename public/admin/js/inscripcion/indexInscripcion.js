@@ -1434,15 +1434,17 @@ $(function () {
                 <td>
                     <ul class="list-inline hstack gap-2 mb-0">
 
-                        ${item.estado_pago == "PENDIENTE" ?
-                    `<li class="list-inline-item " >
-                                    <a href="javascript:void(0);" class="text-warning hover-secondary  d-inline-block edit-item-btn-pago" tooltip="tooltip" data-bs-placement="top" title="Editar Pago">
-                                        <i class="mdi mdi-pencil-outline mdi-20px"></i>
-                                    </a>
-                                </li>`
-                    :
-                    ""
-                }
+
+                        <li class="list-inline-item " >
+                            <a href="javascript:void(0);" class="text-warning hover-secondary  d-inline-block edit-item-btn-pago" tooltip="tooltip" data-bs-placement="top" title="Editar Pago">
+                                <i class="mdi mdi-pencil-outline mdi-20px"></i>
+                            </a>
+                        </li>
+                        <li class="list-inline-item " >
+                            <a href="javascript:void(0);" class="text-danger hover-secondary  d-inline-block delete-item-btn-pago" tooltip="tooltip" data-bs-placement="top" title="Eliminar Pago">
+                                <i class="mdi mdi-delete-outline mdi-20px"></i>
+                            </a>
+                        </li>
 
                     </ul>
 
@@ -1652,6 +1654,34 @@ $(function () {
 
 
             $(this).removeData();
+
+
+        })
+        .on("click", ".delete-item-btn-pago", async function (e) {
+            e.preventDefault();
+            const idPago = $(this).closest("tr.trPago").data("id");
+
+
+            let confirmar = await confirmarEnvio("Si, ELIMINAR", "¿Estas seguro de eliminar el pago?");
+
+            if (!confirmar) {
+                return;
+            }
+
+            $.ajax({
+                url: baseUrl + '/admin/pagos-mes-gestion/' + idPago,
+                type: 'DELETE',
+                data: { _token: crfToken },
+
+            })
+            .done(function (data) {
+                $("#tbodyListaPagos").find("tr.trPago").removeClass("table-info");
+                notification(data.message, "Pago Eliminado")
+                cargarPagos($("#id_inscripcion_pago").val());
+            })
+            .fail(function (jqXHR) {
+                processError(jqXHR);
+            });
 
 
         })

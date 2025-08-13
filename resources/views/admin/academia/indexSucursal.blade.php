@@ -95,7 +95,7 @@
 
                             <div class="col-lg-6">
                                 <div>
-                                    <label for="nombre_sucursal" class="form-label">Número de la Sucursal <small
+                                    <label for="nombre_sucursal" class="form-label">Nombre de la Sucursal <small
                                             class="text-danger">*</small>
                                     </label>
                                     <input type="text" id="nombre_sucursal" name="nombre_sucursal"

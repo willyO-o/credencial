@@ -113,8 +113,23 @@ class PagoMesGestionController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(PagoMesGestion $pagoMesGestion)
+    public function destroy($idPagoMesGestion)
     {
-        //
+
+        $pagpoMesGestion = PagoMesGestion::findOrfail($idPagoMesGestion);
+
+        $resultado = $pagpoMesGestion->delete();
+
+        if (!$resultado) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error al eliminar el pago'
+            ], 500);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Pago eliminado correctamente',
+        ]);
     }
 }
